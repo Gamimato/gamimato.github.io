@@ -84,12 +84,12 @@ function failed(e) {
 	$('note').lastChild.onclick = () => location.reload();
 }
 </script>
-<script src="game-e611813303.js" onerror="failed('')"></script>
+<script src="game-cb34de0d6b.js" onerror="failed('')"></script>
 <script>
 if (window.Engine) {
 	const missing = Engine.getMissingFeatures({ threads: false });
 	if (missing.length) failed(missing.join(', '));
-	else new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"game-e611813303","experimentalVK":false,"fileSizes":{"game-e611813303.pck":18045120,"game-e611813303.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({ onProgress(now, all) {
+	else new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"game-cb34de0d6b","experimentalVK":false,"fileSizes":{"game-cb34de0d6b.pck":17625400,"game-cb34de0d6b.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({ onProgress(now, all) {
 		if (!all || !$('wait')) return;  // it may report once more after the start
 		$('bar').firstChild.style.width = 100 * now / all + '%';
 		$('note').textContent = now < all ? Math.floor(100 * now / all) + ' %' : vi ? 'Đang mở…' : 'Starting…';

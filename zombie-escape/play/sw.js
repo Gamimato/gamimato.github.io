@@ -1,5 +1,5 @@
-const PREFIX = "zombie-escape@", CACHE = PREFIX + "79a21ab15e7a";
-const FILES = ["./", "game-e611813303.audio.position.worklet.js", "game-e611813303.audio.worklet.js", "game-e611813303.js", "game-e611813303.pck", "game-e611813303.wasm", "logo.webp"];
+const PREFIX = "zombie-escape@", CACHE = PREFIX + "2e6104b80f28";
+const FILES = ["./", "game-cb34de0d6b.audio.position.worklet.js", "game-cb34de0d6b.audio.worklet.js", "game-cb34de0d6b.js", "game-cb34de0d6b.pck", "game-cb34de0d6b.wasm", "logo.webp"];
 // One file at a time, so an interrupted download carries on at the next visit.
 addEventListener("install", e => e.waitUntil((async () => {
   const cache = await caches.open(CACHE);
