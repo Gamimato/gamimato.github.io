@@ -77166,7 +77166,7 @@ A.Ny.prototype={
 Ag(a){return this.ag(new A.adZ(this,a))},
 K(a){var s,r,q,p,o=this,n=null,m=A.ap([B.lk,new A.he(new A.ae0(),new A.b1(A.c([],t.ot),t.wS),t.wY)],t.u,t.od),l=o.e?B.No:n,k=o.d?1:0,j=A.c([],t.E)
 for(s=["gamimato-button","gamimato-button-pressed"],r=s.length,q=0;q<r;++q){p=s[q]
-j.push(new A.vR(A.aC4(n,n,new A.u3("assets/img/"+p+".png",n,n),!1),209,48,B.d4,!0,n))}return A.cV(n,n,A.apI(m,!1,A.vK(n,A.pC(n,new A.GY(k,j,n),B.L,l,48,n,n,209),B.ax,!0,n,n,n,n,n,n,n,n,n,n,n,n,n,A.aum(),new A.ae1(o),new A.ae2(o),new A.ae3(o),n,n,n),!0,n,B.lb,n,new A.ae4(o)),!1,n,!1,n,!1,n,n,n,n,n,"GAMIMATO, more games and apps",!0,n,n,n,n,n,A.aum(),n,n,n,n,n,n,n,n)}}
+j.push(new A.vR(A.aC4(n,n,new A.u3("assets/img/"+p+".png",n,n),!1),209,48,B.d4,!0,n))}return A.cV(n,n,A.apI(m,!1,A.vK(n,A.pC(n,new A.GY(k,j,n),B.L,l,48,n,n,209),B.ax,!0,n,n,n,n,n,n,n,n,n,n,n,n,n,A.aum(),new A.ae1(o),new A.ae2(o),new A.ae3(o),n,n,n),!0,n,B.lb,n,new A.ae4(o)),!1,n,!1,n,!1,n,n,n,n,n,"Gamimato, more games and apps",!0,n,n,n,n,n,A.aum(),n,n,n,n,n,n,n,n)}}
 A.adZ.prototype={
 $0(){return this.a.d=this.b},
 $S:0}
@@ -77348,7 +77348,7 @@ for(r=0;r<4;++r){q=B.Hi[r]
 B.c.P(s,A.c([B.yE,A.cV(p,p,A.iD(J.h9(q.b,o),p,n),!1,p,!1,p,!1,p,p,!0,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p),B.yF,A.iD(J.h9(q.a,o),p,B.QY)],l))}s.push(B.yE)
 s.push(B.Dc)
 s.push(B.yF)
-s.push(A.iD(B.Gb[o]+"\n"+["Version","Phi\xean b\u1ea3n"][o]+" 1.3.0",p,B.Rm))
+s.push(A.iD(B.Gb[o]+"\n"+["Version","Phi\xean b\u1ea3n"][o]+" 1.3.1",p,B.Rm))
 return A.ark(m,A.alY(!1,new A.yd(A.aru(A.i2(new A.fF(B.Ab,A.py(s,B.bL,B.aG,B.c8,B.c0),p),p,p),B.DE),p),!0),B.M9)}}
 A.ahw.prototype={
 $0(){var s=this.a

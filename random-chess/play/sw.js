@@ -1,4 +1,4 @@
-const PREFIX = "random-chess@", CACHE = PREFIX + "c950e537811f";
+const PREFIX = "random-chess@", CACHE = PREFIX + "56a0ef0b8c59";
 const FILES = ["./", "assets/AssetManifest.bin", "assets/AssetManifest.bin.json", "assets/assets/fonts/BeVietnamPro-Regular.ttf", "assets/assets/fonts/BeVietnamPro-SemiBold.ttf", "assets/assets/fonts/Merriweather-Bold.ttf", "assets/assets/img/gamimato-button-pressed.png", "assets/assets/img/gamimato-button.png", "assets/FontManifest.json", "assets/fonts/fallback/Roboto-Regular.ttf", "assets/fonts/MaterialIcons-Regular.otf", "assets/packages/material_ui/shaders/ink_sparkle.frag", "assets/shaders/ink_sparkle.frag", "assets/shaders/stretch_effect.frag", "canvaskit/canvaskit.js", "canvaskit/canvaskit.wasm", "favicon.png", "flutter.js", "flutter_bootstrap.js", "icons/Icon-192.png", "icons/Icon-512.png", "icons/Icon-maskable-192.png", "icons/Icon-maskable-512.png", "licenses.txt", "main.dart.js", "version.json"];
 // One file at a time, so an interrupted download carries on at the next visit.
 addEventListener("install", e => e.waitUntil((async () => {
