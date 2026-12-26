@@ -29,10 +29,8 @@ home: true
   <h2>{% include t.html en="Why it is all free" vi="Vì sao miễn phí hết" %}</h2>
   <div>
     <p>{% include t.html en="We want people to grow, so we make games that teach. We want families and friends to have a reason to sit down together, so we make games for that too. Selling things would only get in the way." vi="Tụi mình muốn mọi người lớn lên từng chút, nên làm những trò để học. Tụi mình cũng muốn gia đình, bạn bè có cớ mà ngồi lại với nhau, nên làm những trò để chơi chung. Chen thêm chuyện bán hàng vào thì chỉ vướng." %}</p>
-    <dl>
-      <div><dt>{% include t.html en="No Ads" vi="Không quảng cáo" %}</dt><dd>{% include t.html en="Nothing pops up in the middle of your turn." vi="Đang chơi sẽ không có gì nhảy ra giữa chừng." %}</dd></div>
-      <div><dt>{% include t.html en="No Payment" vi="Không thu phí" %}</dt><dd>{% include t.html en="There is no shop, no coins and no account. You get the whole thing." vi="Không cửa hàng, không nạp xu, không cần tài khoản. Bạn có trọn vẹn mọi thứ." %}</dd></div>
-      <div><dt>{% include t.html en="Educational" vi="Có tính giáo dục" %}</dt><dd>{% include t.html en="Each learning game is built around a real skill, one you can use the next day." vi="Mỗi trò để học đều xoay quanh một kỹ năng có thật, hôm sau dùng được luôn." %}</dd></div>
+    <dl>{% for p in site.data.promises %}
+      <div><dt>{% include t.html en=p.en vi=p.vi %}</dt><dd>{% include t.html en=p.more vi=p.more_vi %}</dd></div>{% endfor %}
     </dl>
     {% if site.email %}<p>{% include t.html en="If something made you laugh, or drove you mad, write to us at" vi="Có gì làm bạn buồn cười, hoặc bực mình, thì viết cho tụi mình ở" %} <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>{% endif %}
   </div>

@@ -2,7 +2,7 @@
 
 The Gamimato website: one place for interactive things to learn from. An item can be a game, a simulator or an app. Each one runs in the browser and installs as its own app.
 
-Three values hold for everything here: **No Ads, No Payment, Educational.**
+Three promises hold for everything here: **No Ads, 100% Free. Real Fun, Real Learning. Crafted with Care, Made with Love.** Their wording lives in `_data/promises.yml`.
 
 GitHub Pages builds it from `main`, so a push to `main` publishes it at https://gamimato.com/.
 
@@ -38,8 +38,8 @@ The script replaces `play/`, adds the manifest link and app icon to the page, an
 - **No special headers.** GitHub Pages cannot send COOP or COEP, so no `SharedArrayBuffer`: export Godot without thread support.
 - **Everything local.** No fonts, engines or scripts from another server except Umami, or the game will not start offline.
 - **Size.** 100 MB per file is GitHub's limit. Every build stays in git history, so publish releases, not every test build.
-- **Credit.** Each item shows "A Gamimato game" (or "simulator", or "app") on its menu or credits screen, linked to `../../` in a new window.
-- **No Ads, No Payment, Educational.**
+- **Credit.** Each item's menu screen has the shared GAMIMATO button, with the logo, in the bottom right corner. It links to `../../`.
+- **The three promises** above. No ads and no payments, ever.
 - **Two languages.** Every page holds both: put English in class `en` and Vietnamese in class `vi`, or use `{% include t.html en="…" vi="…" %}`.
 
 ## Statistics

@@ -33,7 +33,7 @@
 {{ content }}
 <footer><div class="wrap">
   <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/img/logo-white.svg' | relative_url }}?v={{ site.time | date: '%s' }}" alt="Gamimato" width="708" height="120"></a>
-  <p>{% include t.html en="No Ads, No Payment, Educational." vi="Không quảng cáo, không thu phí, có tính giáo dục." %}</p>
+  <ul class="vows">{% for p in site.data.promises %}<li>{% include t.html en=p.en vi=p.vi %}</li>{% endfor %}</ul>
   <nav><a href="{{ '/' | relative_url }}">{% include t.html en="Home" vi="Trang chủ" %}</a>{% if site.email %} <a href="mailto:{{ site.email }}">{% include t.html en="Contact" vi="Liên hệ" %}</a>{% endif %} <a href="{{ '/privacy/' | relative_url }}">{% include t.html en="Privacy" vi="Quyền riêng tư" %}</a></nav>
 </div></footer>
 </body>
