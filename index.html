@@ -3,12 +3,18 @@ layout: base
 home: true
 ---
 <main>
+{% assign items = site.pages | where: 'layout', 'item' | sort: 'order' %}
 <section class="hero"><div class="wrap">
+  <div>
   <h1>{% include t.html en="Small games,<br>made with care,<br>free for everyone." vi="Trò chơi nho nhỏ,<br>làm rất kỹ,<br>tặng miễn phí." %}</h1>
   <p class="lead">{% include t.html en="Gamimato is a home for games and interactive experiences. Pick what you are here for." vi="Gamimato là nơi để chơi và khám phá những trải nghiệm tương tác. Hôm nay bạn muốn gì nào?" %}</p>
   <p class="actions"><a class="button" href="#together">{% include t.html en="Play with someone" vi="Chơi cùng nhau" %}</a> <a class="button" href="#learn">{% include t.html en="Learn something" vi="Học một điều mới" %}</a></p>
+  </div>
+  <div class="icons">
+{% for item in items %}    <a href="{{ item.url | relative_url }}"><img src="{{ item.url | append: 'icons/icon-512.png' | relative_url }}" alt="{{ item.title }}" title="{{ item.title }}" width="512" height="512"></a>
+{% endfor %}{% comment %} Empty tiles: more to come. 6 columns by 3 rows, so for each new item take one away and check .icons in style.css. {% endcomment %}    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
 </div></section>
-{% assign items = site.pages | where: 'layout', 'item' | sort: 'order' %}
 <section class="shelf" id="together"><div class="wrap">
   <h2>{% include t.html en="Play with someone you love" vi="Chơi với người mình thương" %}</h2>
   <p class="lead">{% include t.html en="Put one phone between the two of you and take turns." vi="Đặt một cái điện thoại ở giữa, rồi thay phiên nhau mà đi." %}</p>
@@ -25,14 +31,11 @@ home: true
   </div>
 </div></section>
 
-<section class="wrap about-us">
-  <h2>{% include t.html en="Why it is all free" vi="Vì sao miễn phí hết" %}</h2>
-  <div>
-    <p>{% include t.html en="We want people to grow, so we make games that teach. We want families and friends to have a reason to sit down together, so we make games for that too. Selling things would only get in the way." vi="Tụi mình muốn mọi người lớn lên từng chút, nên làm những trò để học. Tụi mình cũng muốn gia đình, bạn bè có cớ mà ngồi lại với nhau, nên làm những trò để chơi chung. Chen thêm chuyện bán hàng vào thì chỉ vướng." %}</p>
-    <dl>{% for p in site.data.promises %}
-      <div><dt>{% include t.html en=p.en vi=p.vi %}</dt><dd>{% include t.html en=p.more vi=p.more_vi %}</dd></div>{% endfor %}
-    </dl>
-    {% if site.email %}<p>{% include t.html en="If something made you laugh, or drove you mad, write to us at" vi="Có gì làm bạn buồn cười, hoặc bực mình, thì viết cho tụi mình ở" %} <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>{% endif %}
-  </div>
+<section class="wrap creed">
+  <blockquote>{% include t.html en="We want people to grow, so we make games that teach. We want families and friends to have a reason to sit down together, so we make games for that too. Selling things would only get in the way." vi="Tụi mình muốn mọi người lớn lên từng chút, nên làm những trò để học. Tụi mình cũng muốn gia đình, bạn bè có cớ mà ngồi lại với nhau, nên làm những trò để chơi chung. Chen thêm chuyện bán hàng vào thì chỉ vướng." %}</blockquote>
+  <dl class="three">{% for p in site.data.promises %}
+    <div><dt>{% include t.html en=p.en vi=p.vi %}</dt><dd>{% include t.html en=p.more vi=p.more_vi %}</dd></div>{% endfor %}
+  </dl>
+  {% if site.email %}<p>{% include t.html en="If something made you laugh, or drove you mad, write to us at" vi="Có gì làm bạn buồn cười, hoặc bực mình, thì viết cho tụi mình ở" %} <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>{% endif %}
 </section>
 </main>

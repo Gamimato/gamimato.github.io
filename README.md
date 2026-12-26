@@ -38,7 +38,7 @@ The script replaces `play/`, adds the manifest link and app icon to the page, an
 - **No special headers.** GitHub Pages cannot send COOP or COEP, so no `SharedArrayBuffer`: export Godot without thread support.
 - **Everything local.** No fonts, engines or scripts from another server except Umami, or the game will not start offline.
 - **Size.** 100 MB per file is GitHub's limit. Every build stays in git history, so publish releases, not every test build.
-- **Credit.** Each item's menu screen has the shared GAMIMATO button, with the logo, in the bottom right corner. It opens https://gamimato.com/ in a new window.
+- **Credit.** Each item's menu screen has the shared Gamimato button, with the logo, in the bottom right corner. It opens https://gamimato.com/ in a new window.
 - **The three promises** above. No ads and no payments, ever.
 - **Two languages.** Every page holds both: put English in class `en` and Vietnamese in class `vi`, or use `{% include t.html en="…" vi="…" %}`.
 
