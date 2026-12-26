@@ -61,10 +61,12 @@ input { font: inherit; font-size: 1rem; min-height: 44px; padding: 0 .8em; borde
 .stone.angry:nth-child(3n) use { animation-delay: -.4s; } .stone.angry:nth-child(3n+1) use { animation-delay: -.75s; }
 @keyframes stomp { 0%, 60%, 100% { transform: none; } 70% { transform: translateY(-9px) rotate(-7deg); } 80% { transform: translateY(2px) rotate(6deg); } 90% { transform: translateY(-4px) rotate(-3deg); } }
 .can { fill: #fff6cf; }
-.cell, .way { fill: transparent; cursor: pointer; }
+.cell { fill: transparent; cursor: pointer; }
+.way { cursor: pointer; } .way rect { fill: var(--blue); stroke: var(--line); stroke-width: 3; } .way .drop { fill: var(--line); } .way path { fill: #fff; stroke: var(--line); stroke-width: 3.5; stroke-linejoin: round; }
+.way .key { transition: transform .08s; } .way:active .key { transform: translateY(4px); }
 .cell:focus, .way:focus { outline: none; }
-.cell:focus-visible, .way:focus-visible { stroke: var(--red); stroke-width: 4; }
-@media (hover: hover) { .cell:hover, .way:hover { fill: #ffc81433; } }
+.cell:focus-visible { stroke: var(--red); stroke-width: 4; } .way:focus-visible .key rect { stroke: var(--red); stroke-width: 5; }
+@media (hover: hover) { .cell:hover { fill: #ffc81433; } .way:hover .key rect { fill: #38c1fa; } }
 .shout { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
 .shout span { font: 900 clamp(2.2rem, 9vmin, 5rem)/1.2 var(--serif); text-align: center; color: var(--blue); -webkit-text-stroke: .22em var(--line); paint-order: stroke fill; filter: drop-shadow(0 0 0 #ffe600) drop-shadow(3px 0 #ffe600) drop-shadow(-3px 0 #ffe600) drop-shadow(0 3px #ffe600) drop-shadow(0 -3px #ffe600); animation: wiggle 1.7s both; }
 @keyframes wiggle { 0% { transform: scale(0) rotate(-30deg); } 15% { transform: scale(1.15) rotate(12deg); } 35% { transform: rotate(-9deg); } 55% { transform: rotate(6deg); } 75% { transform: rotate(-3deg); } 100% { transform: none; } }
@@ -142,7 +144,7 @@ dialog .btn { min-width: 7rem; }
 .result header h1 { font-size: clamp(1.6rem, 7vmin, 3rem); }
 dialog section + section { margin-top: 1.4rem; padding-top: 1.4rem; border-top: 2.5px dashed #14141440; }
 @media (max-aspect-ratio: 1/1) {
-  .play.face { grid-template: "p1" minmax(min-content, 1fr) "table" minmax(0, 76vw) "p0" minmax(min-content, 1fr) "tools" auto / 1fr; }
+  .play.face { grid-template: "p1" minmax(min-content, 1fr) "table" minmax(0, calc(76vw + 124px)) "p0" minmax(min-content, 1fr) "tools" auto / 1fr; }
   .face .p1 { align-self: end; justify-self: stretch; } .face .p0 { align-self: start; justify-self: stretch; }
   .face .tools { justify-content: center; gap: 1.2rem; }
   .face #board text { font-size: 19px; }
@@ -166,3 +168,7 @@ dialog section + section { margin-top: 1.4rem; padding-top: 1.4rem; border-top: 
   .help .word { font-size: 27px; } .help .small { font-size: 21px; }
 }
 @media (max-width: 480px) { .help nav { flex-wrap: nowrap; } .help .btn { padding: .3em .8em; white-space: nowrap; } }
+@media (max-height: 460px) and (min-aspect-ratio: 1/1) and (max-width: 720px) {
+  .face .who { width: 1.5rem; }
+  .play.face { grid-template-columns: 112px 1fr auto; gap: 0 .2rem; } .face .panel { column-gap: .4rem; padding: .1rem .4rem; } .face .tools { gap: .1rem; }
+}

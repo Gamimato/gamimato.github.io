@@ -126,7 +126,7 @@ const page = (cls, inner, handlers) => show(`menu ${cls}`, hero() + `<main>${log
 function menu() {
   page('main', `<nav>${button('one', T.one)}${button('two', T.two)}${button('settings', T.settings)}${button('help', T.help)}${installer ? button('install', T.install, 'red') : ''}</nav>
     <p class="langs"><button data-go="vi" lang="vi" aria-pressed="${opt.lang === 'vi'}">Tiếng Việt</button><button data-go="en" lang="en" aria-pressed="${opt.lang === 'en'}">English</button><button data-go="info">${T.info}</button></p>
-    <a class="gamimato" href="https://gamimato.com/" target="_blank" rel="noopener" aria-label="GAMIMATO, more games and apps"><img src="gamimato.svg" alt="" width="209" height="48"><img src="gamimato-pressed.svg" alt="" width="209" height="48"></a>`, {
+    <a class="gamimato" href="https://gamimato.com/" target="_blank" rel="noopener" aria-label="Gamimato, more games and apps"><img src="gamimato.svg" alt="" width="209" height="48"><img src="gamimato-pressed.svg" alt="" width="209" height="48"></a>`, {
     one: () => { enter(); levels() }, two: () => { enter(); names() }, settings: () => { enter(); settings() }, help: () => { enter(); help(0) }, info: () => { enter(); info() },
     vi: () => language('vi'), en: () => language('en'), install: () => installer?.prompt(),
   })
@@ -203,17 +203,28 @@ const quanSpot = (r, n) => !n ? { x: r.x + r.w / 2, y: r.y + r.h / 2 + 7, k: Mat
 // The far player's half of the board, seen from their side
 const turn180 = (r, p) => ({ ...p, x: 2 * r.x + r.w - p.x, y: 2 * r.y + r.h - p.y, a: (p.a || 0) + 180 })
 const css = p => `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) scale(${p.k.toFixed(3)}) rotate(${p.a || 0}deg)`
-const hand = a => `<g transform="rotate(${a})"><path d="M-14-9H2V-13Q2-16 6-16H24A5 5 0 0 1 24-6H14A5 5 0 0 1 13 3A5 5 0 0 1 11 11H-2Q-6 13-14 11Z" fill="${art.SKIN.red.base}" stroke="#141414" stroke-width="3" stroke-linejoin="round"/><path d="M4-6H14M4 3H13" stroke="#141414" stroke-width="2.5" stroke-linecap="round"/></g>`
-// The chosen cell: a two-tone card, a farmer on top, hands to both sides
-function chosen(g, c) {
-  const r = g.cells[c], v = g.upright
-  return {
-    under: v ? `<rect x="${r.x + 2}" y="${r.y + 2}" width="${r.w - 4}" height="${r.h / 2 - 2}" fill="#b9c3e6"/><rect x="${r.x + 2}" y="${r.y + r.h / 2}" width="${r.w - 4}" height="${r.h / 2 - 2}" fill="#fff0a0"/>`
-      : `<rect x="${r.x + 2}" y="${r.y + 2}" width="${r.w / 2 - 2}" height="${r.h - 4}" fill="#b9c3e6"/><rect x="${r.x + r.w / 2}" y="${r.y + 2}" width="${r.w / 2 - 2}" height="${r.h - 4}" fill="#fff0a0"/>`,
-    over: `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="none" stroke="#141414" stroke-width="4"/>` +
-      (v ? art.at(r.x + r.w / 2, r.y - 13, 1.1, hand(-90)) + art.at(r.x + r.w / 2, r.y + r.h + 13, 1.1, hand(90)) + art.at(owner(c) ? r.x + 6 : r.x + r.w - 6, r.y + r.h / 2, .4, art.dan('oh'))
-        : art.at(r.x - 13, r.y + r.h / 2, 1.1, hand(0).replace('rotate(0)', 'scale(-1 1)')) + art.at(r.x + r.w + 13, r.y + r.h / 2, 1.1, hand(0)) + art.at(r.x + r.w / 2, owner(c) ? r.y + 4 : r.y + 2, .4, art.dan('oh'))),
+// The chosen land, and the two arrow buttons beside the board that never cover a stone
+const chosen = r => `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="#ffe9a3" stroke="#141414" stroke-width="5"/>`
+const way = (x, y, size, angle, attrs = '') => `<g class="way" ${attrs} transform="translate(${x} ${y}) scale(${size / 50})"><rect class="drop" x="-25" y="-21" width="50" height="50" rx="15"/><g class="key"><rect x="-25" y="-25" width="50" height="50" rx="15"/><path d="M-16-7H1V-18L20 0 1 18V7H-16Z" transform="rotate(${angle}) scale(.9)"/></g></g>`
+// Room for the buttons: a lane on every side where someone chooses, or the free corners of a phone held sideways
+function fit(box, face, both) {
+  const short = innerHeight <= 460 && innerWidth > innerHeight, size = Math.max(48, Math.min(64, Math.min(innerWidth, innerHeight) * .075))
+  const lanes = short ? 0 : both ? 2 : 1, lane = size + 14, upright = !face && box.width < box.height
+  const g = geometry(upright ? { width: box.width - lanes * lane, height: box.height } : { width: box.width, height: box.height - lanes * lane }, face)
+  const [x, y] = g.upright ? [2 - lanes, 2] : [2, 2 - lanes] // sides that keep the plain margin
+  const k = Math.min((box.width - (2 - x) * lane) / (g.W + x * g.edge), (box.height - (2 - y) * lane) / (g.H + y * 28)), l = lane / k
+  const left = g.upright && lanes > 1 ? l : g.edge, top = !g.upright && lanes > 1 ? l : 26
+  const view = [-left, -top, g.W + left + (g.upright && lanes ? l : g.edge), g.H + top + (!g.upright && lanes ? l : 30)]
+  // where the middle between the two buttons is, for a land
+  const spot = c => {
+    const r = g.cells[c], far = owner(c) === 1, out = (size / 2 + 7) / k
+    if (short) {
+      const top = face && far, ox = view[0] + view[2] / 2, oy = view[1] + view[3] / 2 // the drawing sits in the middle of the box
+      return { x: ox + (top ? -1 : 1) * (innerWidth / 2 - size - 18) / k, y: oy + ((top ? size / 2 + 5 : innerHeight - size / 2 - 9) - box.top - box.height / 2) / k }
+    }
+    return g.upright ? { x: far ? -out : g.W + out, y: r.y + r.h / 2 } : { x: r.x + r.w / 2, y: far ? -out : g.H + out }
   }
+  return Object.assign(g, { view, size: size / k, spot })
 }
 
 // ---------- playing
@@ -226,7 +237,7 @@ async function start(level) {
     <section class="panel p1"></section><section class="panel p0"></section>
     ${logo()}
     <div class="tools">${tool('home', 'home', T.home)}${tool('redo', 'redo', T.redo)}${face ? '' : tool('flag', 'flag', T.flag)}${tool('music', opt.music ? 'tune' : 'mute', T.music)}${tool('sound', opt.sound ? 'on' : 'off', T.sound)}</div>
-    <div class="table"><svg id="board" role="group" aria-label="Ô Ăn Quan"><g class="base"></g><g class="under"></g><g class="stones"></g><g class="over" pointer-events="none"></g><g class="hits"></g></svg><div class="shout" role="status"></div></div>`, {
+    <div class="table"><svg id="board" role="group" aria-label="Ô Ăn Quan"><g class="base"></g><g class="under"></g><g class="stones"></g><g class="hits"></g></svg><div class="shout" role="status"></div></div>`, {
     home: () => history.state ? history.back() : menu(),
     redo: async () => { if (await ask(T.restart, [['', T.no], ['yes', T.yes]]) === 'yes') start(level) },
     flag: async () => {
@@ -244,6 +255,8 @@ async function start(level) {
     for (let i = 0; i < me.s.n[c]; i++) me.cells[c].push(stone(layer, 'dan'))
   }
   layout()
+  resized.disconnect()
+  resized.observe($('.table'))
   const first = await ask(T.first, [['0', names[0]], ['1', names[1]]], face && 'both')
   if (game !== me) return
   if (first === '') { game = null; return leave() }
@@ -267,13 +280,13 @@ function mood(s, m) {
 }
 function layout() {
   if (!game || !$('#board')) return
-  const box = $('.table').getBoundingClientRect(), g = game.g = geometry(box, game.face)
-  $('#board').setAttribute('viewBox', `${-g.edge} -26 ${g.W + 2 * g.edge} ${g.H + 56}`)
+  const box = $('.table').getBoundingClientRect(), g = game.g = fit(box, game.face, game.level === null)
+  $('#board').setAttribute('viewBox', g.view.join(' '))
   $('.base').innerHTML = frame(g)
   for (let c = 0; c < 12; c++) arrange(c)
   refresh()
 }
-addEventListener('resize', layout)
+const resized = new ResizeObserver(layout) // also when the panels grow
 function arrange(c) {
   const list = game.cells[c], r = game.g.cells[c], place = p => css(game.g.turned(c) ? turn180(r, p) : p)
   spots(r, c, list.length, !!list.quan).forEach((p, i) => { list[i].el.style.transform = place(p) })
@@ -309,17 +322,11 @@ function refresh() {
     hits += `<text x="${r.x + (QUAN.includes(c) ? r.w / 2 : r.w - 7)}" y="${r.y + r.h - 7}" text-anchor="${QUAN.includes(c) ? 'middle' : 'end'}"${g.turned(c) ? ` transform="rotate(180 ${r.x + r.w / 2} ${r.y + r.h / 2})"` : ''}>${n || ''}</text>`
     if (can) hits += `<rect class="cell" data-c="${c}" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" tabindex="0" role="button" aria-pressed="${pick === c}" aria-label="${T.land(n)}"/>`
   })
-  const sel = pick === null ? { under: '', over: '' } : chosen(g, pick)
   if (pick !== null) {
-    const r = g.cells[pick], v = g.upright, out = 34
-    // +1 is right for the lower player and left for the upper one (up and down when upright)
-    const ahead = owner(pick) ? 'first' : 'last', dir = side => v ? (side === 'first' ? 1 : -1) * (owner(pick) ? -1 : 1) : side === ahead ? 1 : -1
-    hits += v
-      ? `<rect class="way" data-d="${dir('first')}" x="${r.x}" y="${r.y - out}" width="${r.w}" height="${r.h / 2 + out}" role="button" tabindex="0" aria-label="${T.up}"/><rect class="way" data-d="${dir('last')}" x="${r.x}" y="${r.y + r.h / 2}" width="${r.w}" height="${r.h / 2 + out}" role="button" tabindex="0" aria-label="${T.down}"/>`
-      : `<rect class="way" data-d="${dir('first')}" x="${r.x - out}" y="${r.y}" width="${r.w / 2 + out}" height="${r.h}" role="button" tabindex="0" aria-label="${T.left}"/><rect class="way" data-d="${dir('last')}" x="${r.x + r.w / 2}" y="${r.y}" width="${r.w / 2 + out}" height="${r.h}" role="button" tabindex="0" aria-label="${T.right}"/>`
+    const v = g.upright, at = g.spot(pick), d = g.size * .56, sign = v === (owner(pick) === 0) ? 1 : -1 // +1 is right for the lower player and up for the right one
+    for (const i of [-1, 1]) hits += way(at.x + (v ? 0 : i * d), at.y + (v ? i * d : 0), g.size, v ? i * 90 : i < 0 ? 180 : 0, `data-d="${-i * sign}" role="button" tabindex="0" aria-label="${v ? i < 0 ? T.up : T.down : i < 0 ? T.left : T.right}"`)
   }
-  $('.under').innerHTML = (mine ? g.cells.map((r, c) => canPlay(s, c) ? `<rect class="can" x="${r.x + 2}" y="${r.y + 2}" width="${r.w - 4}" height="${r.h - 4}"/>` : '').join('') : '') + sel.under
-  $('.over').innerHTML = pick !== null && g.turned(pick) ? `<g transform="rotate(180 ${g.cells[pick].x + g.cells[pick].w / 2} ${g.cells[pick].y + g.cells[pick].h / 2})">${sel.over}</g>` : sel.over
+  $('.under').innerHTML = pick !== null ? chosen(g.cells[pick]) : mine ? g.cells.map((r, c) => canPlay(s, c) ? `<rect class="can" x="${r.x + 2}" y="${r.y + 2}" width="${r.w - 4}" height="${r.h - 4}"/>` : '').join('') : ''
   $('.hits').innerHTML = hits
   if (!game.face) $('[data-go=flag]').hidden = !human(s.turn)
 }
@@ -513,7 +520,7 @@ const PICTURES = [
   () => svg('30 60 940 390', art.story()),
   () => svg('30 60 940 390', art.at(320, 262, 2.6, art.shadow() + art.quan('laugh')) + art.at(705, 250, 1, `<path d="M-190-130H190V120H-190Z" fill="#fffdf4" stroke="#141414" stroke-width="7" stroke-linejoin="round"/><text x="0" y="22" text-anchor="middle" class="big">2 − 5 = −3</text>`) + art.at(905, 392, .85, art.dan('wow'))),
   () => board({ n: newGame().n, q: [1, 1], tints: rows, extra: words(400, -22, T.guide.theirs) + words(400, 284, T.guide.yours, RED) + words(68, 208, T.guide.quan, DARK, 'small') + words(732, 208, T.guide.quan, DARK, 'small') }),
-  () => { const c = chosen(G, 2); return board({ n: newGame().n, q: [1, 1], under: c.under, extra: c.over }) },
+  () => board({ box: narrow() ? NEAR : undefined, n: newGame().n, q: [1, 1], under: chosen(G.cells[2]), extra: way(mid(2) - 29, 271, 50, 180) + way(mid(2) + 29, 271, 50, 0) }),
   () => {
     const { n } = GUIDE.move
     return board({ box: narrow() ? '122 58 556 190' : undefined, n: others(n, five(0)), on: five(0), tints: [[0, MINE], [3, GOOD]], extra:
