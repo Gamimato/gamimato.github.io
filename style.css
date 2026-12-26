@@ -64,7 +64,7 @@ img { display: block; max-width: 100%; height: auto }
 .about-us p:first-child { margin-top: 0 }
 dl { margin: 2rem 0 }
 dl div { display: grid; grid-template-columns: 17rem 1fr; gap: .25rem 1.5rem; padding-block: .6rem }
-dt { color: var(--bright); font: 700 1.1875rem/1.4 Merriweather, Georgia, serif }
+dt { text-wrap: balance; color: var(--bright); font: 700 1.1875rem/1.4 Merriweather, Georgia, serif }
 dd { margin: 0 }
 
 /* An item's own page */
