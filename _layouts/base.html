@@ -19,7 +19,7 @@
 <meta property="og:image" content="{{ page.image | default: '/img/share.png' | absolute_url }}">
 <meta name="theme-color" content="#8E011F">
 <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">
-<link rel="icon" href="{{ '/img/icon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="icon" href="{{ '/img/icon-small.svg' | relative_url }}" type="image/svg+xml">
 <script src="{{ '/stats.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {% if page.layout == 'item' %}{% assign play = page.url | append: 'play/index.html' %}{% assign built = site.static_files | where: 'path', play | first %}
@@ -28,11 +28,11 @@
 {% else %}<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
 {% endif %}</head>
 <body>
-<header class="bar{% if page.home %} home{% endif %}"><a class="brand" href="{{ '/' | relative_url }}"><img src="{% if page.home %}{{ '/img/logo-white.svg' | relative_url }}{% else %}{{ '/img/logo.svg' | relative_url }}{% endif %}" alt="" height="40">Gamimato</a><button id="lang"><span class="en" lang="vi">Tiếng Việt</span><span class="vi" lang="en">English</span></button></header>
+<header class="bar{% if page.home %} home{% endif %}"><a class="brand" href="{{ '/' | relative_url }}"><img src="{% if page.home %}{{ '/img/logo-white.svg' | relative_url }}?v={{ site.time | date: '%s' }}{% else %}{{ '/img/logo.svg' | relative_url }}?v={{ site.time | date: '%s' }}{% endif %}" alt="Gamimato" width="708" height="120"></a><button id="lang"><span class="en" lang="vi">Tiếng Việt</span><span class="vi" lang="en">English</span></button></header>
 <script>document.getElementById("lang").onclick = () => { speak(page.lang === "vi" ? "en" : "vi"); try { localStorage.setItem(key, page.lang); } catch { /* not kept */ } };</script>
 {{ content }}
 <footer><div class="wrap">
-  <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/img/logo-white.svg' | relative_url }}" alt="" height="40">Gamimato</a>
+  <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/img/logo-white.svg' | relative_url }}?v={{ site.time | date: '%s' }}" alt="Gamimato" width="708" height="120"></a>
   <p>{% include t.html en="No Ads, No Payment, Educational." vi="Không quảng cáo, không thu phí, có tính giáo dục." %}</p>
   <nav><a href="{{ '/' | relative_url }}">{% include t.html en="Home" vi="Trang chủ" %}</a>{% if site.email %} <a href="mailto:{{ site.email }}">{% include t.html en="Contact" vi="Liên hệ" %}</a>{% endif %} <a href="{{ '/privacy/' | relative_url }}">{% include t.html en="Privacy" vi="Quyền riêng tư" %}</a></nav>
 </div></footer>

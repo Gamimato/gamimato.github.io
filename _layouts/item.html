@@ -5,7 +5,7 @@ layout: base
 <main class="landing" style="--c: {{ page.color }}">
   <div class="top"><div class="wrap">
     <div>
-      <p class="meta"><b>{% include t.html en=kind.en vi=kind.vi %}</b> {% include t.html en=page.who vi=page.who_vi %}</p>
+      <p class="who">{% include who.html item=page %}</p>
       <h1>{{ page.title }}</h1>
       <p class="lead">{% include t.html en=page.summary vi=page.summary_vi %}</p>
       {% if built %}
@@ -20,12 +20,13 @@ layout: base
     <img class="cover" src="cover.png" alt="" width="1200" height="630">
   </div></div>
   <div class="wrap about">
-    <div class="text">{{ content }}</div>
-    <aside>
-      <h2>{% include t.html en="Good practice for" vi="Rèn luyện" %}</h2>
+    <div class="text">{{ content }}
+      <p class="credit"><span class="en">Made with care by <a href="{{ '/' | relative_url }}">Gamimato</a>. No ads and nothing to pay.</span><span class="vi"><a href="{{ '/' | relative_url }}">Gamimato</a> làm và chăm chút. Không quảng cáo, không thu phí.</span></p>
+    </div>
+    {% if page.learn %}<aside>
+      <h2>{% include t.html en="What you practise" vi="Bạn luyện được gì" %}</h2>
       <p class="skill">{% include t.html en=page.learn vi=page.learn_vi %}</p>
-      <p class="credit"><span class="en">Made with care by <a href="{{ '/' | relative_url }}">Gamimato</a>. No Ads, No Payment, Educational.</span><span class="vi"><a href="{{ '/' | relative_url }}">Gamimato</a> làm và chăm chút. Không quảng cáo, không thu phí, có tính giáo dục.</span></p>
-    </aside>
+    </aside>{% endif %}
   </div>
   <section class="wrap more">
     <h2>{% include t.html en="More from Gamimato" vi="Chơi thêm ở Gamimato" %}</h2>

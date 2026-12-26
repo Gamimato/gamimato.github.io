@@ -1,0 +1,9 @@
+{% assign kind = site.data.kinds[item.kind] %}{% assign play = item.url | append: 'play/index.html' %}{% assign built = site.static_files | where: 'path', play | first %}
+  <article id="item-{{ item.url | remove: '/' }}">
+    <a class="art" href="{{ item.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ item.image | relative_url }}" alt="" width="1200" height="630"></a>
+    <h3><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
+    <p class="who">{% include who.html item=item %}</p>
+    <p>{% include t.html en=item.summary vi=item.summary_vi %}</p>
+    {% if item.learn %}<p><b>{% include t.html en="You practise" vi="Bạn luyện được" %}</b> {% include t.html en=item.learn vi=item.learn_vi %}</p>{% endif %}
+    <p class="actions">{% if built %}<a class="button" href="{{ item.url | append: 'play/' | relative_url }}">{% include t.html en=kind.open vi=kind.open_vi %}<span class="sr"> {{ item.title }}</span></a> <a class="button quiet" href="{{ item.url | relative_url }}">{% include t.html en="Install" vi="Cài đặt" %}<span class="sr"> {{ item.title }}</span></a>{% else %}<b>{% include t.html en="Coming soon" vi="Sắp ra mắt" %}</b>{% endif %}</p>
+  </article>
