@@ -59,10 +59,14 @@ The page address tells which game it is, so leave that out. Never send names, ty
 
 Product Manager Simulator has its own events and its own copy of Umami, so the publish script leaves `stats.js` out there.
 
+## Logo
+
+To change it, replace `img/logo.svg` (on white), `img/logo-white.svg` (on red), `img/icon.svg`, `favicon.ico`, `apple-touch-icon.png` and `img/share.png`. Nothing else depends on its shape. `img/cast/` holds the characters on the home page, taken from the games.
+
 ## Contact address
 
 Change `email` in `_config.yml`. Every page takes it from there.
 
 ## Add an item
 
-Copy an item's folder without `play/`, then change `index.html`, the manifest and the icons. The home page picks it up by its `layout: item`. Its `kind` is `game`, `simulator` or `app`. For another kind, add a line to `_data/kinds.yml`.
+Copy an item's folder without `play/`, then change `index.html`, the manifest and the icons. The home page picks it up by its `layout: item`. Its `cover.png` is 1200 x 630. In the front matter, `color` is the item's own background and needs white text to read well on it, `who` says who plays, and `learn` finishes the sentence "Good practice for …". Its `kind` is `game`, `simulator` or `app`. For another kind, add a line to `_data/kinds.yml`.

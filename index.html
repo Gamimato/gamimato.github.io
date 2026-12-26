@@ -2,37 +2,52 @@
 layout: base
 home: true
 ---
-<header class="hero">
-  <img src="img/logo-white.svg" alt="" width="180" height="150">
-  <div>
-    <h1>Gamimato</h1>
-    <p class="lead">{% include t.html en="Games, simulators and apps to learn from. Open one in your browser, or install it." vi="Trò chơi, mô phỏng và ứng dụng để vừa chơi vừa học. Mở ngay trong trình duyệt, hoặc cài về máy." %}</p>
+<main>
+<section class="hero"><div class="wrap">
+  <div class="say">
+    <h1>{% include t.html en="Play something good with someone you love." vi="Rủ người mình thương chơi một ván." %}</h1>
+    <p class="lead">{% include t.html en="Gamimato is a home for small games and interactive experiences. We make each one with a lot of care, then give it away for free, to help people grow and spend more good time together." vi="Gamimato là nơi dành cho những trò chơi và trải nghiệm tương tác nho nhỏ. Cái nào cũng được làm rất kỹ rồi tặng miễn phí, để mọi người lớn lên từng chút và có thêm thời gian vui bên nhau." %}</p>
+    <ul class="vows"><li>{% include t.html en="No Ads" vi="Không quảng cáo" %}</li><li>{% include t.html en="No Payment" vi="Không thu phí" %}</li><li>{% include t.html en="Educational" vi="Có tính giáo dục" %}</li></ul>
   </div>
-</header>
-<section class="values">
-  <div><h2>{% include t.html en="No Ads" vi="Không quảng cáo" %}</h2><p>{% include t.html en="Nothing interrupts you, and nobody pays for your attention." vi="Không có gì làm bạn gián đoạn, và không ai trả tiền để bạn phải xem." %}</p></div>
-  <div><h2>{% include t.html en="No Payment" vi="Không thu phí" %}</h2><p>{% include t.html en="Everything is free, and there is nothing to buy later." vi="Tất cả đều miễn phí, và sau này cũng không có gì phải mua." %}</p></div>
-  <div><h2>{% include t.html en="Educational" vi="Mang tính giáo dục" %}</h2><p>{% include t.html en="Each one makes you think, or teaches you something you can use." vi="Mỗi sản phẩm giúp bạn suy nghĩ, hoặc học được điều gì đó hữu ích." %}</p></div>
-</section>
-<main class="items">
+  {% include cast.html %}
+</div></section>
+
+<section class="wrap shelf" id="play">
+  <h2>{% include t.html en="What will you play first?" vi="Chơi gì trước đây?" %}</h2>
+  <p>{% include t.html en="Everything runs in your browser. Install the ones you like and they work without internet too." vi="Tất cả chạy ngay trên trình duyệt. Thích cái nào thì cài về máy, mất mạng vẫn chơi được." %}</p>
+  <div class="grid">
 {% assign items = site.pages | where: 'layout', 'item' | sort: 'order' %}
 {% for item in items %}
-  {% assign kind = site.data.kinds[item.kind] %}
-  {% assign play = item.url | append: 'play/index.html' %}{% assign built = site.static_files | where: 'path', play | first %}
-  {% assign art = item.url | append: 'cover.png' %}{% assign cover = site.static_files | where: 'path', art | first %}
-  <article id="item-{{ item.url | remove: '/' }}">
-    {% if cover %}<img class="cover" src="{{ art | relative_url }}" alt="">{% else %}<img class="cover" src="{{ item.url | append: 'icons/icon-512.png' | relative_url }}" alt="">{% endif %}
-    <div>
-      <p class="kind">{% include t.html en=kind.en vi=kind.vi %}</p>
-      <h2><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h2>
+  {% assign kind = site.data.kinds[item.kind] %}{% assign play = item.url | append: 'play/index.html' %}{% assign built = site.static_files | where: 'path', play | first %}
+  <article id="item-{{ item.url | remove: '/' }}" style="--c: {{ item.color }}">
+    <a class="art" href="{{ item.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ item.image | relative_url }}" alt="" width="1200" height="630"></a>
+    <div class="body">
+      <p class="meta"><b>{% include t.html en=kind.en vi=kind.vi %}</b> {% include t.html en=item.who vi=item.who_vi %}</p>
+      <h3><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
       <p>{% include t.html en=item.summary vi=item.summary_vi %}</p>
-      <p class="actions">{% if built %}<a class="button" href="{{ item.url | append: 'play/' | relative_url }}">{% include t.html en=kind.open vi=kind.open_vi %}<span class="sr"> {{ item.title }}</span></a> <a class="button quiet" href="{{ item.url | relative_url }}">{% include t.html en="Install" vi="Cài đặt" %}<span class="sr"> {{ item.title }}</span></a>{% else %}{% include t.html en="Coming soon" vi="Sắp ra mắt" %}{% endif %}</p>
+      <p class="learn"><b>{% include t.html en="Good practice for" vi="Rèn luyện" %}</b> {% include t.html en=item.learn vi=item.learn_vi %}</p>
+      <p class="actions">{% if built %}<a class="button" href="{{ item.url | append: 'play/' | relative_url }}">{% include t.html en=kind.open vi=kind.open_vi %}<span class="sr"> {{ item.title }}</span></a> <a class="button quiet" href="{{ item.url | relative_url }}">{% include t.html en="Install" vi="Cài đặt" %}<span class="sr"> {{ item.title }}</span></a>{% else %}<b>{% include t.html en="Coming soon" vi="Sắp ra mắt" %}</b>{% endif %}</p>
     </div>
   </article>
 {% endfor %}
-</main>
-<section class="text">
-  <h2>{% include t.html en="About Gamimato" vi="Về Gamimato" %}</h2>
-  <p>{% include t.html en="People learn best by trying things. Gamimato is one place for small interactive things to try: easy to start, and worth your time." vi="Chúng ta học tốt nhất khi được tự tay thử. Gamimato là nơi tập hợp những sản phẩm tương tác nhỏ để bạn thử: dễ bắt đầu và đáng thời gian của bạn." %}</p>
-  <p class="note">{% include t.html en="Your progress stays on your device." vi="Tiến trình của bạn chỉ nằm trên thiết bị của bạn." %}</p>
+  </div>
 </section>
+
+<section class="promises"><div class="wrap">
+  <h2>{% include t.html en="Three promises" vi="Ba lời hứa" %}</h2>
+  <div class="three">
+    <div><h3>{% include t.html en="No Ads" vi="Không quảng cáo" %}</h3><p>{% include t.html en="Nothing pops up in the middle of your turn, and nobody uses our games to sell you things." vi="Đang chơi sẽ không có gì nhảy ra giữa chừng, cũng không ai mượn trò chơi để bán hàng cho bạn." %}</p></div>
+    <div><h3>{% include t.html en="No Payment" vi="Không thu phí" %}</h3><p>{% include t.html en="There is no shop, no coins and no account. You get the whole thing, the same as everybody else." vi="Không cửa hàng, không nạp xu, không cần tài khoản. Bạn có trọn vẹn mọi thứ, như tất cả mọi người." %}</p></div>
+    <div><h3>{% include t.html en="Educational" vi="Có tính giáo dục" %}</h3><p>{% include t.html en="It has to be fun first. But you should also walk away a little better at something, like planning ahead or splitting the work in a team." vi="Trước hết là phải vui. Nhưng chơi xong bạn cũng nên giỏi hơn một chút ở điều gì đó, như tính trước vài nước hay chia việc trong đội." %}</p></div>
+  </div>
+</div></section>
+
+<section class="wrap why">
+  <div class="pair" aria-hidden="true"><img src="{{ '/img/cast/red.svg' | relative_url }}" alt="" width="208" height="252"><img src="{{ '/img/cast/gold.svg' | relative_url }}" alt="" width="208" height="252"></div>
+  <div>
+    <h2>{% include t.html en="Why we make these" vi="Vì sao có Gamimato" %}</h2>
+    <p>{% include t.html en="People learn fastest when they are having a good time, and a good time is easier to have with someone sitting next to you. So we make small things, polish them longer than we probably should, and leave them here for anyone who wants them." vi="Người ta học nhanh nhất lúc đang vui, mà có người ngồi chơi cùng thì dễ vui hơn. Thế nên tụi mình làm những thứ nho nhỏ, chau chuốt (có khi hơi quá) lâu, rồi để ở đây cho ai thích thì cứ lấy mà chơi." %}</p>
+    <p>{% include t.html en="Try one with your kids, your parents or an old friend tonight." vi="Tối nay thử một ván với con, với bố mẹ, hoặc với đứa bạn lâu rồi chưa gặp nhé." %}{% if site.email %} {% include t.html en="And if something made you laugh, or drove you mad, write to us at" vi="Còn nếu có gì làm bạn buồn cười, hoặc bực mình, thì viết cho tụi mình ở" %} <a href="mailto:{{ site.email }}">{{ site.email }}</a>.{% endif %}</p>
+  </div>
+</section>
+</main>

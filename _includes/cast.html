@@ -1,0 +1,2 @@
+{% comment %} The family portrait: characters from the games. Decoration only. {% endcomment %}
+<div class="cast" aria-hidden="true">{% assign cast = "mandarin.svg clown.webp builder.webp scout.webp swat.webp red.svg gold.svg pawn.svg" | split: " " %}{% for who in cast %}<img class="{{ who | split: '.' | first }}" src="{{ '/img/cast/' | append: who | relative_url }}" alt="">{% endfor %}</div>
