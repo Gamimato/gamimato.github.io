@@ -65,6 +65,11 @@ img { display: block; max-width: 100%; height: auto }
 .grid h3 a:hover { text-decoration: underline }
 .grid .who { margin-top: .25rem; color: var(--bright); font-weight: 700 }
 .grid .actions { margin-top: auto; padding-top: 1.25rem }
+@media (max-width: 60rem) {
+  .grid .actions { gap: .5rem }
+  .grid .button { min-width: 0; padding-inline: .6rem; font-size: 1rem }
+}
+@media (max-width: 30rem) { .grid .button { flex: 1 1 auto } }
 
 dl { margin: 2rem 0 2.5rem }
 dt { font: 700 1.3125rem/1.4 Merriweather, Georgia, serif; text-wrap: balance }
