@@ -3,9 +3,11 @@
 const INK = '#141414'
 const BODY = 'M-4-47C26-50 49-26 48 3C47 31 27 48 0 48C-28 48-48 28-48 0C-48-27-30-45-4-47Z'
 export const SKIN = {
-  red: { base: '#ed1c24', dark: '#b30f1b', blush: '#a50d18' },
-  blue: { base: '#00a9ec', dark: '#0079bd', blush: '#5b6fc0' },
+  quan: { base: '#ed1c24', dark: '#b30f1b', blush: '#a50d18' },
+  dan: { base: '#00a9ec', dark: '#0079bd', blush: '#5b6fc0' },
 }
+// The page can recolour a farmer with .court in style.css
+const FARMER = Object.fromEntries(Object.entries(SKIN.dan).map(([part, colour]) => [part, `var(--${part}, ${colour})`]))
 // Needed once per page
 export const DEFS = `<clipPath id="body"><path d="${BODY}"/></clipPath>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0f7"/><stop offset=".62" stop-color="#fff"/><stop offset=".7" stop-color="#f4f8dc"/><stop offset="1" stop-color="#cfe07c"/></linearGradient>`
@@ -15,7 +17,7 @@ const ink = d => `<path d="${d}" fill="${INK}"/>`
 const dot = (x, y, r, c = INK) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
 
 function ball(skin, blush) {
-  const s = SKIN[skin]
+  const s = skin === 'dan' ? FARMER : SKIN[skin]
   return `<path d="${BODY}" fill="${s.base}"/><g clip-path="url(#body)">
 <path d="M-60-60H60V60H-60ZM-10-58A52 50 0 1 0-10 42A52 50 0 1 0-10-58Z" fill="${s.dark}" fill-rule="evenodd"/>
 ${blush.map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="6" fill="${s.blush}" opacity=".75"/>`).join('')}</g>
@@ -67,14 +69,14 @@ const EYES = {
   weep: () => line('M-26-20L-6-12-25-7M27-22L7-13 26-9', 5),
   wide: () => round(-14, -15, 0, 0, 13) + round(15, -17, 0, 0, 13),
   aside: () => round(-13, -14, 6, -3) + round(13, -16, 6, -3) + line('M-24-30L-6-32M6-34L24-33', 4),
-  lids: () => [[-14, -14], [14, -16]].map(([x, y]) => white(x, y, 11) + dot(x, y + 4, 3.4) + `<path d="M${x - 11.9} ${y + .5}A11.9 11.9 0 0 1 ${x + 11.9} ${y + .5}Z" fill="${SKIN.red.dark}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`).join(''),
+  lids: () => [[-14, -14], [14, -16]].map(([x, y]) => white(x, y, 11) + dot(x, y + 4, 3.4) + `<path d="M${x - 11.9} ${y + .5}A11.9 11.9 0 0 1 ${x + 11.9} ${y + .5}Z" fill="${FARMER.dark}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`).join(''),
   angry: () => half(-15, -14, 24, 14) + half(15, -16, -26, 14) + brows(-32, -36, 6),
   mad: () => round(-14, -10, 4, 2, 11.5) + round(14, -12, -4, 2, 11.5) + brows(-34, -38, 8),
   glare: () => round(-14, -11, 4, 1, 12.5) + half(15, -13, -18, 12) + brows(-30, -32, 7),
 }
 export function dan(mood = 'grin', { hat = true } = {}) {
   const [eyes, mouth] = DAN[mood]
-  return ball('red', [[-31, 0], [30, -2]]) + EYES[eyes]() + mouth +
+  return ball('dan', [[-31, 0], [30, -2]]) + EYES[eyes]() + mouth +
     (hat ? `<path d="M-41-33L-15-71Q-12-74-8-71L47-42Q8-50-41-33Z" fill="${INK}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M-32-39L-13-66" stroke="#5a5a5a" stroke-width="2.5" stroke-linecap="round"/>` : '')
 }
 
@@ -95,13 +97,13 @@ export function quan(mood = 'normal') {
   const [eye, mouth, sweat] = QUAN[mood] || QUAN.normal
   const eyes = white(-7, -31, 11.3) + white(16, -28, 11.3) + (
     eye === 'shut' ? line('M-13-28Q-8-37-1-30', 3) + line('M10-25Q16-34 22-26', 3)
-    : eye === 'down' ? dot(-9, -24, 3) + dot(14, -21, 3) + `<path d="M-19-32A12 12 0 0 1 5-31Z M4-29A12 12 0 0 1 28-28Z" fill="${SKIN.blue.dark}"/>`
+    : eye === 'down' ? dot(-9, -24, 3) + dot(14, -21, 3) + `<path d="M-19-32A12 12 0 0 1 5-31Z M4-29A12 12 0 0 1 28-28Z" fill="${SKIN.quan.dark}"/>`
     : dot(-9, -25, 3) + dot(11, -23, 3))
-  return ball('blue', [[-31, -16], [31, -10]]) + eyes + mouth + HAT +
+  return ball('quan', [[-31, -16], [31, -10]]) + eyes + mouth + HAT +
     (sweat ? `<path d="M-34-26C-28-17-26-13-27-9A7 7 0 0 1-41-9C-42-13-38-18-34-26Z" fill="#d9f3ff" stroke="${INK}" stroke-width="2"/>` : '')
 }
 
-export function fan(paper = 'red', hand = 'blue') {
+export function fan(paper = 'dan', hand = 'quan') {
   const n = 7, pt = (r, i) => { const a = (-160 + i * 140 / n) * Math.PI / 180; return `${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}` }
   let folds = '', ribs = ''
   for (let i = 0; i < n; i++) {
@@ -134,11 +136,11 @@ export function logo() {
   })
   return `<path d="${burst}Z" fill="#ffe600"/>` +
     at(52, 86, .98, dan('oh')) +
-    `<path d="M112 14Q122 32 135 13" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M112 14Q122 32 135 13" fill="none" stroke="${SKIN.red.base}" stroke-width="7" stroke-linecap="round"/>` +
-    glyph('A', 88, 42, 1.12, -6, SKIN.red.base) + glyph('N', 143, 44, .9, 8, SKIN.red.base) +
-    `<path d="M262 96L281 88 303 122 284 133Z" fill="${SKIN.blue.base}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>` + // the tail of the Q
+    `<path d="M112 14Q122 32 135 13" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M112 14Q122 32 135 13" fill="none" stroke="${SKIN.dan.base}" stroke-width="7" stroke-linecap="round"/>` +
+    glyph('A', 88, 42, 1.12, -6, SKIN.dan.base) + glyph('N', 143, 44, .9, 8, SKIN.dan.base) +
+    `<path d="M262 96L281 88 303 122 284 133Z" fill="${SKIN.quan.base}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>` + // the tail of the Q
     at(246, 72, 1.12, quan('panic')) +
-    glyph('U', 300, 40, 1, -5, SKIN.blue.base) + glyph('A', 346, 44, 1.16, 4, SKIN.blue.base) + glyph('N', 409, 52, .92, 12, SKIN.blue.base) +
+    glyph('U', 300, 40, 1, -5, SKIN.quan.base) + glyph('A', 346, 44, 1.16, 4, SKIN.quan.base) + glyph('N', 409, 52, .92, 12, SKIN.quan.base) +
     `<g transform="translate(146 141) rotate(-3)"><clipPath id="strip"><rect width="205" height="32" rx="16"/></clipPath><g clip-path="url(#strip)">${tiles}</g><rect width="205" height="32" rx="16" fill="none" stroke="${INK}" stroke-width="3.5"/></g>`
 }
 export const LOGO_BOX = '-4 -20 468 200'
@@ -151,7 +153,7 @@ export function scene() {
 }
 
 // The mandarin with two fans, for the winner
-export const winner = () => shadow() + at(-62, -18, .95, fan('red'), -28) + at(62, -22, .95, fan('red'), 28) + quan('laugh')
+export const winner = () => shadow() + at(-62, -18, .95, fan('dan'), -28) + at(62, -22, .95, fan('dan'), 28) + quan('laugh')
 
 // Two farmers over a game drawn on the ground, the mandarin peeps in. First help pages.
 export function story() {

@@ -294,6 +294,7 @@ const resized = new ResizeObserver(layout) // also when the panels grow
 function arrange(c) {
   const list = game.cells[c], r = game.g.cells[c], place = p => css(game.g.turned(c) ? turn180(r, p) : p)
   spots(r, c, list.length, !!list.quan).forEach((p, i) => { list[i].el.style.transform = place(p) })
+  if (QUAN.includes(c)) for (const s of list) s.el.classList.add('court')
   if (list.quan) {
     list.quan.el.style.transform = place(quanSpot(r, list.length))
     // Five citizens around him: now he can be captured
@@ -511,7 +512,7 @@ function board({ n = [], q = [0, 0], on, tints = [], under = '', extra = '', box
   let s = frame(G) + tints.map(t => tint(...t)).join('') + under
   G.cells.forEach((r, c) => {
     const quan = QUAN.includes(c) && q[c === 5 ? 0 : 1], k = n[c] || 0
-    let cell = spots(r, c, k, quan).map((p, i) => `<use href="#dan-${owner(c) || c === 5 ? art.REST[(i * 2 + c) % art.REST.length] : art.FIERCE[(i + c) % art.FIERCE.length]}" transform="translate(${p.x} ${p.y}) scale(${p.k}) rotate(${p.a})"/>`).join('')
+    let cell = spots(r, c, k, quan).map((p, i) => `<use href="#dan-${owner(c) || c === 5 ? art.REST[(i * 2 + c) % art.REST.length] : art.FIERCE[(i + c) % art.FIERCE.length]}" transform="translate(${p.x} ${p.y}) scale(${p.k}) rotate(${p.a})"${QUAN.includes(c) ? ' class="court"' : ''}/>`).join('')
     if (quan) { const p = quanSpot(r, k); cell += art.at(p.x, p.y, p.k, art.quan(k > 4 ? 'worry' : 'normal')) }
     s += on && !on.includes(c) ? `<g opacity=".3">${cell}</g>` : cell
   })

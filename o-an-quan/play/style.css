@@ -54,7 +54,12 @@ input { font: inherit; font-size: 1rem; min-height: 44px; padding: 0 .8em; borde
 .table { grid-area: table; position: relative; min-height: 0; }
 #board { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 #board text { font: 600 13px var(--sans); fill: #5d6b2c; pointer-events: none; }
-.stone { transition: transform calc(.26s * var(--pace, 1)) cubic-bezier(.3, .1, .3, 1); pointer-events: none; }
+/* Citizens turn red, like the mandarin, on their way into his land. Colours as SKIN in art.js */
+@property --base { syntax: '<color>'; inherits: true; initial-value: #00a9ec; }
+@property --dark { syntax: '<color>'; inherits: true; initial-value: #0079bd; }
+@property --blush { syntax: '<color>'; inherits: true; initial-value: #5b6fc0; }
+.court { --base: #ed1c24; --dark: #b30f1b; --blush: #a50d18; }
+.stone { transition: transform calc(.26s * var(--pace, 1)) cubic-bezier(.3, .1, .3, 1), --base .3s, --dark .3s, --blush .3s; pointer-events: none; }
 .stone.up { filter: drop-shadow(0 14px 5px #0004); }
 .stone.fly { transition: transform calc(.5s * var(--pace, 1)) cubic-bezier(.5, -.3, .7, 1); }
 .stone.angry use { animation: stomp 1.1s infinite; }
