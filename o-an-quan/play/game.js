@@ -2,6 +2,7 @@ import * as art from './art.js'
 import { TEXT } from './text.js'
 import { QUAN, owner, newGame, play, choose, canPlay, score } from './rules.js'
 import { GUIDE } from './guide.js'
+import { LINE, RULES, gentle, lesson } from './tutorial.js'
 
 const $ = (q, el = document) => el.querySelector(q)
 const app = $('#app'), dialog = $('#ask')
@@ -11,10 +12,10 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)')
 
 // ---------- settings
 const KEY = 'o-an-quan'
-const opt = { music: true, sound: true, lang: navigator.language.startsWith('vi') ? 'vi' : 'en', citizens: 5, value: 5, small: true, speed: 'medium', names: ['', ''], since: 4.2 }
+const opt = { music: true, sound: true, lang: navigator.language.startsWith('vi') ? 'vi' : 'en', citizens: 5, value: 5, small: false, speed: 'medium', names: ['', ''], taught: false, since: 5 }
 try {
   const saved = JSON.parse(localStorage.getItem(KEY)) || {}
-  if (!saved.since) delete saved.small // saved before 4.2, when small mandarins were safe by default: start from the new default once
+  if (!(saved.since >= 5)) { delete saved.small; saved.since = 5 } // 4.2 to 4.4 allowed small mandarins by default: start from the new default once
   Object.assign(opt, saved)
 } catch { /* first visit, or storage is blocked */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(opt)) } catch { /* play on without saving */ } }
@@ -128,10 +129,10 @@ const hero = () => svg('-72 -78 144 140', art.shadow(50, 60) + art.quan('panic')
 const page = (cls, inner, handlers) => show(`menu ${cls}`, hero() + `<main>${logo()}${inner}</main>`, handlers)
 
 function menu() {
-  page('main', `<nav>${button('one', T.one)}${button('two', T.two)}${button('settings', T.settings)}${button('help', T.help)}${installer ? button('install', T.install, 'red') : ''}</nav>
+  page('main', `<nav>${button('learn', T.learn.menu)}${button('one', T.one)}${button('two', T.two)}${button('settings', T.settings)}${button('help', T.help)}${installer ? button('install', T.install, 'red') : ''}</nav>
     <p class="langs"><button data-go="vi" lang="vi" aria-pressed="${opt.lang === 'vi'}">Tiếng Việt</button><button data-go="en" lang="en" aria-pressed="${opt.lang === 'en'}">English</button><button data-go="info">${T.info}</button></p>
     <a class="gamimato" href="https://gamimato.com/" target="_blank" rel="noopener" aria-label="Gamimato, more games and apps"><img src="gamimato.svg" alt="" width="209" height="48"><img src="gamimato-pressed.svg" alt="" width="209" height="48"></a>`, {
-    one: () => { enter(); levels() }, two: () => { enter(); names() }, settings: () => { enter(); settings() }, help: () => { enter(); help(0) }, info: () => { enter(); info() },
+    learn: () => { enter(); learn() }, one: () => { enter(); levels() }, two: () => { enter(); names() }, settings: () => { enter(); settings() }, help: () => { enter(); help(0) }, info: () => { enter(); info() },
     vi: () => language('vi'), en: () => language('en'), install: () => installer?.prompt(),
   })
 }
@@ -209,7 +210,8 @@ const turn180 = (r, p) => ({ ...p, x: 2 * r.x + r.w - p.x, y: 2 * r.y + r.h - p.
 const css = p => `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) scale(${p.k.toFixed(3)}) rotate(${p.a || 0}deg)`
 // The chosen land, and the two arrow buttons beside the board that never cover a stone
 const chosen = r => `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="#ffe9a3" stroke="#141414" stroke-width="5"/>`
-const way = (x, y, size, angle, attrs = '') => `<g class="way" ${attrs} transform="translate(${x} ${y}) scale(${size / 50})"><rect class="drop" x="-25" y="-21" width="50" height="50" rx="15"/><g class="key"><rect x="-25" y="-25" width="50" height="50" rx="15"/><path d="M-16-7H1V-18L20 0 1 18V7H-16Z" transform="rotate(${angle}) scale(.9)"/></g></g>`
+const marked = r => `<rect class="mark" x="${r.x + 3}" y="${r.y + 3}" width="${r.w - 6}" height="${r.h - 6}" rx="14"/>`
+const way = (x, y, size, angle, cls = '', attrs = '') => `<g class="way ${cls}" ${attrs} transform="translate(${x} ${y}) scale(${size / 50})"><rect class="drop" x="-25" y="-21" width="50" height="50" rx="15"/><g class="key"><rect x="-25" y="-25" width="50" height="50" rx="15"/><path d="M-16-7H1V-18L20 0 1 18V7H-16Z" transform="rotate(${angle}) scale(.9)"/></g></g>`
 // Room for the buttons: a lane on every side where someone chooses, or the free corners of a phone held sideways
 function fit(box, face, both) {
   const short = innerHeight <= 460 && innerWidth > innerHeight, size = Math.max(48, Math.min(64, Math.min(innerWidth, innerHeight) * .075))
@@ -233,23 +235,24 @@ function fit(box, face, both) {
 
 // ---------- playing
 const mode = level => level === null ? 'two players' : ['easy', 'normal', 'difficult'][level] // for the site's play counts
-async function start(level) {
-  const names = [0, 1].map(p => p && level !== null ? T.computer : (level === null && opt.names[p]) || `${T.player} ${p + 1}`)
+async function start(level, coach) {
+  const names = coach ? [T.learn.you, T.computer] : [0, 1].map(p => p && level !== null ? T.computer : (level === null && opt.names[p]) || `${T.player} ${p + 1}`)
   const face = level === null && matchMedia('(hover: none) and (pointer: coarse)').matches // a phone or tablet between two players
-  const me = game = { level, names, face, s: newGame(opt), cells: [], shown: { got: [0, 0], quan: [0, 0] }, busy: true, pick: null }
-  show(face ? 'play face' : 'play', `
+  const me = game = { level, names, face, coach, s: newGame(coach ? RULES : opt), cells: [], shown: { got: [0, 0], quan: [0, 0] }, busy: true, pick: null }
+  show(coach ? 'play learn' : face ? 'play face' : 'play', `
     <section class="panel p1"></section><section class="panel p0"></section>
     ${logo()}
-    <div class="tools">${tool('home', 'home', T.home)}${tool('redo', 'redo', T.redo)}${face ? '' : tool('flag', 'flag', T.flag)}${tool('music', opt.music ? 'tune' : 'mute', T.music)}${tool('sound', opt.sound ? 'on' : 'off', T.sound)}</div>
-    <div class="table"><svg id="board" role="group" aria-label="Ô Ăn Quan"><g class="base"></g><g class="under"></g><g class="stones"></g><g class="hits"></g></svg><div class="shout" role="status"></div></div>`, {
+    <div class="tools">${tool('home', 'home', T.home)}${tool('redo', 'redo', T.redo)}${face || coach ? '' : tool('flag', 'flag', T.flag)}${tool('music', opt.music ? 'tune' : 'mute', T.music)}${tool('sound', opt.sound ? 'on' : 'off', T.sound)}</div>
+    <div class="table"><svg id="board" role="group" aria-label="Ô Ăn Quan"><g class="base"></g><g class="under"></g><g class="stones"></g><g class="hits"></g></svg><div class="shout" role="status"></div></div>${coach ? '<aside class="coach" role="status"></aside>' : ''}`, {
     home: () => history.state ? history.back() : menu(),
-    redo: async () => { if (await ask(T.restart, [['', T.no], ['yes', T.yes]]) === 'yes') start(level) },
+    redo: async () => { if (await ask(T.restart, [['', T.no], ['yes', T.yes]]) === 'yes') coach ? learn() : start(level) },
     flag: async () => {
       const p = me.s.turn
       if (await ask(T.resign(names[p]), [['', T.no], ['yes', T.yes]], face && p) === 'yes' && game === me) result(me, 1 - p, false)
     },
     music: b => { opt.music = !opt.music; save(); playMusic(); b.innerHTML = icon(opt.music ? 'tune' : 'mute') },
     sound: b => { opt.sound = !opt.sound; save(); b.innerHTML = icon(opt.sound ? 'on' : 'off') },
+    ...coach?.actions,
   })
   $('#board').style.setProperty('--pace', pace())
   const layer = $('.stones')
@@ -261,6 +264,7 @@ async function start(level) {
   layout()
   resized.disconnect()
   resized.observe($('.table'))
+  if (coach) return coach.begin(me)
   const first = await ask(T.first, [['0', names[0]], ['1', names[1]]], face && 'both')
   if (game !== me) return
   if (first === '') { game = null; return leave() }
@@ -313,36 +317,37 @@ function refresh() {
   const { s, g, names, level, busy, pick, shown } = game, human = p => level === null || !p
   for (const p of [0, 1]) {
     const now = s.turn === p && !s.over
-    const status = !now ? T.waiting : !human(p) ? (busy ? T.moving : T.thinking) : busy ? T.moving : pick === null ? T.pick : T.direction
+    const status = !now ? T.waiting : game.paused ? '&nbsp;' : !human(p) ? (busy ? T.moving : T.thinking) : busy ? T.moving : pick === null ? T.pick : T.direction
     const el = $(`.p${p}`)
     el.classList.toggle('now', now)
     el.innerHTML = `${svg(HEAD, `<use href="#dan-${now ? 'determined' : 'smile'}"/>`, 'who')}<b class="name">${esc(names[p])}</b><span class="status">${status}</span>
       <span class="got">${svg(HEAD, '<use href="#dan-smile"/>')}${shown.got[p]} ${svg('-60 -76 120 128', art.quan())}${shown.quan[p]}</span><strong class="score">${shown.got[p] + shown.quan[p] * s.value}</strong>${game.face ? tool('flag', 'flag', T.flag) : ''}`
     if (game.face) $('.tool', el).hidden = !now
   }
-  const mine = !busy && human(s.turn)
+  const mine = !busy && human(s.turn), aim = mine && game.aim, may = c => canPlay(s, c) && !(game.only && c !== aim[0])
   let hits = ''
   g.cells.forEach((r, c) => {
-    const n = game.cells[c].length, can = mine && canPlay(s, c)
+    const n = game.cells[c].length, can = mine && may(c)
     hits += `<text x="${r.x + (QUAN.includes(c) ? r.w / 2 : r.w - 7)}" y="${r.y + r.h - 7}" text-anchor="${QUAN.includes(c) ? 'middle' : 'end'}"${g.turned(c) ? ` transform="rotate(180 ${r.x + r.w / 2} ${r.y + r.h / 2})"` : ''}>${n || ''}</text>`
     if (can) hits += `<rect class="cell" data-c="${c}" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" tabindex="0" role="button" aria-pressed="${pick === c}" aria-label="${T.land(n)}"/>`
   })
   if (pick !== null) {
     const v = g.upright, at = g.spot(pick), d = g.size * .56, sign = v === (owner(pick) === 0) ? 1 : -1 // +1 is right for the lower player and up for the right one
-    for (const i of [-1, 1]) hits += way(at.x + (v ? 0 : i * d), at.y + (v ? i * d : 0), g.size, v ? i * 90 : i < 0 ? 180 : 0, `data-d="${-i * sign}" role="button" tabindex="0" aria-label="${v ? i < 0 ? T.up : T.down : i < 0 ? T.left : T.right}"`)
+    for (const i of [-1, 1]) hits += way(at.x + (v ? 0 : i * d), at.y + (v ? i * d : 0), g.size, v ? i * 90 : i < 0 ? 180 : 0, !(aim && aim[0] === pick) ? '' : aim[1] === -i * sign ? 'aim' : game.only ? 'off' : '', `data-d="${-i * sign}" role="button" tabindex="0" aria-label="${v ? i < 0 ? T.up : T.down : i < 0 ? T.left : T.right}"`)
   }
-  $('.under').innerHTML = pick !== null ? chosen(g.cells[pick]) : mine ? g.cells.map((r, c) => canPlay(s, c) ? `<rect class="can" x="${r.x + 2}" y="${r.y + 2}" width="${r.w - 4}" height="${r.h - 4}"/>` : '').join('') : ''
+  $('.under').innerHTML = pick !== null ? chosen(g.cells[pick]) : mine ? g.cells.map((r, c) => may(c) ? `<rect class="can ${aim && aim[0] === c ? 'aim' : ''}" x="${r.x + 2}" y="${r.y + 2}" width="${r.w - 4}" height="${r.h - 4}"/>` : '').join('') : (game.marks || []).map(c => marked(g.cells[c])).join('')
   $('.hits').innerHTML = hits
-  if (!game.face) $('[data-go=flag]').hidden = !human(s.turn)
+  if (!game.face && !game.coach) $('[data-go=flag]').hidden = !human(s.turn)
 }
 function tap(el) {
   if (!game || game.busy || !el) return
-  if (el.dataset.d) return go(game, game.pick, +el.dataset.d)
+  if (el.dataset.d) return game.only && +el.dataset.d !== game.aim[1] ? undefined : go(game, game.pick, +el.dataset.d)
   if (!el.dataset.c) { if (game.pick !== null) { game.pick = null; refresh() } return }
   sfx.click()
   game.pick = +el.dataset.c
   refresh()
   $('.way')?.focus({ preventScroll: true })
+  game.coach?.picked(game)
 }
 app.addEventListener('click', e => { if (e.target.closest('#board')) tap(e.target.closest('.cell,.way') || $('#board')) })
 addEventListener('keydown', e => {
@@ -358,10 +363,11 @@ async function turn(me) {
   me.busy = false
   me.pick = null
   faces()
+  me.coach?.turn(me)
   refresh()
   if (me.level === null || !me.s.turn) return
-  await wait(1000)
-  if (game === me) go(me, ...choose(me.s, me.level))
+  await wait(me.coach ? 1600 : 1000)
+  if (game === me) go(me, ...me.coach ? me.coach.answer(me) : choose(me.s, me.level))
 }
 const flash = async (me, text, ms, to = [me.s.turn]) => { // face to face: to = who should read it
   const el = $('.shout')
@@ -386,14 +392,18 @@ function fly(stones, p) {
 async function go(me, cell, dir) {
   const { s, cells, shown } = me, p = s.turn, before = { got: s.got[p], quan: s.quan[p] }
   me.busy = true
-  me.pick = null
+  me.pick = me.aim = me.only = null
   // Show this player as moving until the animation is over
   const real = { ...s, n: [...s.n], q: [...s.q], got: [...s.got], quan: [...s.quan] }
   const steps = play(real, cell, dir)
   const eaten = steps.filter(x => x.t === 'eat').reduce((a, x) => a + x.n, 0)
   let hand = [], i = 0
   refresh()
-  for (const x of steps) {
+  for (const [at, x] of steps.entries()) {
+    if (me.coach) {
+      await me.coach.step(me, x, x.t === 'refill' ? x.p : p, dir, at)
+      if (game !== me) return
+    }
     if (x.t === 'take') {
       hand = cells[x.c].splice(0)
       for (const h of hand) { mood(h, 'determined'); h.el.classList.remove('angry'); h.el.parentNode.append(h.el); h.el.classList.add('up') }
@@ -464,9 +474,9 @@ setInterval(() => {
 }, 700)
 
 function result(me, winner, counted) {
-  const { s, names, level } = me, alone = level !== null, lost = alone && winner === 1
+  const { s, names, level, coach } = me, alone = level !== null, lost = alone && winner === 1
   game = null
-  window.track?.('game_finish', { mode: mode(level), ...(alone && { result: winner === null ? 'draw' : lost ? 'lose' : 'win' }) })
+  window.track?.('game_finish', { mode: coach ? 'tutorial' : mode(level), ...(alone && { result: winner === null ? 'draw' : lost ? 'lose' : 'win' }) })
   const title = winner === null ? T.draw : !alone ? T.wins(names[winner]) : lost ? T.lose : T.win
   const crowd = m => [[-150, 30, .42], [-112, -48, .32], [152, 24, .42], [118, -56, .32], [-84, 52, .3], [86, 54, .32]].map(([x, y, k], i) => art.at(x, y, k, art.dan(m), (i * 47) % 40 - 20)).join('')
   const pic = winner === null ? art.at(-62, 6, 1, art.shadow() + art.dan('calm')) + art.at(62, 6, 1, art.shadow() + art.dan('calm'))
@@ -475,7 +485,67 @@ function result(me, winner, counted) {
   const head = text => `<h1>${esc(text)}</h1>${counted ? `<p class="scores">${names.map((n, p) => `<span>${esc(n)} <b>${score(s, p)}</b></span>`).join('')}</p>` : ''}`
   const own = p => winner === null ? T.draw : winner === p ? T.win : T.lose // face to face, everyone reads their own result
   show('result', `<main>${me.face ? `<header class="turned">${head(own(1))}</header>` : head(title)}
-    ${svg('-185 -92 370 165', pic, 'pic')}${me.face ? `<header>${head(own(0))}</header>` : ''}<nav>${button('again', T.again)}${button('back', T.back, 'plain')}</nav></main>`, { again: () => start(level), back: leave })
+    ${svg('-185 -92 370 165', pic, 'pic')}${me.face ? `<header>${head(own(0))}</header>` : ''}<nav>${button('again', coach ? T.learn.after : T.again)}${button('back', T.back, 'plain')}</nav></main>`, { again: () => coach ? levels() : start(level), back: leave })
+}
+
+// ---------- the tutorial: a real game with a coach, who stops it to explain each rule the first time it happens
+function learn() {
+  const L = T.learn, seen = new Set(), taught = () => { opt.taught = true; save() }
+  let turns = 0, eaten = false, answer
+  // Without buttons the text just stays there. With them, the promise waits for one.
+  const say = (me, text, buttons = '', marks = [], who = 'dan') => {
+    if (game !== me) return
+    $('.coach').innerHTML = `${svg(FACE, who === 'quan' ? art.quan('evil') : art.dan('cheer'))}<p>${text}</p>${buttons && `<div>${buttons}</div>`}`
+    me.marks = marks
+    me.paused = !!buttons && buttons !== hint
+    refresh()
+    if (!buttons || buttons === hint) return
+    $('.coach .go').focus({ preventScroll: true })
+    return new Promise(r => { answer = r })
+  }
+  const go = (id, label) => button(id, label, 'go'), hint = button('hint', L.hint, 'plain'), ok = go('ok', L.ok)
+  const speak = l => { opt.lang = l; T = TEXT[l]; save(); learn() }
+  start(0, {
+    actions: {
+      ok: () => { $('.coach div')?.remove(); game.paused = false; answer?.() },
+      skip: () => { taught(); game = null; leave() },
+      hint: () => { if (!game || game.busy) return; game.aim = choose(game.s, 2); game.pick = null; say(game, L.hinted, hint) },
+      vi: () => speak('vi'), en: () => speak('en'),
+    },
+    async begin(me) {
+      const other = opt.lang === 'vi' ? 'en' : 'vi'
+      await say(me, L.hello, go('ok', L.begin) + button('skip', L.skip, 'plain') + button(other, TEXT[other].learn.speak, 'plain'))
+      if (game !== me) return
+      enter()
+      taught()
+      window.track?.('game_start', { mode: 'tutorial' })
+      await say(me, L.goal, ok, [0, 1, 2, 3, 4])
+      if (game === me) turn(me)
+    },
+    turn(me) {
+      const plan = LINE[turns]
+      me.marks = []
+      if (me.s.turn) return seen.has('free') || say(me, L.their)
+      me.aim = plan
+      me.only = !!plan
+      if (plan) return say(me, L.turns[turns / 2])
+      say(me, seen.has('free') ? L.your : L.free, hint)
+      seen.add('free')
+    },
+    picked(me) { if (me.only) say(me, L.way) },
+    answer: me => LINE[turns] || gentle(me.s),
+    async step(me, x, p, dir, at) {
+      if (!at) { turns++; eaten = false }
+      if (x.t === 'drop' || !at) return seen.has('sow') || (seen.add('sow'), say(me, L.sow))
+      // the board on screen is right up to this step, the real one is already further
+      const now = { n: me.cells.map(list => list.length) }
+      const [key, n, marks] = x.t === 'take' ? ['again', 0, [x.c]] : lesson(x, p, dir, now, eaten)
+      eaten ||= x.t === 'eat'
+      const text = typeof L[key] === 'function' ? L[key](n) : L[key], who = key === 'small' || key === 'mandarin' ? 'quan' : 'dan'
+      if (!seen.has(key)) { seen.add(key); await say(me, text, ok, marks, who); if (game === me) { me.marks = []; refresh() } }
+      else if (x.t !== 'take') say(me, text, '', [], who)
+    },
+  })
 }
 
 // ---------- the guide: the pages and positions of the 2013 game, drawn on the same board
@@ -566,4 +636,4 @@ function help(i) {
   })
 }
 
-menu()
+opt.taught ? menu() : learn()
