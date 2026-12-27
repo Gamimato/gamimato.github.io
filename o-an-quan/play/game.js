@@ -11,8 +11,12 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)')
 
 // ---------- settings
 const KEY = 'o-an-quan'
-const opt = { music: true, sound: true, lang: navigator.language.startsWith('vi') ? 'vi' : 'en', citizens: 5, value: 5, small: false, speed: 'medium', names: ['', ''] }
-try { Object.assign(opt, JSON.parse(localStorage.getItem(KEY))) } catch { /* first visit, or storage is blocked */ }
+const opt = { music: true, sound: true, lang: navigator.language.startsWith('vi') ? 'vi' : 'en', citizens: 5, value: 5, small: true, speed: 'medium', names: ['', ''], since: 4.2 }
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY)) || {}
+  if (!saved.since) delete saved.small // saved before 4.2, when small mandarins were safe by default: start from the new default once
+  Object.assign(opt, saved)
+} catch { /* first visit, or storage is blocked */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(opt)) } catch { /* play on without saving */ } }
 // How long the moving stones take, compared to fast
 const PACE = { fast: 1, medium: 1.7, slow: 2.6 }

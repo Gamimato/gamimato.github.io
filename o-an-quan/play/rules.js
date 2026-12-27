@@ -26,7 +26,7 @@ export function play(s, cell, dir) {
     if (hand) { s.n[a]++; hand--; at = a; ate = false; steps.push({ t: 'drop', c: a }); continue }
     if (QUAN.includes(a)) break
     if (!empty(a)) { if (ate) break; take(a); continue }
-    // A mandarin with fewer than 5 citizens is still too small to capture
+    // Unless small mandarins are allowed, one with fewer than 5 citizens is still too small to capture
     if (empty(b) || (s.q[b] && s.n[b] < 5 && !s.small)) break
     steps.push({ t: 'eat', c: b, p, n: s.n[b], q: s.q[b] })
     s.got[p] += s.n[b]; s.quan[p] += s.q[b]; s.n[b] = s.q[b] = 0
