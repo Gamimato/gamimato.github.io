@@ -1,4 +1,4 @@
-const PREFIX = "o-an-quan@", CACHE = PREFIX + "406f341bd631";
+const PREFIX = "o-an-quan@", CACHE = PREFIX + "fc3cb5fbfba2";
 const FILES = ["./", "art.js", "fonts/OFL-BeVietnamPro.txt", "fonts/OFL-Merriweather.txt", "fonts/be-vietnam-pro-400-latin-ext.woff2", "fonts/be-vietnam-pro-400-latin.woff2", "fonts/be-vietnam-pro-400-vietnamese.woff2", "fonts/be-vietnam-pro-600-latin-ext.woff2", "fonts/be-vietnam-pro-600-latin.woff2", "fonts/be-vietnam-pro-600-vietnamese.woff2", "fonts/be-vietnam-pro-700-latin-ext.woff2", "fonts/be-vietnam-pro-700-latin.woff2", "fonts/be-vietnam-pro-700-vietnamese.woff2", "fonts/fonts.css", "fonts/merriweather-700-latin-ext.woff2", "fonts/merriweather-700-latin.woff2", "fonts/merriweather-700-vietnamese.woff2", "game.js", "gamimato-pressed.svg", "gamimato.svg", "guide.js", "icon.svg", "music.mp3", "rules.js", "style.css", "text.js"];
 // One file at a time, so an interrupted download carries on at the next visit.
 addEventListener("install", e => e.waitUntil((async () => {

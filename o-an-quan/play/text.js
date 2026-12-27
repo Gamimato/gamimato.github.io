@@ -10,7 +10,7 @@ export const TEXT = {
     music: 'Music', sound: 'Sound effects', citizens: 'Citizens per land', value: 'Value of the mandarin', small: 'Capture small mandarins', on: 'On', off: 'Off', language: 'Language', speed: 'Moving speed', speeds: { fast: 'Fast', medium: 'Medium', slow: 'Slow' },
     home: 'Leave', flag: 'Resign', redo: 'Restart', prev: 'Previous', next: 'Next', done: 'Got it!',
     land: n => `Land with ${n} citizens`, left: 'Left', right: 'Right', up: 'Up', down: 'Down',
-    credits: ['A <a href="../../" target="_blank" rel="noopener">Gamimato</a> game', 'Version 4.3'],
+    credits: ['A <a href="../../" target="_blank" rel="noopener">Gamimato</a> game', 'Version 4.4'],
     guide: { you: 'You', them: 'Opponent', yours: 'Your 5 lands', theirs: 'Your opponent’s 5 lands', quan: 'Mandarin', empty: 'empty', two: 'Two empty lands', next: 'A mandarin land is next' },
     pages: [
       ['A game from the village yard', 'Ô Ăn Quan is a traditional Vietnamese game. It is fun and relaxing, and it trains counting, calculating and strategic thinking.'],
@@ -35,7 +35,7 @@ export const TEXT = {
     music: 'Nhạc nền', sound: 'Âm thanh', citizens: 'Số dân trên 1 ô', value: 'Giá trị của Quan', small: 'Được ăn quan non', on: 'Bật', off: 'Tắt', language: 'Ngôn ngữ', speed: 'Tốc độ đi quân', speeds: { fast: 'Nhanh', medium: 'Vừa', slow: 'Chậm' },
     home: 'Thoát', flag: 'Đầu hàng', redo: 'Chơi lại', prev: 'Về trước', next: 'Tiếp theo', done: 'Đã hiểu!',
     land: n => `Ô có ${n} dân`, left: 'Trái', right: 'Phải', up: 'Lên', down: 'Xuống',
-    credits: ['Một trò chơi của <a href="../../" target="_blank" rel="noopener">Gamimato</a>', 'Phiên bản 4.3'],
+    credits: ['Một trò chơi của <a href="../../" target="_blank" rel="noopener">Gamimato</a>', 'Phiên bản 4.4'],
     guide: { you: 'Bạn', them: 'Đối thủ', yours: '5 ô của bạn', theirs: '5 ô của đối thủ', quan: 'Ô Quan', empty: 'trống', two: '2 ô trống liền nhau', next: 'Kế tiếp là ô Quan' },
     pages: [
       ['Trò chơi sân đình', 'Ô Ăn Quan là một trò chơi truyền thống của trẻ em Việt Nam, vừa mang tính giải trí vừa giúp rèn luyện khả năng đếm, tính toán, tư duy chiến thuật.'],

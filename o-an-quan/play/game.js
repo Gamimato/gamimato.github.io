@@ -122,7 +122,7 @@ let installer = null
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installer = e; if (app.classList.contains('main')) menu() })
 addEventListener('appinstalled', () => { installer = null; if (app.classList.contains('main')) menu() })
 
-const CROWD = [[60, 60, .5, 'smirk'], [150, 92, .72, 'wow'], [232, 52, .46, 'oh'], [330, 98, .98, 'grin'], [452, 84, .74, 'shout'], [520, 52, .56, 'oh'], [604, 74, .68, 'happy']]
+const CROWD = [[60, 60, .5, 'smile'], [150, 92, .72, 'scared'], [232, 52, .46, 'calm'], [330, 98, .98, 'cheer'], [452, 84, .74, 'angry'], [520, 52, .56, 'nervous'], [604, 74, .68, 'determined']]
 const hero = () => svg('-72 -78 144 140', art.shadow(50, 60) + art.quan('panic'), 'giant') +
   svg('10 0 650 160', [...CROWD].sort((a, b) => a[1] - b[1]).map(([x, y, s, mood]) => art.at(x, y, s, art.shadow() + art.dan(mood))).join(''), 'crowd')
 const page = (cls, inner, handlers) => show(`menu ${cls}`, hero() + `<main>${logo()}${inner}</main>`, handlers)
@@ -273,8 +273,8 @@ function stone(layer, skin) {
   el.setAttribute('class', 'stone')
   layer.append(el)
   const nth = layer.children.length // neighbours get different faces
-  const s = { el, skin, rest: art.REST[nth * 3 % art.REST.length], fierce: art.FIERCE[(nth * 2 + (nth / 5 | 0)) % art.FIERCE.length] }
-  mood(s, skin === 'quan' ? 'normal' : s.rest)
+  const s = { el, skin, rest: art.REST[nth * 5 % art.REST.length], fierce: art.FIERCE[(nth * 2 + (nth / 5 | 0)) % art.FIERCE.length], red: art.RED[nth * 3 % art.RED.length] }
+  mood(s, skin === 'quan' ? 'evil' : s.rest)
   return s
 }
 function mood(s, m) {
@@ -294,18 +294,18 @@ const resized = new ResizeObserver(layout) // also when the panels grow
 function arrange(c) {
   const list = game.cells[c], r = game.g.cells[c], place = p => css(game.g.turned(c) ? turn180(r, p) : p)
   spots(r, c, list.length, !!list.quan).forEach((p, i) => { list[i].el.style.transform = place(p) })
-  if (QUAN.includes(c)) for (const s of list) s.el.classList.add('court')
+  if (QUAN.includes(c)) for (const s of list) { s.el.classList.add('court'); mood(s, s.red) }
   if (list.quan) {
     list.quan.el.style.transform = place(quanSpot(r, list.length))
-    // Five citizens around him: now he can be captured
-    mood(list.quan, list.length >= 5 || (game.s.small && list.length) ? 'worry' : 'normal')
+    // Five citizens around him: a prize everyone wants, and never too small to capture
+    mood(list.quan, list.length >= 5 ? 'worry' : 'evil')
   }
 }
-// Everyone in the lands of the side to move gets fierce, the others relax
+// Everyone in the lands of the side to move gets fierce, the others relax, and the mandarins' people turn nasty
 function faces() {
   game.cells.forEach((list, c) => {
     const angry = !QUAN.includes(c) && owner(c) === game.s.turn && !game.s.over
-    for (const s of list) { mood(s, angry ? s.fierce : s.rest); s.el.classList.toggle('angry', angry) }
+    for (const s of list) { mood(s, QUAN.includes(c) ? s.red : angry ? s.fierce : s.rest); s.el.classList.toggle('angry', angry) }
   })
 }
 // Panels, playable cells, chosen cell
@@ -316,7 +316,7 @@ function refresh() {
     const status = !now ? T.waiting : !human(p) ? (busy ? T.moving : T.thinking) : busy ? T.moving : pick === null ? T.pick : T.direction
     const el = $(`.p${p}`)
     el.classList.toggle('now', now)
-    el.innerHTML = `${svg(HEAD, `<use href="#dan-${now ? 'evil' : 'smile'}"/>`, 'who')}<b class="name">${esc(names[p])}</b><span class="status">${status}</span>
+    el.innerHTML = `${svg(HEAD, `<use href="#dan-${now ? 'determined' : 'smile'}"/>`, 'who')}<b class="name">${esc(names[p])}</b><span class="status">${status}</span>
       <span class="got">${svg(HEAD, '<use href="#dan-smile"/>')}${shown.got[p]} ${svg('-60 -76 120 128', art.quan())}${shown.quan[p]}</span><strong class="score">${shown.got[p] + shown.quan[p] * s.value}</strong>${game.face ? tool('flag', 'flag', T.flag) : ''}`
     if (game.face) $('.tool', el).hidden = !now
   }
@@ -375,7 +375,7 @@ function fly(stones, p) {
   const box = $(`.p${p} .got`).getBoundingClientRect(), m = $('#board').getScreenCTM().inverse()
   const to = new DOMPoint(box.x + (game.face && p ? box.width - 20 : 20), box.y + box.height / 2).matrixTransform(m)
   stones.forEach((s, i) => {
-    mood(s, s.skin === 'quan' ? 'panic' : 'cry')
+    mood(s, s.skin === 'quan' ? 'panic' : 'scared')
     s.el.parentNode.append(s.el)
     s.el.classList.remove('angry')
     s.el.classList.add('fly')
@@ -396,7 +396,7 @@ async function go(me, cell, dir) {
   for (const x of steps) {
     if (x.t === 'take') {
       hand = cells[x.c].splice(0)
-      for (const h of hand) { mood(h, 'roar'); h.el.classList.remove('angry'); h.el.parentNode.append(h.el); h.el.classList.add('up') }
+      for (const h of hand) { mood(h, 'determined'); h.el.classList.remove('angry'); h.el.parentNode.append(h.el); h.el.classList.add('up') }
       const r = me.g.cells[x.c]
       hand.forEach((h, k) => { h.el.style.transform = css({ x: r.x + r.w / 2 + (k - (hand.length - 1) / 2) * Math.min(26, 90 / hand.length), y: r.y + r.h / 2 + (k % 2 ? 7 : -7), k: .42, a: me.face && p ? 180 : 0 }) })
       refresh()
@@ -458,8 +458,8 @@ setInterval(() => {
   if (!game || game.busy || calm.matches || document.hidden) return
   const list = game.cells.flat(), s = list[Math.random() * list.length | 0]
   if (!s) return
-  const angry = s.mood === s.fierce, faces = angry ? art.FIERCE : art.REST, next = faces[Math.random() * faces.length | 0]
-  s[angry ? 'fierce' : 'rest'] = next
+  const set = s.mood === s.red ? 'red' : s.mood === s.fierce ? 'fierce' : 'rest', faces = art[set.toUpperCase()], next = faces[Math.random() * faces.length | 0]
+  s[set] = next
   mood(s, next)
 }, 700)
 
@@ -469,7 +469,7 @@ function result(me, winner, counted) {
   window.track?.('game_finish', { mode: mode(level), ...(alone && { result: winner === null ? 'draw' : lost ? 'lose' : 'win' }) })
   const title = winner === null ? T.draw : !alone ? T.wins(names[winner]) : lost ? T.lose : T.win
   const crowd = m => [[-150, 30, .42], [-112, -48, .32], [152, 24, .42], [118, -56, .32], [-84, 52, .3], [86, 54, .32]].map(([x, y, k], i) => art.at(x, y, k, art.dan(m), (i * 47) % 40 - 20)).join('')
-  const pic = winner === null ? art.at(-62, 6, 1, art.shadow() + art.dan('smirk')) + art.at(62, 6, 1, art.shadow() + art.dan('smirk'))
+  const pic = winner === null ? art.at(-62, 6, 1, art.shadow() + art.dan('calm')) + art.at(62, 6, 1, art.shadow() + art.dan('calm'))
     : lost ? art.at(0, 0, 1, art.shadow() + art.quan('sad')) + art.at(-112, 22, .7, art.shadow() + art.dan('happy')) + art.at(112, 22, .7, art.shadow() + art.dan('happy'))
     : crowd('happy') + art.winner()
   const head = text => `<h1>${esc(text)}</h1>${counted ? `<p class="scores">${names.map((n, p) => `<span>${esc(n)} <b>${score(s, p)}</b></span>`).join('')}</p>` : ''}`
@@ -512,8 +512,8 @@ function board({ n = [], q = [0, 0], on, tints = [], under = '', extra = '', box
   let s = frame(G) + tints.map(t => tint(...t)).join('') + under
   G.cells.forEach((r, c) => {
     const quan = QUAN.includes(c) && q[c === 5 ? 0 : 1], k = n[c] || 0
-    let cell = spots(r, c, k, quan).map((p, i) => `<use href="#dan-${owner(c) || c === 5 ? art.REST[(i * 2 + c) % art.REST.length] : art.FIERCE[(i + c) % art.FIERCE.length]}" transform="translate(${p.x} ${p.y}) scale(${p.k}) rotate(${p.a})"${QUAN.includes(c) ? ' class="court"' : ''}/>`).join('')
-    if (quan) { const p = quanSpot(r, k); cell += art.at(p.x, p.y, p.k, art.quan(k > 4 ? 'worry' : 'normal')) }
+    let cell = spots(r, c, k, quan).map((p, i) => `<use href="#dan-${QUAN.includes(c) ? art.RED[(i * 2 + c) % art.RED.length] : owner(c) ? art.REST[(i * 2 + c) % art.REST.length] : art.FIERCE[(i + c) % art.FIERCE.length]}" transform="translate(${p.x} ${p.y}) scale(${p.k}) rotate(${p.a})"${QUAN.includes(c) ? ' class="court"' : ''}/>`).join('')
+    if (quan) { const p = quanSpot(r, k); cell += art.at(p.x, p.y, p.k, art.quan(k > 4 ? 'worry' : 'evil')) }
     s += on && !on.includes(c) ? `<g opacity=".3">${cell}</g>` : cell
   })
   return svg(box, s + extra)
@@ -523,19 +523,19 @@ const rows = [...five(0).map(c => [c, MINE]), ...five(6).map(c => [c, THEIRS])]
 const others = (n, own) => n.map((k, c) => own.includes(c) ? 0 : k)
 const PICTURES = [
   () => svg('30 60 940 390', art.story()),
-  () => svg('30 60 940 390', art.at(320, 262, 2.6, art.shadow() + art.quan('laugh')) + art.at(705, 250, 1, `<path d="M-190-130H190V120H-190Z" fill="#fffdf4" stroke="#141414" stroke-width="7" stroke-linejoin="round"/><text x="0" y="22" text-anchor="middle" class="big">2 − 5 = −3</text>`) + art.at(905, 392, .85, art.dan('wow'))),
+  () => svg('30 60 940 390', art.at(320, 262, 2.6, art.shadow() + art.quan('laugh')) + art.at(705, 250, 1, `<path d="M-190-130H190V120H-190Z" fill="#fffdf4" stroke="#141414" stroke-width="7" stroke-linejoin="round"/><text x="0" y="22" text-anchor="middle" class="big">2 − 5 = −3</text>`) + art.at(905, 392, .85, art.dan('cheer'))),
   () => board({ n: newGame().n, q: [1, 1], tints: rows, extra: words(400, -22, T.guide.theirs) + words(400, 284, T.guide.yours, RED) + words(68, 208, T.guide.quan, DARK, 'small') + words(732, 208, T.guide.quan, DARK, 'small') }),
   () => board({ box: narrow() ? NEAR : undefined, n: newGame().n, q: [1, 1], under: chosen(G.cells[2]), extra: way(mid(2) - 29, 271, 50, 180) + way(mid(2) + 29, 271, 50, 0) }),
   () => {
     const { n } = GUIDE.move
     return board({ box: narrow() ? '122 58 556 190' : undefined, n: others(n, five(0)), on: five(0), tints: [[0, MINE], [3, GOOD]], extra:
-      face(mid(0) - 21, low(0), 'teeth') + face(mid(0) + 21, low(0), 'evil') + face(mid(3), low(3), 'roar') + [1, 2, 4].map(c => face(mid(c), low(c), 'teeth', .36, 'ghost')).join('') +
+      face(mid(0) - 21, low(0), 'determined') + face(mid(0) + 21, low(0), 'firm') + face(mid(3), low(3), 'angry') + [1, 2, 4].map(c => face(mid(c), low(c), 'determined', .36, 'ghost')).join('') +
       jump(mid(0) + 21, mid(1), low(0) - 22, 22, 1) + jump(mid(0) - 21, mid(2), low(0) - 22, 52, 2) + jump(mid(3), mid(4), low(0) - 22, 34, 3) })
   },
   () => {
     const { n, got } = GUIDE.eat
     return board({ box: narrow() ? NEAR : undefined, n: others(n, five(0)), on: five(0), tints: [[3, MINE], [0, GOOD]], extra:
-      face(mid(0) - 21, low(0), 'cry') + face(mid(0) + 21, low(0), 'cry') + face(mid(3), low(3), 'evil') + face(mid(2), low(2), 'evil', .36, 'ghost') + words(mid(1), low(1) + 6, T.guide.empty, '#6b7340') +
+      face(mid(0) - 21, low(0), 'scared') + face(mid(0) + 21, low(0), 'scared') + face(mid(3), low(3), 'determined') + face(mid(2), low(2), 'determined', .36, 'ghost') + words(mid(1), low(1) + 6, T.guide.empty, '#6b7340') +
       jump(mid(3), mid(2) + 8, low(0) - 22, 34, 1) + jump(mid(2) - 8, mid(0), low(0) - 22, 48, 2, GREEN, '2 9') +
       arrow(mid(0), 228, mid(0), 254, GREEN) + sum(0, ['dan', `${got[0]} + ${n[0]}`, `= ${got[0] + n[0]}`], mid(0) + (narrow() ? 64 : 40)) })
   },
@@ -544,14 +544,14 @@ const PICTURES = [
     const stack = narrow(), piece = (x, w, inner, text, y = 0) => `<g transform="translate(${x} ${40 + y})">${inner}</g>` + words(x + w / 2, 196 + y, text)
     const line = (w, end) => `<path d="${end ? `M0 0H${w - 58}A58 58 0 0 1 ${w} 58V118H0Z` : `M0 0H${w}V118H0Z`}" fill="#fffdf4" stroke="${FRAME}" stroke-width="5" stroke-linejoin="round"/>`
     const cut = x => `<path d="M${x} 0V118" stroke="${FRAME}" stroke-width="3.5"/>`
-    const walk = jump(-34, 54, 64, 40) + face(54, 86, 'roar')
+    const walk = jump(-34, 54, 64, 40) + face(54, 86, 'angry')
     return svg(stack ? '0 -10 420 450' : '-14 -20 828 236',
       piece(60, 324, line(324) + cut(108) + cut(216) + walk + words(162, 92, T.guide.empty, '#6b7340') + words(270, 92, T.guide.empty, '#6b7340') + sign(108, 40), T.guide.two) +
-      piece(stack ? 103 : 500, 238, line(238, true) + cut(108) + walk + art.at(178, 66, .82, art.quan()) + sign(108, 40), T.guide.next, stack ? 226 : 0))
+      piece(stack ? 103 : 500, 238, line(238, true) + cut(108) + walk + art.at(178, 66, .82, art.quan('evil')) + sign(108, 40), T.guide.next, stack ? 226 : 0))
   },
   () => {
     const { n, got } = GUIDE.refill
-    return board({ box: narrow() ? NEAR : undefined, n, on: five(0), tints: five(0).map(c => [c, MINE]), extra: five(0).map(c => face(mid(c), 168, 'wow') + arrow(400 + (c - 2) * 40, 258, mid(c), 196, GREEN)).join('') + sum(0, ['dan', `${got[0]} − 5`, `= ${got[0] - 5}`], 401) })
+    return board({ box: narrow() ? NEAR : undefined, n, on: five(0), tints: five(0).map(c => [c, MINE]), extra: five(0).map(c => face(mid(c), 168, 'nervous') + arrow(400 + (c - 2) * 40, 258, mid(c), 196, GREEN)).join('') + sum(0, ['dan', `${got[0]} − 5`, `= ${got[0] - 5}`], 401) })
   },
   () => {
     const { n, got, quan } = GUIDE.end, left = p => n.slice(p * 6, p * 6 + 5).reduce((a, b) => a + b), all = p => got[p] + left(p) + quan[p] * 5
