@@ -20,14 +20,19 @@ SKIP_SUFFIX = (".map", ".symbols")
 HEAD = """<!-- site -->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
-<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js"));</script>
+<script>if ("serviceWorker" in navigator) {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
+  // A new version just arrived: show it at once, unless someone already touched the game
+  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () => { if (navigator.userActivation?.hasBeenActive === false) location.reload(); });
+}</script>
 <script src="../../stats.js" defer></script>
 <!-- /site -->
 """
 
 # Cache Storage is shared by the whole web address, so only this game's caches
-# are ever deleted. A new version takes over once every tab of the old one has
-# closed, so old and new files never mix.
+# are ever deleted. A new version takes over as soon as it is downloaded: an
+# untouched page reloads into it, a game in progress goes on and the next visit
+# is new. Waiting for every old tab to close kept people on old versions for days.
 SW = """const PREFIX = %s, CACHE = PREFIX + %s;
 const FILES = %s;
 // One file at a time, so an interrupted download carries on at the next visit.
@@ -35,6 +40,7 @@ addEventListener("install", e => e.waitUntil((async () => {
   const cache = await caches.open(CACHE);
   for (const f of FILES)
     if (!await cache.match(f)) await cache.add(new Request(f, { cache: "no-cache" }));
+  await skipWaiting();
 })()));
 addEventListener("activate", e => e.waitUntil(caches.keys().then(keys => Promise.all(
   keys.filter(k => k.startsWith(PREFIX) && k !== CACHE).map(k => caches.delete(k))))));
