@@ -18,14 +18,14 @@
 <meta property="og:site_name" content="{{ site.title }}">
 <meta property="og:image" content="{{ page.image | default: '/img/share.png?2' | absolute_url }}">
 <meta name="theme-color" content="#8E011F">
-<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">
-<link rel="icon" href="{{ '/img/icon-small.svg' | relative_url }}" type="image/svg+xml">
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v={{ site.time | date: '%s' }}" sizes="32x32">
+<link rel="icon" href="{{ '/img/icon-small.svg' | relative_url }}?v={{ site.time | date: '%s' }}" type="image/svg+xml">
 <script src="{{ '/stats.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {% if page.layout == 'item' %}{% assign play = page.url | append: 'play/index.html' %}{% assign built = site.static_files | where: 'path', play | first %}
 {% if built %}<link rel="manifest" href="manifest.webmanifest">{% endif %}
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-{% else %}<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
+{% else %}<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}?v={{ site.time | date: '%s' }}">
 {% endif %}</head>
 <body>
 <header class="bar"><a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/img/logo.svg' | relative_url }}?v={{ site.time | date: '%s' }}" alt="Gamimato" width="658" height="120"></a><button id="lang"><span class="en" lang="vi">Tiếng Việt</span><span class="vi" lang="en">English</span></button></header>
