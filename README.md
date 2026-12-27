@@ -32,7 +32,7 @@ The script replaces `play/`, adds the manifest link and app icon to the page, an
 ## Rules that keep the games separate
 
 - **Identity.** Each manifest has its own `id` (the folder name), `scope` `./` and `start_url` `./play/`. Never change an `id`. The home page has no manifest, because an app covering `/` would swallow the games.
-- **Service worker.** Only the generated `play/sw.js`, which covers `play/`. Turn the engine's own one off. A new version takes over as soon as it is downloaded: an untouched page reloads into it, and a game in progress goes on until the next visit. So a build must load all its code at the start; check that before you publish it.
+- **Service worker.** Only the generated `play/sw.js`, which covers `play/`. Turn the engine's own one off. A new version takes over as soon as it is downloaded: an untouched page reloads into it, and a game in progress goes on until the next visit. So a build must load all its code at the start; check that before you publish it. A game that goes on loading after its page is ready needs an element with the id `loading` or `wait` on the page until it can be played.
 - **Saved data.** All games share one web address, so they share its storage. Start every key or database name with the folder name. Never call `localStorage.clear()` or delete caches you did not make.
 - **Paths.** Relative only. The site must work in a folder and at the root of a domain.
 - **No special headers.** GitHub Pages cannot send COOP or COEP, so no `SharedArrayBuffer`: export Godot without thread support.

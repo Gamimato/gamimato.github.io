@@ -22,8 +22,13 @@ HEAD = """<!-- site -->
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <script>if ("serviceWorker" in navigator) {
   addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
-  // A new version just arrived: show it at once, unless someone already touched the game
-  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () => { if (navigator.userActivation?.hasBeenActive === false) location.reload(); });
+  // A new version just arrived: show it at once, unless someone is already playing.
+  // A page that is still loading always reloads, because the rest of its files are gone.
+  let loading = true;
+  addEventListener("DOMContentLoaded", () => loading = false);
+  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (loading || document.querySelector("#loading, #wait") || navigator.userActivation?.hasBeenActive === false) location.reload();
+  });
 }</script>
 <script src="../../stats.js" defer></script>
 <!-- /site -->
@@ -33,6 +38,8 @@ HEAD = """<!-- site -->
 # are ever deleted. A new version takes over as soon as it is downloaded: an
 # untouched page reloads into it, a game in progress goes on and the next visit
 # is new. Waiting for every old tab to close kept people on old versions for days.
+# A game that goes on loading after its page is ready needs an element with the id
+# `loading` or `wait` on the page until it can be played.
 SW = """const PREFIX = %s, CACHE = PREFIX + %s;
 const FILES = %s;
 // One file at a time, so an interrupted download carries on at the next visit.
