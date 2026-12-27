@@ -34,7 +34,7 @@ home: true
 <section class="wrap shelf promises">
   <h2>{% include t.html en="Our Promises" vi="Cam kết" %}</h2>
   <dl class="three">{% for p in site.data.promises %}
-    <div><dt>{% include t.html en=p.en vi=p.vi %}</dt><dd>{% include t.html en=p.more vi=p.more_vi %}</dd></div>{% endfor %}
+    {% assign en = p.en | replace: ', ', ',<br> ' %}{% assign vi = p.vi | replace: ', ', ',<br> ' %}<div><dt>{% include t.html en=en vi=vi %}</dt><dd>{% include t.html en=p.more vi=p.more_vi %}</dd></div>{% endfor %}
   </dl>
   {% if site.email %}<p>{% include t.html en="If something made you laugh, or drove you mad, write to us at" vi="Có gì làm bạn buồn cười, hoặc bực mình, thì viết cho tụi mình ở" %} <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>{% endif %}
 </section>
