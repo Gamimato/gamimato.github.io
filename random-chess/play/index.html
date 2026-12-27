@@ -1,10 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Relative, so that the build works in any folder of any site. -->
-  <base href="./">
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="A chess board with mixed starting positions, for two players.">
   <meta name="theme-color" content="#1C1110">
   <meta name="mobile-web-app-capable" content="yes">
@@ -14,9 +12,33 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <title>Random Chess</title>
   <style>
-    body { margin: 0; background: #1C1110; }
+    @font-face { font-family: "Game Body"; font-weight: 400; src: url(fonts/body-regular.woff2); }
+    @font-face { font-family: "Game Body"; font-weight: 600; src: url(fonts/body-semibold.woff2); }
+    @font-face { font-family: "Game Title"; font-weight: 700; src: url(fonts/title-bold.woff2); }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #1a1110; overscroll-behavior: none; }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+    #reader { position: fixed; inset: 0; overflow: clip; opacity: 0; pointer-events: none; }
+    #reader > * { position: absolute; margin: 0; padding: 0; border: 0; font-size: 12px; white-space: nowrap; overflow: hidden; }
+    /* Measured by the game, to keep clear of the notch and the bars of a phone. It also grows with the player's text size. */
+    #safe-area { position: fixed; visibility: hidden; width: 1rem; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
     #loading { position: fixed; inset: 0; margin: auto; width: 96px; height: 96px; border-radius: 20px; }
   </style>
+  <!-- All files at once, instead of one after another. -->
+  <link rel="modulepreload" href="js/draw.js">
+  <link rel="modulepreload" href="js/game.js">
+  <link rel="modulepreload" href="js/input.js">
+  <link rel="modulepreload" href="js/layout.js">
+  <link rel="modulepreload" href="js/pieces.js">
+  <link rel="modulepreload" href="js/reader.js">
+  <link rel="modulepreload" href="js/rules.js">
+  <link rel="modulepreload" href="js/scenes/game-scene.js">
+  <link rel="modulepreload" href="js/scenes/story-scene.js">
+  <link rel="modulepreload" href="js/scenes/story-text.js">
+  <link rel="modulepreload" href="js/start-positions.js">
+  <link rel="preload" href="fonts/body-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/body-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/title-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" src="js/main.js"></script>
 <!-- site -->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
@@ -34,10 +56,10 @@
 <!-- /site -->
 </head>
 <body>
-  <img id="loading" src="icons/Icon-192.png" alt="Random Chess is loading">
-  <script>
-    addEventListener('flutter-first-frame', () => document.getElementById('loading').remove(), { once: true });
-  </script>
-  <script src="flutter_bootstrap.js" async></script>
+  <canvas></canvas>
+  <div id="reader"></div>
+  <div id="safe-area"></div>
+  <img id="loading" src="icons/icon-192.png" alt="Random Chess is loading">
+  <noscript>Random Chess needs JavaScript.</noscript>
 </body>
 </html>
