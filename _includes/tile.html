@@ -3,7 +3,8 @@
     <a class="art" href="{{ item.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ item.image | relative_url }}" alt="" width="1200" height="630"></a>
     <h3><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
     <p class="who">{% include who.html item=item %}</p>
+    {% include tags.html item=item %}
     <p>{% include t.html en=item.summary vi=item.summary_vi %}</p>
-    {% if item.learn %}<p><b>{% include t.html en="You practise" vi="Bạn luyện được" %}</b> {% include t.html en=item.learn vi=item.learn_vi %}</p>{% endif %}
+    <p><b>{% include t.html en="You practise" vi="Bạn luyện được" %}</b> {% include t.html en=item.learn vi=item.learn_vi %}</p>
     <p class="actions">{% if built %}<a class="button" href="{{ item.url | append: 'play/' | relative_url }}">{% include t.html en=kind.open vi=kind.open_vi %}<span class="sr"> {{ item.title }}</span></a> <a class="button quiet" href="{{ item.url | relative_url }}">{% include t.html en="Install" vi="Cài đặt" %}<span class="sr"> {{ item.title }}</span></a> <a class="button quiet" href="{{ item.url | relative_url }}">{% include t.html en="Learn More" vi="Tìm hiểu thêm" %}<span class="sr"> {{ item.title }}</span></a>{% else %}<b>{% include t.html en="Coming soon" vi="Sắp ra mắt" %}</b>{% endif %}</p>
   </article>

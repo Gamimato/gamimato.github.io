@@ -64,6 +64,8 @@ img { display: block; max-width: 100%; height: auto }
 .grid h3 a { color: var(--ink); text-decoration: none }
 .grid h3 a:hover { text-decoration: underline }
 .grid .who { margin-top: .25rem; color: var(--bright); font-weight: 700 }
+.tags { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 .25rem; padding: 0; list-style: none }
+.tags li { padding: .15rem .75rem; border-radius: 1rem; background: var(--cream); color: var(--ink); font-size: .9375rem }
 .grid .actions { margin-top: auto; padding-top: 1.25rem }
 @media (max-width: 60rem) {
   .grid .actions { gap: .5rem }

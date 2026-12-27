@@ -7,35 +7,26 @@ home: true
 <section class="hero"><div class="wrap">
   <div>
   <h1>{% include t.html en="Small games,<br>made with care,<br>free for everyone." vi="Trò chơi nho nhỏ,<br>làm rất kỹ,<br>tặng miễn phí." %}</h1>
-  <p class="lead">{% include t.html en="Gamimato is a home for games and interactive experiences. Pick what you are here for." vi="Gamimato là nơi để chơi và khám phá những trải nghiệm tương tác. Hôm nay bạn muốn gì nào?" %}</p>
-  <p class="actions"><a class="button" href="#together">{% include t.html en="Play with someone" vi="Chơi cùng nhau" %}</a> <a class="button" href="#learn">{% include t.html en="Learn something" vi="Học một điều mới" %}</a></p>
+  <p class="lead">{% include t.html en="Games and interactive experiences for curious people of all ages." vi="Trò chơi và trải nghiệm tương tác cho những người tò mò ở mọi lứa tuổi." %}</p>
+  <p class="actions"><a class="button" href="#games">{% include t.html en="See the games" vi="Xem các trò chơi" %}</a></p>
   </div>
   <div class="icons">
 {% for item in items %}    <a href="{{ item.url | relative_url }}"><img src="{{ item.url | append: 'icons/icon-512.png' | relative_url }}" alt="{{ item.title }}" title="{{ item.title }}" width="512" height="512"></a>
 {% endfor %}{% comment %} Empty tiles: more to come. 6 columns by 3 rows, so for each new item take one away and check .icons in style.css. {% endcomment %}    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
   </div>
 </div></section>
-<section class="shelf" id="together"><div class="wrap">
-  <h2>{% include t.html en="Play with someone you love" vi="Chơi với người mình thương" %}</h2>
-  <p class="lead">{% include t.html en="Put one phone between the two of you and take turns." vi="Đặt một cái điện thoại ở giữa, rồi thay phiên nhau mà đi." %}</p>
+<section class="shelf" id="games"><div class="wrap">
+  <h2>{% include t.html en="All games" vi="Tất cả trò chơi" %}</h2>
   <div class="grid">
-{% for item in items %}{% if item.purpose == "together" %}{% include tile.html %}{% endif %}{% endfor %}
+{% for item in items %}{% include tile.html %}{% endfor %}
   </div>
 </div></section>
 
-<section class="shelf cream" id="learn"><div class="wrap">
-  <h2>{% include t.html en="Learn something by doing it" vi="Học bằng cách làm thử" %}</h2>
-  <p class="lead">{% include t.html en="You make the decisions, and you live with what happens next." vi="Bạn là người quyết định, và cũng là người lãnh hậu quả." %}</p>
-  <div class="grid">
-{% for item in items %}{% if item.purpose == "learn" %}{% include tile.html %}{% endif %}{% endfor %}
-  </div>
-</div></section>
-
-<section class="wrap shelf promises">
+<section class="shelf cream"><div class="wrap">
   <h2>{% include t.html en="Our Promises" vi="Cam kết" %}</h2>
   <dl class="three">{% for p in site.data.promises %}
     {% assign en = p.en | replace: ', ', ',<br> ' %}{% assign vi = p.vi | replace: ', ', ',<br> ' %}<div><dt>{% include t.html en=en vi=vi %}</dt><dd>{% include t.html en=p.more vi=p.more_vi %}</dd></div>{% endfor %}
   </dl>
   {% if site.email %}<p>{% include t.html en="If something made you laugh, or drove you mad, write to us at" vi="Có gì làm bạn buồn cười, hoặc bực mình, thì viết cho tụi mình ở" %} <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>{% endif %}
-</section>
+</div></section>
 </main>

@@ -1,0 +1,4 @@
+# The labels an item can carry. Each item page lists the ones that fit in its `tags`.
+two-player: { en: 2-player, vi: 2 người chơi }
+kids: { en: Kids-friendly, vi: Hợp với trẻ em }
+work: { en: Professional skills, vi: Kỹ năng nghề nghiệp }
