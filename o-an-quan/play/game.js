@@ -129,10 +129,10 @@ const hero = () => svg('-72 -78 144 140', art.shadow(50, 60) + art.quan('panic')
 const page = (cls, inner, handlers) => show(`menu ${cls}`, hero() + `<main>${logo()}${inner}</main>`, handlers)
 
 function menu() {
-  page('main', `<nav>${button('learn', T.learn.menu)}${button('one', T.one)}${button('two', T.two)}${button('settings', T.settings)}${button('help', T.help)}${installer ? button('install', T.install, 'red') : ''}</nav>
+  page('main', `<nav>${button('one', T.one)}${button('two', T.two)}${button('settings', T.settings)}${button('help', T.help)}${installer ? button('install', T.install, 'red') : ''}</nav>
     <p class="langs"><button data-go="vi" lang="vi" aria-pressed="${opt.lang === 'vi'}">Tiếng Việt</button><button data-go="en" lang="en" aria-pressed="${opt.lang === 'en'}">English</button><button data-go="info">${T.info}</button></p>
     <a class="gamimato" href="https://gamimato.com/" target="_blank" rel="noopener" aria-label="Gamimato, more games and apps"><img src="gamimato.svg" alt="" width="209" height="48"><img src="gamimato-pressed.svg" alt="" width="209" height="48"></a>`, {
-    learn: () => { enter(); learn() }, one: () => { enter(); levels() }, two: () => { enter(); names() }, settings: () => { enter(); settings() }, help: () => { enter(); help(0) }, info: () => { enter(); info() },
+    one: () => { enter(); levels() }, two: () => { enter(); names() }, settings: () => { enter(); settings() }, help: () => { enter(); help(0) }, info: () => { enter(); info() },
     vi: () => language('vi'), en: () => language('en'), install: () => installer?.prompt(),
   })
 }
@@ -154,9 +154,9 @@ function names() {
 function settings() {
   const row = (id, label, value) => `<div class="row"><span id="l-${id}">${label}</span><button data-go="${id}" class="btn" aria-describedby="l-${id}">${value}</button></div>`
   const change = f => () => { f(); save(); settings() }
-  page('', `<section><h2>${T.settings}</h2>${row('music', T.music, opt.music ? T.on : T.off)}${row('sound', T.sound, opt.sound ? T.on : T.off)}${row('speed', T.speed, T.speeds[opt.speed] || T.speeds.medium)}${row('citizens', T.citizens, opt.citizens)}${row('value', T.value, opt.value)}${row('small', T.small, opt.small ? T.on : T.off)}${button('back', T.back, 'plain')}</section>`, {
+  page('', `<section><h2>${T.settings}</h2>${row('music', T.music, opt.music ? T.on : T.off)}${row('sound', T.sound, opt.sound ? T.on : T.off)}${row('speed', T.speed, T.speeds[opt.speed] || T.speeds.medium)}${row('citizens', T.citizens, opt.citizens)}${row('value', T.value, opt.value)}${row('small', T.small, opt.small ? T.on : T.off)}${row('learn', T.learn.menu, T.learn.begin)}${button('back', T.back, 'plain')}</section>`, {
     music: change(() => { opt.music = !opt.music; playMusic() }), sound: change(() => { opt.sound = !opt.sound }), speed: change(() => { const all = Object.keys(PACE); opt.speed = all[(all.indexOf(opt.speed) + 1) % 3] }), citizens: change(() => { opt.citizens = opt.citizens === 5 ? 3 : opt.citizens + 1 }),
-    value: change(() => { opt.value = 15 - opt.value }), small: change(() => { opt.small = !opt.small }), back: leave,
+    value: change(() => { opt.value = 15 - opt.value }), small: change(() => { opt.small = !opt.small }), learn, back: leave,
   })
 }
 function info() {
@@ -376,18 +376,31 @@ const flash = async (me, text, ms, to = [me.s.turn]) => { // face to face: to = 
   await wait(ms)
   if (game === me) el.innerHTML = ''
 }
-// The citizens fly to the panel of player p
-function fly(stones, p) {
-  const box = $(`.p${p} .got`).getBoundingClientRect(), m = $('#board').getScreenCTM().inverse()
-  const to = new DOMPoint(box.x + (game.face && p ? box.width - 20 : 20), box.y + box.height / 2).matrixTransform(m)
-  stones.forEach((s, i) => {
+// Captured pieces fly to the panel of player p one after another, and each one counts when it lands
+async function fly(me, stones, p) {
+  const m = $('#board').getScreenCTM().inverse(), icons = document.querySelectorAll(`.p${p} .got svg`), gap = Math.min(70, 600 / stones.length)
+  const target = skin => {
+    let box = icons[skin === 'quan' ? 1 : 0].getBoundingClientRect()
+    if (!box.width) box = $(`.p${p} .score`).getBoundingClientRect() // the small panel of the tutorial has only the score
+    return new DOMPoint(box.x + box.width / 2, box.y + box.height / 2).matrixTransform(m)
+  }
+  const goal = { dan: target('dan'), quan: target('quan') }
+  await Promise.all(stones.map(async (s, i) => {
+    const to = goal[s.skin]
     mood(s, s.skin === 'quan' ? 'panic' : 'scared')
     s.el.parentNode.append(s.el)
     s.el.classList.remove('angry')
-    s.el.classList.add('fly')
-    s.el.style.transitionDelay = `${Math.min(i * 40, 400) * pace()}ms`
-    s.el.style.transform = css({ ...to, x: to.x, y: to.y, k: .2 })
-  })
+    s.el.getBoundingClientRect() // moving it to the top layer stops its transitions, unless it is drawn there first
+    s.el.classList.add('fly', 'up')
+    s.el.style.transitionDelay = `${i * gap * pace()}ms`
+    s.el.style.transform = css({ x: to.x, y: to.y, k: .24 })
+    await wait((i * gap + 600) * pace())
+    if (game !== me) return
+    s.el.remove()
+    me.shown[s.skin === 'quan' ? 'quan' : 'got'][p]++
+    refresh()
+    $(`.p${p}`).animate([{ transform: 'scale(1.05)' }, { transform: 'none' }], 180)
+  }))
 }
 async function go(me, cell, dir) {
   const { s, cells, shown } = me, p = s.turn, before = { got: s.got[p], quan: s.quan[p] }
@@ -406,7 +419,7 @@ async function go(me, cell, dir) {
     }
     if (x.t === 'take') {
       hand = cells[x.c].splice(0)
-      for (const h of hand) { mood(h, 'determined'); h.el.classList.remove('angry'); h.el.parentNode.append(h.el); h.el.classList.add('up') }
+      for (const h of hand) { mood(h, 'determined'); h.el.classList.remove('angry'); h.el.parentNode.append(h.el); h.el.getBoundingClientRect(); h.el.classList.add('up') }
       const r = me.g.cells[x.c]
       hand.forEach((h, k) => { h.el.style.transform = css({ x: r.x + r.w / 2 + (k - (hand.length - 1) / 2) * Math.min(26, 90 / hand.length), y: r.y + r.h / 2 + (k % 2 ? 7 : -7), k: .42, a: me.face && p ? 180 : 0 }) })
       refresh()
@@ -424,14 +437,10 @@ async function go(me, cell, dir) {
       const taken = cells[x.c].splice(0)
       const all = [...taken]
       if (x.q) { all.push(cells[x.c].quan); cells[x.c].quan = null }
-      fly(all, p)
-      sfx.eat()
-      await wait(750 * pace())
-      if (game !== me) return
-      shown.got[p] += x.n
-      shown.quan[p] += x.q
-      for (const a of all) a.el.remove()
       refresh()
+      sfx.eat()
+      await fly(me, all, p)
+      if (game !== me) return
       await wait(200 * pace())
     }
     if (game !== me) return
@@ -440,8 +449,7 @@ async function go(me, cell, dir) {
   const last = steps.at(-1)
   if (s.over) {
     refresh()
-    cells.forEach((list, c) => { if (list.length) fly(list, owner(c)) })
-    await flash(me, T.end, 2200, [0, 1])
+    await Promise.all([flash(me, T.end, 2200, [0, 1]), ...[0, 1].map(o => fly(me, cells.flatMap((list, c) => owner(c) === o ? list.splice(0) : []), o))])
     if (game === me) { shown.got = [...s.got]; result(me, score(s, 0) === score(s, 1) ? null : +(score(s, 1) > score(s, 0)), true) }
     return
   }

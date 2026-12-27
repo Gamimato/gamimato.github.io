@@ -10,7 +10,7 @@ export const TEXT = {
     music: 'Music', sound: 'Sound effects', citizens: 'Citizens per land', value: 'Value of the mandarin', small: 'Capture small mandarins', on: 'On', off: 'Off', language: 'Language', speed: 'Moving speed', speeds: { fast: 'Fast', medium: 'Medium', slow: 'Slow' },
     home: 'Leave', flag: 'Resign', redo: 'Restart', prev: 'Previous', next: 'Next', done: 'Got it!',
     land: n => `Land with ${n} citizens`, left: 'Left', right: 'Right', up: 'Up', down: 'Down',
-    credits: ['A <a href="../../" target="_blank" rel="noopener">Gamimato</a> game', 'Version 5.0'],
+    credits: ['A <a href="../../" target="_blank" rel="noopener">Gamimato</a> game', 'Version 5.1'],
     guide: { you: 'You', them: 'Opponent', yours: 'Your 5 lands', theirs: 'Your opponent’s 5 lands', quan: 'Mandarin', empty: 'empty', two: 'Two empty lands', next: 'A mandarin land is next' },
     learn: {
       menu: 'Learn by playing', speak: 'English', you: 'You', begin: 'Let’s go!', skip: 'Skip', ok: 'Next', hint: 'Hint', after: 'Play the computer',
@@ -50,7 +50,7 @@ export const TEXT = {
     music: 'Nhạc nền', sound: 'Âm thanh', citizens: 'Số dân trên 1 ô', value: 'Giá trị của Quan', small: 'Được ăn quan non', on: 'Bật', off: 'Tắt', language: 'Ngôn ngữ', speed: 'Tốc độ đi quân', speeds: { fast: 'Nhanh', medium: 'Vừa', slow: 'Chậm' },
     home: 'Thoát', flag: 'Đầu hàng', redo: 'Chơi lại', prev: 'Về trước', next: 'Tiếp theo', done: 'Đã hiểu!',
     land: n => `Ô có ${n} dân`, left: 'Trái', right: 'Phải', up: 'Lên', down: 'Xuống',
-    credits: ['Một trò chơi của <a href="../../" target="_blank" rel="noopener">Gamimato</a>', 'Phiên bản 5.0'],
+    credits: ['Một trò chơi của <a href="../../" target="_blank" rel="noopener">Gamimato</a>', 'Phiên bản 5.1'],
     guide: { you: 'Bạn', them: 'Đối thủ', yours: '5 ô của bạn', theirs: '5 ô của đối thủ', quan: 'Ô Quan', empty: 'trống', two: '2 ô trống liền nhau', next: 'Kế tiếp là ô Quan' },
     learn: {
       menu: 'Vừa chơi vừa học', speak: 'Tiếng Việt', you: 'Bạn', begin: 'Bắt đầu!', skip: 'Bỏ qua', ok: 'Tiếp', hint: 'Gợi ý', after: 'Chơi với máy',
