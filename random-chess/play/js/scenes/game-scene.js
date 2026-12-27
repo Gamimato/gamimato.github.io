@@ -4,6 +4,7 @@ import * as d from "../draw.js";
 import { drawPiece } from "../pieces.js";
 import { nameOf } from "../rules.js";
 import { MODES } from "../start-positions.js";
+import { STORY, readLanguage } from "./story-text.js";
 
 const { COLORS } = d;
 const PULSE = 700, BLINK = 500;
@@ -51,12 +52,15 @@ export class GameScene {
 
   layout(ctx, screen) {
     const { text } = screen;
+    this.barText = Math.min(text, 1.34);
+    this.storyLanguage = readLanguage(); // It can change on the story page.
     this.undoText = Math.min(text, 1.34); // More room for whose turn it is.
     const width = (t, style, more) => d.measure(ctx, t, style, text) + more;
     this.widths = {
       modes: MODES.map(m => width(m.name, "mode", 21)),
       newGame: width("NEW GAME", "newGame", 24 * text),
       undo: d.measure(ctx, "UNDO", "button", this.undoText) + 54,
+      story: d.measure(ctx, STORY[this.storyLanguage].link, "link", this.barText) + 32,
     };
     this.screen = screen;
     this.at = gameLayout(screen, { playing: this.game.playing, faceToFace: this.app.faceToFace, scroll: this.scroll }, this.widths);
@@ -87,7 +91,7 @@ export class GameScene {
   items() {
     const { at, game, app } = this, { chess } = game, items = [];
     items.push({ id: "title", kind: "heading", label: this.title, rect: { ...at.title, w: 160, h: 1 } });
-    items.push({ id: "story", kind: "button", label: "The story", rect: at.story, act: app.openStory });
+    items.push({ id: "story", kind: "button", label: STORY[this.storyLanguage].link, lang: this.storyLanguage, rect: at.story, act: app.openStory });
     const turnItems = side => {
       if (!game.playing) return;
       const { row, undo } = at.turns[side], who = side === "b" ? "Black" : "White";
@@ -179,15 +183,24 @@ export class GameScene {
     if (at.newGame) this.#drawNewGame(ctx, light);
     ctx.restore();
 
-    d.drawText(ctx, this.title, at.title.x, at.title.y, "title", { scale: Math.min(text, 1.34), max: at.story.x - at.title.x - 8 });
-    light("story", at.story, 24);
-    d.drawIcon(ctx, "info", at.story.x + 24, at.story.y + 24, 24, COLORS.icon);
+    d.drawText(ctx, this.title, at.title.x, at.title.y, "title", { scale: this.barText, max: at.story.x - at.title.x - 8 });
+    this.#drawStoryLink(ctx, light);
     if (at.site) d.siteButton(ctx, at.site, pressed === "site");
     if (this.menu) this.#drawMenu(ctx, light);
     if (this.drag) {
       const { from, x, y, dx, dy } = this.drag, piece = chess.board[from];
       drawPiece(ctx, piece, x + dx, y + dy, at.board.w / 8, d.pieceAngle(chess, piece, look));
     }
+  }
+
+  #drawStoryLink(ctx, light) {
+    const { x, y, w, h } = this.at.story, pill = { x, y: y + 5, w, h: h - 10 };
+    light("story", pill, 19);
+    d.roundRect(ctx, pill, 19);
+    ctx.strokeStyle = COLORS.accent;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    d.drawText(ctx, STORY[this.storyLanguage].link, x + w / 2, y + h / 2, "link", { scale: this.barText, align: 0.5 });
   }
 
   #drawTurn(ctx, side, now, light) {

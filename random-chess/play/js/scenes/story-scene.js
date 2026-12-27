@@ -3,21 +3,15 @@ import { storyLayout } from "../layout.js";
 import * as d from "../draw.js";
 import { Chess } from "../rules.js";
 import { MODES } from "../start-positions.js";
-import { STORY } from "./story-text.js";
+import { STORY, readLanguage, saveLanguage } from "./story-text.js";
 
 const { COLORS } = d;
-// The language that the player chose on the site. The site and all its games share this key.
-const LANGUAGE_KEY = "gamimato/lang";
-
-function savedLanguage() {
-  try { return localStorage.getItem(LANGUAGE_KEY); } catch { return null; }
-}
 
 export class StoryScene {
   scroll = 0;
   // A new mix each time, as an example of what the game does.
   chess = new Chess(MODES[0].start());
-  language = (savedLanguage() ?? navigator.language).startsWith("vi") ? "vi" : "en";
+  language = readLanguage();
 
   /** @param app { invalidate, closeStory, openSite } */
   constructor(app) { this.app = app; }
@@ -26,7 +20,7 @@ export class StoryScene {
 
   #switchLanguage() {
     this.language = this.language === "vi" ? "en" : "vi";
-    try { localStorage.setItem(LANGUAGE_KEY, this.language); } catch { /* Storage is blocked: not kept. */ }
+    saveLanguage(this.language);
     this.app.invalidate();
   }
 

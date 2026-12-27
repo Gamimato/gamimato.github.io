@@ -1,9 +1,23 @@
 // The story page, in English and Vietnamese.
 
-export const VERSION = "2.0.0";
+export const VERSION = "2.0.1";
+
+// The language that the player chose on the site. The site and all its games share this key.
+const LANGUAGE_KEY = "gamimato/lang";
+
+export function readLanguage() {
+  let chosen = null;
+  try { chosen = localStorage.getItem(LANGUAGE_KEY); } catch { /* Storage is blocked. */ }
+  return (chosen ?? navigator.language).startsWith("vi") ? "vi" : "en";
+}
+
+export function saveLanguage(language) {
+  try { localStorage.setItem(LANGUAGE_KEY, language); } catch { /* Storage is blocked: not kept. */ }
+}
 
 export const STORY = {
   en: {
+    link: "Story",
     title: "The story",
     other: "Tiếng Việt",
     back: "Back",
@@ -31,6 +45,7 @@ export const STORY = {
     ],
   },
   vi: {
+    link: "Câu chuyện",
     title: "Câu chuyện",
     other: "English",
     back: "Quay lại",

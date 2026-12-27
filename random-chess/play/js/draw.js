@@ -4,7 +4,7 @@ import { nameOf } from "./rules.js";
 
 export const COLORS = {
   background: "#1a1110", barScrolled: "#382927", menu: "#271d1c", border: "#302624", divider: "#362a28",
-  title: "#fff", text: "#f1dedc", muted: "#bbb8b8", icon: "#d8c2be", accent: "#ffb4a9",
+  title: "#fff", text: "#f1dedc", muted: "#bbb8b8", accent: "#ffb4a9",
   disabled: "#6c5f5e", modeText: "#d5c3c2", modeOn: "#bbb8b8",
   light: "#d6d6d6", dark: "#c66969", check: "#be012a",
 };
@@ -17,6 +17,7 @@ export const STYLES = {
   note: { font: `400 14px ${BODY}`, color: COLORS.muted, spacing: 0.25 },
   mode: { font: `600 18px ${BODY}`, color: COLORS.modeText },
   turn: { font: `600 18px ${BODY}`, color: COLORS.text, spacing: 0.25 },
+  link: { font: `600 16px ${BODY}`, color: COLORS.title },
   newGame: { font: `600 16px ${BODY}`, color: COLORS.text, spacing: 0.25 },
   menu: { font: `400 14px ${BODY}`, color: COLORS.text, spacing: 0.1 },
   button: { font: `400 14px ${BODY}`, color: COLORS.accent, spacing: 0.1 },
@@ -69,7 +70,6 @@ export function roundRect(ctx, { x, y, w, h }, radius) {
 
 /** Icons on a 24 x 24 square, drawn as lines around (x, y). */
 const ICONS = {
-  info: [["M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 11v6M12 7v2"], 2],
   back: [["M20 12H5M12 4.7L4.7 12l7.3 7.3"], 2],
   undo: [["M3.5 7.5v7h7M4.5 13.5c4-5.5 13-5 16 2.5"], 2.4],
 };

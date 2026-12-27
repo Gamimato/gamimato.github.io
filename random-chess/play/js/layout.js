@@ -40,7 +40,7 @@ function group(widths, height, vertical, room, alignX, alignY) {
 
 /**
  * @param screen { w, h, safe: { top, right, bottom, left }, text }: `text` is 1 for normal text, 2 for double
- * @param widths { modes: [3 numbers], newGame, undo }: of the buttons, with the player's text size
+ * @param widths { modes: [3 numbers], newGame, undo, story }: of the buttons, with the player's text size
  */
 export function gameLayout(screen, { playing, faceToFace, scroll = 0 }, widths) {
   const box = body(screen), { text } = screen;
@@ -116,7 +116,7 @@ export function gameLayout(screen, { playing, faceToFace, scroll = 0 }, widths) 
     turns: { b: turn(black, faceToFace), w: turn(white, false) },
     site: site ? siteButton(screen) : null,
     title: { x: screen.safe.left + 16, y: screen.safe.top + BAR / 2 },
-    story: { x: screen.w - screen.safe.right - 48, y: screen.safe.top + 4, w: 48, h: 48 },
+    story: { x: screen.w - screen.safe.right - 12 - widths.story, y: screen.safe.top + 4, w: widths.story, h: 48 },
   };
 }
 

@@ -64,6 +64,7 @@ export class Reader {
 
   #update(element, item) {
     element.item = item;
+    if (item.lang) element.lang = item.lang;
     const { x, y, w, h } = item.rect;
     const style = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
     if (element.style.cssText !== style && element.place !== style) element.style.cssText = element.place = style;
