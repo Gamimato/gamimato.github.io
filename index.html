@@ -31,8 +31,8 @@ home: true
   </div>
 </div></section>
 
-<section class="wrap creed">
-  <blockquote>{% include t.html en="We want people to grow, so we make games that teach. We want families and friends to have a reason to sit down together, so we make games for that too. Selling things would only get in the way." vi="Tụi mình muốn mọi người lớn lên từng chút, nên làm những trò để học. Tụi mình cũng muốn gia đình, bạn bè có cớ mà ngồi lại với nhau, nên làm những trò để chơi chung. Chen thêm chuyện bán hàng vào thì chỉ vướng." %}</blockquote>
+<section class="wrap shelf promises">
+  <h2>{% include t.html en="Our Promises" vi="Cam kết" %}</h2>
   <dl class="three">{% for p in site.data.promises %}
     <div><dt>{% include t.html en=p.en vi=p.vi %}</dt><dd>{% include t.html en=p.more vi=p.more_vi %}</dd></div>{% endfor %}
   </dl>

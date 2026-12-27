@@ -66,9 +66,7 @@ img { display: block; max-width: 100%; height: auto }
 .grid .who { margin-top: .25rem; color: var(--bright); font-weight: 700 }
 .grid .actions { margin-top: auto; padding-top: 1.25rem }
 
-.creed { padding-block: clamp(3.5rem, 8vw, 7rem) }
-blockquote { margin: 0; color: var(--bright); font: 700 clamp(1.5rem, 3.5vw, 2.75rem)/1.35 Merriweather, Georgia, serif; text-wrap: pretty }
-dl { margin: clamp(2.5rem, 5vw, 4rem) 0 }
+dl { margin: 2rem 0 2.5rem }
 dt { font: 700 1.3125rem/1.4 Merriweather, Georgia, serif; text-wrap: balance }
 dd { margin: .5rem 0 0 }
 
