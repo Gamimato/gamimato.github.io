@@ -25,7 +25,11 @@ button { font: inherit; color: #fff; background: #0a8a24; border: 3px solid #061
 <!-- site -->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
-<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js"));</script>
+<script>if ("serviceWorker" in navigator) {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
+  // A new version just arrived: show it at once, unless someone already touched the game
+  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () => { if (navigator.userActivation?.hasBeenActive === false) location.reload(); });
+}</script>
 <script src="../../stats.js" defer></script>
 <!-- /site -->
 </head>
@@ -76,6 +80,9 @@ document.addEventListener('visibilitychange', () => {
 	else if (resume) sound.resume();
 });
 document.addEventListener('contextmenu', e => e.preventDefault());
+// A new version took over while this one was still loading: the rest of its files are gone, so load the new one.
+const worker = navigator.serviceWorker;
+if (worker && worker.controller) worker.addEventListener('controllerchange', () => { if ($('wait')) location.reload(); });
 function failed(e) {
 	console.error(e);
 	$('note').innerHTML = '<p></p><button></button>';
@@ -84,12 +91,12 @@ function failed(e) {
 	$('note').lastChild.onclick = () => location.reload();
 }
 </script>
-<script src="game-cb34de0d6b.js" onerror="failed('')"></script>
+<script src="game-a4d91fe82e.js" onerror="failed('')"></script>
 <script>
 if (window.Engine) {
 	const missing = Engine.getMissingFeatures({ threads: false });
 	if (missing.length) failed(missing.join(', '));
-	else new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"game-cb34de0d6b","experimentalVK":false,"fileSizes":{"game-cb34de0d6b.pck":17625400,"game-cb34de0d6b.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({ onProgress(now, all) {
+	else new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"game-a4d91fe82e","experimentalVK":false,"fileSizes":{"game-a4d91fe82e.pck":17626152,"game-a4d91fe82e.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({ onProgress(now, all) {
 		if (!all || !$('wait')) return;  // it may report once more after the start
 		$('bar').firstChild.style.width = 100 * now / all + '%';
 		$('note').textContent = now < all ? Math.floor(100 * now / all) + ' %' : vi ? 'Đang mở…' : 'Starting…';
