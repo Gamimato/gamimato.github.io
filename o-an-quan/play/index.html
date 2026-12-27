@@ -12,7 +12,11 @@
 <!-- site -->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
-<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js"));</script>
+<script>if ("serviceWorker" in navigator) {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
+  // A new version just arrived: show it at once, unless someone already touched the game
+  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () => { if (navigator.userActivation?.hasBeenActive === false) location.reload(); });
+}</script>
 <script src="../../stats.js" defer></script>
 <!-- /site -->
 </head>
