@@ -1,4 +1,4 @@
-const PREFIX = "product-manager-sim@", CACHE = PREFIX + "50e55c3273b9";
+const PREFIX = "product-manager-sim@", CACHE = PREFIX + "e67e0bf6467d";
 const FILES = ["./"];
 // One file at a time, so an interrupted download carries on at the next visit.
 addEventListener("install", e => e.waitUntil((async () => {
