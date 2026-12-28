@@ -48,16 +48,18 @@ The script replaces `play/`, adds the manifest link and app icon to the page, an
 
     window.track?.("game_start", { mode: "one player" })
 
-| Event | When | Data |
+| Event | When | Data, besides `game` |
 |---|---|---|
 | `game_start` | A new game or level begins | `mode`, or `level` as a number |
 | `level_complete` | A level is won | `level` |
 | `game_finish` | A match ends, or the last level is won | `mode` and `result` where they apply |
 | `install` | Sent by `stats.js`. Games do not send it | |
 
-The page address tells which game it is, so leave that out. Never send names, typed text or ids. Umami counts each piece of data as one more event, so keep to these. On localhost nothing is sent and the events show in the console. Open any page with `?track=off` to stop counting your own visits in that browser.
+`stats.js` adds `game` to every event, so games do not send it. Its value is the game's folder name, such as `o-an-quan`, and it comes from the page address. In Umami, open an event and its `game` property to see the count per game. Never send names, typed text or ids. Umami counts each piece of data as one more event, so keep to these. On localhost nothing is sent and the events show in the console. Open any page with `?track=off` to stop counting your own visits in that browser.
 
-Product Manager Simulator has its own events and its own copy of Umami, so the publish script leaves `stats.js` out there.
+If a game needs events of its own, start their names with `oaq_` (O An Quan), `chess_` (Random Chess) or `zombie_` (Zombie Escape).
+
+Product Manager Simulator sends `game_start` and `game_finish` with `game` set to `product-manager-sim`, and its own events start with `pm_`. It has its own copy of Umami, so the publish script leaves `stats.js` out there.
 
 ## Logo
 

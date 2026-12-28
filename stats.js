@@ -7,11 +7,13 @@
     if (choice === "off") localStorage.setItem("umami.disabled", "1");
     if (choice === "on") localStorage.removeItem("umami.disabled");
   } catch { /* storage is blocked */ }
-  if (["localhost", "127.0.0.1"].includes(location.hostname)) return window.track = (...event) => console.debug("track", ...event);
+  // The game is the first folder after the one this file is in: /o-an-quan/play/ gives "o-an-quan".
+  const game = location.pathname.slice(new URL(".", document.currentScript.src).pathname.length).split("/")[0];
+  if (["localhost", "127.0.0.1"].includes(location.hostname)) return window.track = (name, data) => console.debug("track", name, { ...data, game });
 
   const script = document.createElement("script");
   const loaded = new Promise(done => script.onload = done); // never when offline: those events are dropped
-  window.track = (name, data) => { loaded.then(() => window.umami?.track(name, data)); };
+  window.track = (name, data) => { loaded.then(() => window.umami?.track(name, { ...data, game })); };
   addEventListener("appinstalled", () => track("install"));
   Object.assign(script.dataset, {
     websiteId: "205b6c8f-52f3-4d1d-90c7-739b8a022368",
