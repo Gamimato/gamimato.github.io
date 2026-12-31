@@ -89,9 +89,8 @@ dd { margin: .5rem 0 0 }
 .hint { font-size: 1rem }
 .invite { margin-top: 1.5rem; padding: 1.25rem 1.5rem; border-radius: 1rem; background: #fff; color: var(--ink); --fill: var(--deep); --on: #fff }
 .invite h2 { font-size: 1.375rem }
-.address { overflow-wrap: anywhere }
-#address { font-weight: 700 }
-#copy { padding: .35rem .9rem; border: 1px solid currentColor; border-radius: .5rem; background: none; color: var(--bright); font: inherit; cursor: pointer }
+.invite .actions { align-items: center; margin-top: 1rem }
+#address { overflow-wrap: anywhere }
 .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 2.5rem; padding-top: clamp(2.5rem, 5vw, 4rem) }
 .shots.tall { grid-template-columns: repeat(4, 1fr); gap: 1.5rem }
 .shots figure { margin: 0 }
