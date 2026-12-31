@@ -16,7 +16,7 @@ This policy covers all Gamimato games, simulators and apps, and this website. Ef
 
 ## On your device
 
-Your progress, settings and anything you type into a game or app stay on your device. To delete them, clear this site's data in your browser, or uninstall the app. In a browser, this deletes your progress in everything from Gamimato.
+Your progress, settings and anything you type into or add to a game or app, such as a photo, stay on your device. To delete them, clear this site's data in your browser, or uninstall the app. In a browser, this deletes your progress in everything from Gamimato.
 
 ## What we count
 
@@ -61,7 +61,7 @@ Chính sách này áp dụng cho tất cả trò chơi, mô phỏng và ứng d�
 
 ## Trên thiết bị của bạn
 
-Tiến trình, cài đặt và mọi thứ bạn nhập vào trò chơi hay ứng dụng chỉ nằm trên thiết bị của bạn. Để xoá, hãy xoá dữ liệu của trang này trong trình duyệt, hoặc gỡ cài đặt ứng dụng. Trong trình duyệt, việc này xoá tiến trình của bạn trong mọi sản phẩm của Gamimato.
+Tiến trình, cài đặt và mọi thứ bạn nhập hoặc thêm vào trò chơi hay ứng dụng, như một tấm ảnh, chỉ nằm trên thiết bị của bạn. Để xoá, hãy xoá dữ liệu của trang này trong trình duyệt, hoặc gỡ cài đặt ứng dụng. Trong trình duyệt, việc này xoá tiến trình của bạn trong mọi sản phẩm của Gamimato.
 
 ## Những gì chúng tôi đếm
 

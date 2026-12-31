@@ -24,9 +24,12 @@ main{max-width:1080px;margin:auto;padding:0 16px 40px;display:grid;gap:20px 48px
 #view{display:block;width:100%;border-radius:6px;background:var(--deep)}
 #shot{display:block;width:100%;border-radius:6px}
 input[type=number]{width:120px;padding:10px 12px;border:0;border-radius:6px;background:#fff;color:var(--ink);color-scheme:light;font-size:22px;font-weight:700}
-.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.kinds button{background:var(--deep);border-radius:6px;padding:6px;font-size:15px;font-weight:700;line-height:1.3}
-.kinds canvas{display:block;width:100%;border-radius:3px;margin-bottom:6px}
+.views{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:4px 16px 10px}
+.views button{flex:none;width:104px;background:var(--deep);border-radius:6px;padding:4px;font-size:13px;font-weight:700;line-height:1.25;display:flex;flex-direction:column}
+.views canvas,.views span{display:grid;place-items:center;width:96px;height:80px;border-radius:3px;margin-bottom:5px}
+.views span{font-size:30px;box-shadow:inset 0 0 0 1px #ffffff80;background-size:cover;background-position:center}
+@media(min-width:820px){.views{flex-wrap:wrap;overflow:visible;margin:0;padding:4px 0}}
+input[type=range]{width:100%;height:44px;accent-color:var(--gold)}
 details{margin-top:22px;border-top:1px solid #ffffff40;padding-top:12px}
 summary{cursor:pointer;font-weight:700;padding:8px 0}
 dialog{border:0;border-radius:10px;padding:0;width:min(560px,calc(100vw - 24px));height:min(640px,calc(100dvh - 40px));background:#fff;color:var(--ink);color-scheme:light}
@@ -65,9 +68,6 @@ textarea{resize:none;display:block}
 .ghost{background:none;box-shadow:inset 0 0 0 1px #ffffff80;border-radius:6px;padding:12px 18px}
 .recap{margin:0 0 6px;padding:0;list-style:none;display:grid;gap:6px;font-size:16px}
 .recap li{display:grid;grid-template-columns:30px 1fr}
-.sky button{display:flex;align-items:center;gap:10px;width:100%;background:var(--deep);border-radius:6px;padding:8px 12px;text-align:left;font-size:16px}
-.sky .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.sky i{width:28px;height:38px;border-radius:3px;flex:none}
 .small{font-size:15px}
 @media(min-width:820px){main{grid-template-columns:400px 1fr;align-items:start}#pic{position:sticky;top:16px}#form{padding-top:16px}}
 @media(prefers-reduced-motion:reduce){#bar i{transition:none}}
@@ -118,8 +118,6 @@ const Q = y => [
 ];
 const TITLES = [['The year I slowed down','The year of courage','The year of family','The year I began again','The year I kept going'],['Năm mình sống chậm lại','Năm của can đảm','Năm của gia đình','Năm bắt đầu lại','Năm không bỏ cuộc']];
 const WORDS = [['Play','Health','Focus','Courage','Together','Lighter'],['Vui','Khoẻ','Tập trung','Can đảm','Bên nhau','Nhẹ nhàng']];
-const SKIES = [['Dusk: a bit of everything','Hoàng hôn: đủ cả vui buồn'],['Clear and bright','Trời trong, nắng đẹp'],['Rain, then clearing','Mưa rồi lại tạnh'],['Quiet and starry','Đêm yên, nhiều sao'],['Dawn: something began','Bình minh: điều gì đó bắt đầu']];
-const KINDS = [['The window','Ô cửa sổ'],['The house','Ngôi nhà'],['The number','Con số']];
 const U = {
  start:['Begin','Bắt đầu'], cont:['Continue','Tiếp tục'], next:['Next','Tiếp'], back:['Back','Quay lại'], skip:['Skip','Bỏ qua'],
  h0:['Look back on your year','Nhìn lại một năm của bạn'],
@@ -131,28 +129,28 @@ const U = {
  find:['Search emoji','Tìm emoji'], close:['Close','Đóng'], nofind:['Nothing found. Try another word.','Không tìm thấy. Thử một từ khác nhé.'], tone:['Skin tone','Màu da'], load:['Could not open the emoji list. Try again.','Chưa mở được danh sách emoji. Bạn thử lại nhé.'],
  starts:['Need a start?','Cần một gợi ý mở đầu?'],
  h9:['If this year were a book, what would its title be?','Nếu năm ấy là một cuốn sách, tựa đề sẽ là gì?'], p9:['Read your answers again. One or two short sentences that hold the whole year.','Đọc lại các câu trả lời. Một hai câu ngắn gói lại cả năm.'], none:['No answers yet. You can go back, or just name the year.','Chưa có câu trả lời nào. Bạn có thể quay lại, hoặc đặt tên luôn cho năm.'],
- title:['Name of the year','Tên của năm'], sky:['And the sky over it?','Bầu trời của năm ấy thế nào?'],
+ title:['Name of the year','Tên của năm'], 
  h10:['Now look ahead to {n}','Giờ hãy nhìn về năm {n}'], p10:['One theme to come back to, one goal to reach, and one habit that takes you there.','Một chủ đề để luôn quay về, một mục tiêu để đạt tới, và một thói quen đưa bạn đến đó.'],
  theme:['Your theme for {n}','Chủ đề của bạn cho năm {n}'], goalq:['What is your most important goal for {n}?','Mục tiêu quan trọng nhất của bạn trong năm {n}?'], goalp:['Finish my first half marathon','Chạy xong nửa marathon đầu tiên'],
  habitq:['What is the one habit you will build to make {n} a success?','Một thói quen bạn sẽ xây dựng để năm {n} thành công?'], habitp:['Run every Tuesday, Thursday and Sunday','Chạy bộ mỗi thứ Ba, thứ Năm và Chủ nhật'],
  lights:['Make my poster','Tạo poster của tôi'],
  h11:['This was your {y}','Đây là năm {y} của bạn'], p11:['Take a moment to read it again. Then keep it, or share it.','Hãy dành một phút đọc lại. Rồi giữ cho mình, hoặc chia sẻ.'],
- kind:['Choose your poster','Chọn kiểu poster'],
+ view:['What is outside your window?','Ngoài cửa sổ của bạn là gì?'], photo:['Your photo','Ảnh của bạn'], move:['Move the photo','Dịch chuyển ảnh'], change:['Use another photo','Chọn ảnh khác'], photop:['Your photo stays on this device.','Ảnh chỉ nằm trên thiết bị này.'], badphoto:['This photo could not be opened. Try a JPEG or PNG.','Không mở được ảnh này. Bạn thử ảnh JPEG hoặc PNG nhé.'],
  hide:['Tap an answer to hide it from the poster','Chạm vào một câu trả lời để ẩn khỏi poster'], share:['Share','Chia sẻ'], save:['Save image','Lưu ảnh'], hold:['You can also press and hold the picture to save it.','Bạn cũng có thể nhấn giữ bức ảnh để lưu.'],
  edit:['Edit my answers','Sửa câu trả lời'], reset:['Start over','Làm lại từ đầu'], sure:['Erase all answers for {y}?','Xoá hết câu trả lời năm {y}?'], fail:['Could not save here. Press and hold the picture instead.','Không lưu được ở đây. Bạn hãy nhấn giữ bức ảnh.'],
- keep:['Keep a copy of my answers','Giữ một bản câu trả lời của tôi'], keepp:['Save this text somewhere safe. You can bring it back on any device.','Lưu đoạn chữ này ở nơi an toàn. Bạn có thể mở lại trên bất kỳ thiết bị nào.'], copy:['Copy','Sao chép'], copied:['Copied','Đã sao chép'], file:['Save as a file','Lưu thành tệp'],
+ keep:['Keep a copy of my answers','Giữ một bản câu trả lời của tôi'], keepp:['Save this text somewhere safe. You can bring it back on any device. A photo is not part of it.','Lưu đoạn chữ này ở nơi an toàn. Bạn có thể mở lại trên bất kỳ thiết bị nào. Ảnh không nằm trong đó.'], copy:['Copy','Sao chép'], copied:['Copied','Đã sao chép'], file:['Save as a file','Lưu thành tệp'],
  bring:['Bring back saved answers','Mở lại câu trả lời đã lưu'], bringp:['Paste your saved text here, or open the file.','Dán đoạn chữ đã lưu vào đây, hoặc mở tệp.'], bringb:['Bring back','Mở lại'], badcopy:['This text has no saved answers in it. Copy all of it, down to the last line.','Đoạn chữ này không có câu trả lời đã lưu. Hãy sao chép toàn bộ, đến tận dòng cuối.'], over:['This replaces your answers for {y}. Press again to go on.','Việc này thay các câu trả lời năm {y}. Bấm lần nữa để tiếp tục.'],
  mine:['My {y}','Năm {y}'], goal:['My goal','Mục tiêu'], habit:['My habit','Thói quen'], alt:['Your year poster','Tấm poster một năm của bạn'], other:['Tiếng Việt','English']
 };
 
 /* ---------- state: one saved record a year ---------- */
 const PRE = 'year-in-review_', TEXTS = {title:90, name:24, theme:28, goal:MAX, habit:MAX};
-const fresh = () => ({lang: /^vi/i.test(navigator.language) ? 1 : 0, kind:0, step:0, max:0, a:Array.from({length:8},()=>({e:'',t:''})), sky:0, title:'', name:'', theme:'', goal:'', habit:'', hide:[]});
+const fresh = () => ({lang: /^vi/i.test(navigator.language) ? 1 : 0, view:0, at:.5, step:0, max:0, a:Array.from({length:8},()=>({e:'',t:''})), title:'', name:'', theme:'', goal:'', habit:'', hide:[]});
 // saved text can come from anywhere, so take only what we know, in the shape we expect
 function clean(o) {
   const s = fresh(), str = (x,n) => typeof x === 'string' ? x.replace(/\s+/g,' ').slice(0,n) : '', int = (x,n,d) => Number.isInteger(x) && x >= 0 && x <= n ? x : d;
   if (!o || typeof o !== 'object') return s;
-  s.lang = int(o.lang,1,s.lang); s.kind = int(o.kind,2,0); s.step = int(o.step,11,0); s.max = int(o.max,11,0); s.sky = int(o.sky,4,0);
+  s.lang = int(o.lang,1,s.lang); s.step = int(o.step,11,0); s.max = int(o.max,11,0); s.view = o.view === -1 ? -1 : int(o.view, Posters.views.length-1, [0,4,9,10,1][o.sky] ?? 0); if (o.at >= 0 && o.at <= 1) s.at = +o.at;
   if (Array.isArray(o.a)) s.a.forEach((a,i) => { a.e = str(o.a[i]?.e,40); a.t = str(o.a[i]?.t,MAX); });
   for (const k in TEXTS) s[k] = str(o[k],TEXTS[k]);
   s.theme ||= str(o.word,28); s.habit ||= str(o.first,MAX);     // names used by the first test version
@@ -164,21 +162,32 @@ let S = load();
 const save = () => { try { localStorage.setItem(PRE + YEAR, JSON.stringify(S)); sessionStorage.setItem(PRE + 'open', YEAR); } catch {} };
 let QS = Q(YEAR);
 const L = p => p[S.lang], u = k => L(U[k]).replace('{y}',YEAR).replace('{n}',YEAR+1), lit = i => S.a[i].t.trim() !== '', used = () => S.a.some((a,i) => lit(i)) || S.title || S.theme || S.goal || S.habit;
-function setYear(y) { const {lang,name,kind} = S; save(); YEAR = y; QS = Q(y); const had = localStorage.getItem(PRE + y); S = load(); S.lang = lang; if (!had) Object.assign(S,{name,kind}); S.step = 0; save(); }
+function setYear(y) { const {lang,name} = S; save(); YEAR = y; QS = Q(y); const had = localStorage.getItem(PRE + y); S = load(); S.lang = lang; if (!had) S.name = name; S.step = 0; save(); readPhoto(); }
+
+/* ---------- the photo: one a year, made smaller, kept in the browser's database so it never takes the room of the answers ---------- */
+let photo = null;
+const store = (mode, fn) => new Promise((y,n) => { const o = indexedDB.open('year-in-review',1); o.onupgradeneeded = () => o.result.createObjectStore('photo'); o.onerror = n; o.onsuccess = () => { const t = o.result.transaction('photo',mode), r = fn(t.objectStore('photo')); t.oncomplete = () => { o.result.close(); y(r.result); }; t.onerror = t.onabort = n; }; });
+const picture = async b => { const im = new Image(); im.src = URL.createObjectURL(b); await im.decode(); return im; };
+async function readPhoto() { const y = YEAR; photo = null; try { const b = await store('readonly', s => s.get(y)); if (b && y === YEAR) { photo = await picture(new Blob([b],{type:'image/jpeg'})); if (S.view < 0) render(false,false); } } catch {} }
+async function takePhoto(file) {
+  const im = await picture(file), k = Math.min(1, 1900/Math.max(im.naturalWidth,im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1,Math.round(im.naturalWidth*k)); c.height = Math.max(1,Math.round(im.naturalHeight*k)); const q = c.getContext('2d'); q.fillStyle = '#fff'; q.fillRect(0,0,c.width,c.height); q.imageSmoothingQuality = 'high'; q.drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(im.src);
+  const b = await new Promise(y => c.toBlob(y,'image/jpeg',.88)); photo = await picture(b); S.view = -1; S.at = .5;
+  try { const buf = await b.arrayBuffer(), y = YEAR; await store('readwrite', s => s.put(buf,y)); } catch {}     // no room or no database: the photo still works until the page closes
+}
 
 /* ---------- poster ---------- */
 const poster = document.createElement('canvas'), wide = matchMedia('(min-width:820px)'), ruler = $('#ruler').getContext('2d');
 function sheet(count = 8, cur = -1) {
   const t = S.title.trim();
-  return {year:YEAR, sky:S.sky, name: S.name, title: t || u('mine'), theme:S.theme.trim(), goal:S.goal, habit:S.habit,
+  return {view:Math.max(0,S.view), photo:S.view < 0 ? photo : null, at:S.at, name: S.name, title: t || u('mine'), theme:S.theme.trim(), goal:S.goal, habit:S.habit,
     a:S.a.map((a,i) => ({e:a.e || QS[i].e[0], t: i === cur && !a.t.trim() ? '...' : a.t})), hide:[0,1,2,3,4,5,6,7].filter(i => i !== cur && (i >= count || S.hide.includes(i))),
     words:{year: t ? u('mine') : '', next:String(YEAR+1), goal:u('goal'), habit:u('habit'), labels:QS.map(q => L(q.l))}};
 }
-function paint(c, kind, scale, d) { c.width = Posters.W*scale; c.height = Posters.H*scale; Posters.draw(c.getContext('2d'), kind, d, scale); }
+function paint(c, scale, d) { c.width = Posters.W*scale; c.height = Posters.H*scale; Posters.draw(c.getContext('2d'), d, scale); }
 function preview(count) {
   const n = S.step, cur = n >= 1 && n <= 8 ? n-1 : -1, v = $('#view');
-  if (wide.matches || n === 11) return paint(v, S.kind, wide.matches || n === 11 ? 1 : 2, sheet(count, cur));
-  const [x,y,w,h] = Posters.part(S.kind, n), k = w < 700 ? 2 : 1; paint(poster, S.kind, k, sheet(count, cur));
+  if (wide.matches || n === 11) return paint(v, wide.matches || n === 11 ? 1 : 2, sheet(count, cur));
+  const [x,y,w,h] = Posters.part(n), k = w < 700 ? 2 : 1; paint(poster, k, sheet(count, cur));
   v.width = w*k; v.height = h*k; v.getContext('2d').drawImage(poster, x*k, y*k, w*k, h*k, 0, 0, w*k, h*k);
 }
 // cut a text to what the poster can show at its one size
@@ -202,12 +211,12 @@ function screen(n) {
     <fieldset><legend>${u('pick')}</legend><div class="emo">${q.e.map(e => `<button data-e="${e}" aria-pressed="${e === cur}">${e}</button>`).join('')}<button id="more" class="${own ? 'on' : ''}" aria-haspopup="dialog" aria-label="${u('own')} ${esc(own)}" aria-pressed="${!!own}">${esc(own) || u('own')}</button></div></fieldset>
     ${nav(n, a.t.trim() ? u('next') : u('skip'))}`; }
   if (n === 9) { const r = QS.map((q,i) => lit(i) ? `<li><span>${esc(S.a[i].e || q.e[0])}</span><span>${esc(S.a[i].t)}</span></li>` : '').join('');
-    return `<h1 tabindex="-1">${u('h9')}</h1>${r ? `<ul class="recap">${r}</ul>` : `<p>${u('none')}</p>`}<label for="title">${u('title')}</label><p class="small">${u('p9')}</p><textarea id="title" data-k="title" rows="2" maxlength="${TEXTS.title}">${esc(S.title)}</textarea><p class="left" role="status"></p>${chips('title', L(TITLES))}
-    <fieldset class="sky"><legend>${u('sky')}</legend><div class="row">${SKIES.map((s,i) => `<button data-sky="${i}" aria-pressed="${S.sky === i}"><i style="background:linear-gradient(${Posters.moods[i].sky})"></i>${L(s)}</button>`).join('')}</div></fieldset>${nav(9)}`; }
+    return `<h1 tabindex="-1">${u('h9')}</h1>${r ? `<ul class="recap">${r}</ul>` : `<p>${u('none')}</p>`}<label for="title">${u('title')}</label><p class="small">${u('p9')}</p><textarea id="title" data-k="title" rows="2" maxlength="${TEXTS.title}">${esc(S.title)}</textarea><p class="left" role="status"></p>${chips('title', L(TITLES))}${nav(9)}`; }
   if (n === 10) return `<h1 tabindex="-1">${u('h10')}</h1><p>${u('p10')}</p><label for="theme">${u('theme')}</label>${field('theme')}${chips('theme', L(WORDS))}
     <label for="goal">${u('goalq')}</label>${area('goal',u('goalp'))}<label for="habit">${u('habitq')}</label>${area('habit',u('habitp'))}${nav(10, u('lights'))}`;
   return `<h1 tabindex="-1">${u('h11')}</h1><p>${u('p11')}</p>
-    <fieldset><legend>${u('kind')}</legend><div class="kinds">${KINDS.map((k,i) => `<button data-kind="${i}" aria-pressed="${S.kind === i}"><canvas aria-hidden="true"></canvas>${L(k)}</button>`).join('')}</div></fieldset>
+    <fieldset><legend>${u('view')}</legend><div class="views"><button id="photo" aria-pressed="${S.view < 0}"><span>📷</span>${u('photo')}</button>${Posters.views.map((v,i) => `<button data-view="${i}" aria-pressed="${S.view === i}"><canvas width="192" height="160" aria-hidden="true"></canvas>${L(v.n)}</button>`).join('')}</div>
+    <input type="file" id="pic1" accept="image/*" hidden><p class="small" id="photomsg" role="status" style="margin:0"></p><div id="mover" ${S.view < 0 && photo ? '' : 'hidden'}><label for="at">${u('move')}</label><input type="range" id="at" min="0" max="1" step="0.01" value="${S.at}"><div class="nav" style="margin-top:4px"><button class="ghost" id="other">${u('change')}</button></div></div></fieldset>
     <div class="nav"><button class="main" id="share">${u('share')}</button><button class="ghost" id="save">${u('save')}</button></div><p class="small" id="msg" role="status" style="margin-top:10px">${u('hold')}</p>
     ${QS.some((q,i) => lit(i)) ? `<fieldset><legend>${u('hide')}</legend><div class="row">${QS.map((q,i) => lit(i) ? `<button class="chip" data-hide="${i}" aria-pressed="${!S.hide.includes(i)}">${esc(S.a[i].e || q.e[0])} ${L(q.l)}</button>` : '').join('')}</div></fieldset>` : ''}
     <div class="nav"><button class="ghost" data-go="1">${u('edit')}</button><button class="ghost" id="reset">${u('reset')}</button></div>
@@ -218,8 +227,10 @@ const asText = () => [u('mine') + (S.name ? ' · ' + S.name : ''), S.title, '', 
 function fromText(t) { const i = Math.max(t.lastIndexOf('\n{'), t.trimStart()[0] === '{' ? t.indexOf('{') - 1 : -1); if (i < 0 && t.trimStart()[0] !== '{') return; try { const o = JSON.parse(t.slice(i+1)); return Array.isArray(o.a) ? o : undefined; } catch {} }
 let timer, blob, url, turn = 0;
 // 2160 x 2700. JPEG, because the painted grain makes a PNG about 10 MB.
-const makeImage = () => new Promise(done => { const t = ++turn; paint(poster, S.kind, 2, sheet()); poster.toBlob(b => { if (t !== turn || !b) return done(); blob = b; URL.revokeObjectURL(url); url = URL.createObjectURL(b); const im = $('#shot'); im.src = url; im.alt = u('alt'); if (S.step === 11) { im.hidden = false; $('#view').hidden = true; } done(); }, 'image/jpeg', .93); });
-function thumbs() { document.querySelectorAll('.kinds canvas').forEach((c,i) => paint(c, i, .25, sheet())); }
+const makeImage = () => new Promise(done => { const t = ++turn; paint(poster, 2, sheet()); poster.toBlob(b => { if (t !== turn || !b) return done(); blob = b; URL.revokeObjectURL(url); url = URL.createObjectURL(b); const im = $('#shot'); im.src = url; im.alt = u('alt'); if (S.step === 11) { im.hidden = false; $('#view').hidden = true; } done(); }, 'image/jpeg', .93); });
+function thumbs() { document.querySelectorAll('.views canvas').forEach((c,i) => Posters.scene(c.getContext('2d'), {view:i})); chosen(); }
+function chosen() { document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.view === S.view)); const b = $('#photo'), s = b.firstChild; b.setAttribute('aria-pressed', S.view < 0); s.textContent = photo ? '' : '📷'; s.style.backgroundImage = photo ? `url(${photo.src})` : ''; $('#mover').hidden = !(S.view < 0 && photo); $('#at').value = S.at; colours(); }
+function colours() { const m = Posters.look(sheet()); document.body.style.setProperty('--night', m.room); document.body.style.setProperty('--gold', m.accent); }
 function finish(animate) {
   clearInterval(timer); $('#shot').hidden = true; $('#view').hidden = false; blob = null; let c = animate && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 8;
   const frame = () => { preview(c); if (c++ >= 8) { clearInterval(timer); makeImage(); } };
@@ -227,7 +238,7 @@ function finish(animate) {
 }
 function render(focus = true, animate = true) {
   const n = S.step; clearInterval(timer); S.max = Math.max(S.max || 0, n); save();
-  document.documentElement.lang = S.lang ? 'vi' : 'en'; $('#lang').textContent = u('other'); $('#bar i').style.width = n/11*100+'%'; $('#view').setAttribute('aria-label', u('alt')); document.body.style.setProperty('--night', Posters.moods[S.sky].room); document.body.style.setProperty('--gold', Posters.moods[S.sky].accent);
+  document.documentElement.lang = S.lang ? 'vi' : 'en'; $('#lang').textContent = u('other'); $('#bar i').style.width = n/11*100+'%'; $('#view').setAttribute('aria-label', u('alt')); colours();
   $('#shot').hidden = true; $('#view').hidden = false; $('#form').innerHTML = screen(n);
   if (n === 11) { finish(animate); thumbs(); } else preview();
   if (focus) { scrollTo(0,0); $('h1').focus({preventScroll:true}); }
@@ -244,9 +255,12 @@ function typed(x) {
   if (x.nextElementSibling?.className === 'left') x.nextElementSibling.textContent = txt.length < raw.length || txt.length >= x.maxLength ? u('full') : '';
   if (x.id === 't') { S.a[S.step-1].t = txt; answered(); } else { S[k] = txt; document.querySelectorAll(`[data-set=${k}]`).forEach(b => b.setAttribute('aria-pressed', b.dataset.v === txt)); refresh(); }
 }
+$('#form').addEventListener('input', e => { if (e.target.id === 'at') { S.at = +e.target.value; save(); $('#shot').hidden = true; $('#view').hidden = false; preview(); } });
 for (const ev of ['input','compositionend','focusout']) $('#form').addEventListener(ev, e => { if ((e.target.id === 't' || e.target.dataset.k) && !(ev === 'input' && e.isComposing) && !(ev === 'focusout' && e.target.value === (e.target.id === 't' ? S.a[S.step-1].t : S[e.target.dataset.k]))) typed(e.target); });
 $('#form').addEventListener('change', async e => { const x = e.target;
   if (x.id === 'year') { const y = +x.value; if (!okYear(y)) { $('#yearmsg').textContent = u('badyear'); return; } if (y !== YEAR) { setYear(y); render(false); } }
+  if (x.id === 'at') finish(false);
+  if (x.id === 'pic1' && x.files[0]) { const f = x.files[0]; x.value = ''; $('#photomsg').textContent = ''; try { await takePhoto(f); save(); if (S.step === 11) { chosen(); finish(false); $('#photomsg').textContent = u('photop'); } } catch { $('#photomsg').textContent = u('badphoto'); } }
   if (x.id === 'file' && x.files[0]) { $('#back').value = await x.files[0].text(); $('#bring').click(); }
 });
 const give = (href, name) => { const a = document.createElement('a'); a.href = href; a.download = name; a.click(); };
@@ -279,7 +293,9 @@ $('#form').addEventListener('click', async e => { const b = e.target.closest('bu
   else if (d.start) { const t = $('#t'); t.value = d.start; typed(t); t.focus(); t.setSelectionRange(99,99); }
   else if (d.e) { S.a[S.step-1].e = d.e; $('#more').textContent = u('own'); $('#more').className = ''; press(b,'.emo button'); refresh(); }
   else if (b.id === 'more') openPicker();
-  else if (d.kind) { S.kind = +d.kind; press(b,'[data-kind]'); save(); finish(false); }
+  else if (d.view) { S.view = +d.view; save(); chosen(); finish(false); $('#copytext').value = asText(); }
+  else if (b.id === 'photo' && photo) { S.view = -1; save(); chosen(); finish(false); }
+  else if (b.id === 'photo' || b.id === 'other') $('#pic1').click();
   else if (b.id === 'bring') { const o = fromText($('#back').value), m = $('#backmsg'); if (!o) { m.textContent = u('badcopy'); return; }
     const y = okYear(o.year) ? o.year : YEAR; if (y !== YEAR) setYear(y);
     if (used() && !d.sure) { d.sure = 1; m.textContent = u('over'); return; }
@@ -287,9 +303,9 @@ $('#form').addEventListener('click', async e => { const b = e.target.closest('bu
   else if (b.id === 'copy') { const t = $('#copytext'); t.select(); try { await navigator.clipboard.writeText(t.value); } catch { document.execCommand('copy'); } b.textContent = u('copied'); }
   else if (b.id === 'tofile') { const h = URL.createObjectURL(new Blob([$('#copytext').value], {type:'text/plain'})); give(h, `my-year-${YEAR}.txt`); setTimeout(() => URL.revokeObjectURL(h), 9999); }
   else if (d.set) { S[d.set] = $('#'+d.set).value = d.v; press(b,`[data-set=${d.set}]`); refresh(); }
-  else if (d.sky) { S.sky = +d.sky; press(b,'[data-sky]'); refresh(); render(false); }
+
   else if (d.hide) { const i = +d.hide; S.hide = S.hide.includes(i) ? S.hide.filter(x => x !== i) : [...S.hide, i]; b.setAttribute('aria-pressed', !S.hide.includes(i)); save(); finish(false); thumbs(); $('#copytext').value = asText(); }
-  else if (b.id === 'reset') { if (d.sure) { const l = S.lang; S = fresh(); S.lang = l; go(0); } else { d.sure = 1; b.textContent = u('sure'); } }
+  else if (b.id === 'reset') { if (d.sure) { const l = S.lang, y = YEAR; S = fresh(); S.lang = l; photo = null; store('readwrite', s => s.delete(y)).catch(() => {}); go(0); } else { d.sure = 1; b.textContent = u('sure'); } }
   else if (b.id === 'share' || b.id === 'save') {
     if (!blob) { clearInterval(timer); await makeImage(); }
     const f = new File([blob], `my-year-${YEAR}.jpg`, {type:'image/jpeg'});
@@ -302,9 +318,9 @@ $('#form').addEventListener('click', async e => { const b = e.target.closest('bu
 addEventListener('hashchange', () => { $('#picker').open && $('#picker').close(); const n = +location.hash.slice(2); if (/^#s\d+$/.test(location.hash) && n <= 11) { S.step = n; render(); } });
 wide.addEventListener('change', () => { if (S.step < 11) preview(); });
 if (S.step) history.replaceState(null, '', '#s'+S.step);
-render(false);
+render(false); readPhoto();
 // redraw once the fonts, Vietnamese letters included, are in
-Promise.all(['700 50px Fraunces','400 50px Anton','800 50px Phudu','500 25px "Be Vietnam Pro"','700 25px "Be Vietnam Pro"'].map(f => document.fonts.load(f, 'Aăâđêôơưếộữằ2'))).then(() => { if (S.step === 11) render(false, false); else preview(); }).catch(() => {});
+Promise.all(['700 50px Fraunces','500 25px "Be Vietnam Pro"','700 25px "Be Vietnam Pro"'].map(f => document.fonts.load(f, 'Aăâđêôơưếộữằ2'))).then(() => { if (S.step === 11) render(false, false); else preview(); }).catch(() => {});
 }
 </script>
 </body>
