@@ -1,7 +1,21 @@
+{% assign subject = "I want to test " | append: page.title | url_encode | replace: "+", "%20" %}{% assign subject_vi = "Mình muốn chơi thử " | append: page.title | url_encode | replace: "+", "%20" %}
+{% assign body = "Hi, I'm in Vietnam and I'd like to test " | append: page.title | append: "." | url_encode | replace: "+", "%20" %}{% assign body_vi = "Chào bạn, mình ở Việt Nam và muốn chơi thử " | append: page.title | append: "." | url_encode | replace: "+", "%20" %}
+{% assign gmail = "https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=" | append: site.invite_email %}
 <div class="invite">
   <h2>{% include t.html en="Not open to play in Vietnam" vi="Chưa mở chơi tại Việt Nam" %}</h2>
   <p>{% include t.html en="In Vietnam, only a licensed company may release a game to the public. I make Gamimato as an individual, so I can't release this game to the public here." vi="Ở Việt Nam, chỉ doanh nghiệp có giấy phép mới được phát hành game ra công chúng. Mình làm Gamimato với tư cách cá nhân, nên không thể phát hành trò này cho mọi người ở đây." %}</p>
   <p>{% include t.html en="Are you in Vietnam and want to play? Write to me to test it directly." vi="Bạn ở Việt Nam và muốn chơi? Viết cho mình để được chơi thử trực tiếp nhé." %}</p>
-  {% assign subject = "I want to test " | append: page.title | url_encode | replace: "+", "%20" %}{% assign subject_vi = "Mình muốn chơi thử " | append: page.title | url_encode | replace: "+", "%20" %}
-  <p class="actions"><a class="button en" href="mailto:{{ site.invite_email }}?subject={{ subject }}">Email me to test it</a><a class="button vi" href="mailto:{{ site.invite_email }}?subject={{ subject_vi }}">Gửi email để chơi thử</a></p>
+  <p class="actions"><a class="button en" href="mailto:{{ site.invite_email }}?subject={{ subject }}&amp;body={{ body }}">Email me to test it</a><a class="button vi" href="mailto:{{ site.invite_email }}?subject={{ subject_vi }}&amp;body={{ body_vi }}">Gửi email để chơi thử</a>
+    <a class="button quiet en" href="{{ gmail }}&amp;su={{ subject }}&amp;body={{ body }}" target="_blank" rel="noopener">Open in Gmail</a><a class="button quiet vi" href="{{ gmail }}&amp;su={{ subject_vi }}&amp;body={{ body_vi }}" target="_blank" rel="noopener">Mở bằng Gmail</a></p>
+  {% comment %} A mailto link does nothing where no mail app is set up, so the address is here to copy too. {% endcomment %}
+  <p class="address"><span id="address">{{ site.invite_email }}</span> <button id="copy">{% include t.html en="Copy address" vi="Chép địa chỉ" %}</button> <span id="copied" role="status"></span></p>
+  <script>
+    document.getElementById("copy").onclick = async () => {
+      const address = document.getElementById("address"), vi = document.documentElement.lang === "vi";
+      let said = vi ? "Đã chép" : "Copied";
+      try { await navigator.clipboard.writeText(address.textContent); }
+      catch { getSelection().selectAllChildren(address); said = vi ? "Đã chọn, bạn chép nhé" : "Selected, now copy it"; }
+      document.getElementById("copied").textContent = said;
+    };
+  </script>
 </div>
