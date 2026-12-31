@@ -44,6 +44,8 @@ layout: base
 </main>
 {% if built %}
 <script>
+  // A tester keeps the invitation when they press Play
+  if (document.documentElement.matches(".invited")) document.querySelector(".open a.button").href += "?why=tolearn";
   const install = document.getElementById("install"), hints = ["hint", "hint-ios", "hint-done"];
   const hint = id => hints.forEach(h => document.getElementById(h).hidden = h !== id);
   let ask;

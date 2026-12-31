@@ -46,7 +46,7 @@ The script replaces `play/`, adds the manifest link and app icon to the page, an
 
 One person may not release games to the public in Vietnam, so nobody there can play from this site. `_includes/closed.js` decides, from the time zone of the device. The website loads it on every page, and `tools/publish.py` copies it into every game, because a game also opens from its own address and offline. In Vietnam a game sends people to its page, which shows why and an email button (`_includes/invite.html`, address `invite_email` in `_config.yml`).
 
-A link to an item's page or game that ends in `?why=tolearn` opens that one item, and the browser remembers it. Send it to testers in person, and never put it on a page.
+In Vietnam, an item's page or game opens only when its address ends in `?why=tolearn`. Nothing is remembered, so the same address without it is closed again, also for an invited tester. An installed app starts without it, so testers play in the browser. Send the link to testers in person, and never put it on a page.
 
 - **Publish with the latest `tools/publish.py`.** Pull `main` first: an older copy publishes a game without the block.
 - **After changing `closed.js`,** publish every game again: `python tools/publish.py <game> <game>/play`.
