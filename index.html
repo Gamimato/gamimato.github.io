@@ -8,15 +8,15 @@ home: true
   <div>
   <h1>{% include t.html en="Play a little.<br>Grow a little." vi="Chơi vui một chút,<br>mở mang một chút." %}</h1>
   <p class="lead">{% include t.html en="Games and interactive experiences for curious people of all ages." vi="Trò chơi và trải nghiệm tương tác cho những người tò mò ở mọi lứa tuổi." %}</p>
-  <p class="actions"><a class="button" href="#games">{% include t.html en="See the games" vi="Xem các trò chơi" %}</a></p>
+  <p class="actions"><a class="button" href="#games">{% include t.html en="See them all" vi="Xem tất cả" %}</a></p>
   </div>
   <div class="icons">
 {% for item in items %}    <a href="{{ item.url | relative_url }}"><img src="{{ item.url | append: 'icons/icon-512.png' | relative_url }}" alt="{{ item.title }}" title="{{ item.title }}" width="512" height="512"></a>
-{% endfor %}{% comment %} Empty tiles: more to come. 6 columns by 3 rows, so for each new item take one away and check .icons in style.css. {% endcomment %}    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+{% endfor %}{% comment %} Empty tiles: more to come. 6 columns by 3 rows, so for each new item take one away and check .icons in style.css. {% endcomment %}    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
   </div>
 </div></section>
 <section class="shelf" id="games"><div class="wrap">
-  <h2>{% include t.html en="All games" vi="Tất cả trò chơi" %}</h2>
+  <h2>{% include t.html en="All games and apps" vi="Tất cả trò chơi và ứng dụng" %}</h2>
   <div class="grid">
 {% for item in items %}{% include tile.html %}{% endfor %}
   </div>

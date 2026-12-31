@@ -6,7 +6,7 @@ layout: base
   <div class="top"><div class="wrap">
     <div>
       <p class="who">{% include who.html item=page %}</p>
-      <h1>{{ page.title }}</h1>
+      <h1>{% assign title_vi = page.title_vi | default: page.title %}{% include t.html en=page.title vi=title_vi %}</h1>
       <p class="lead">{% include t.html en=page.summary vi=page.summary_vi %}</p>
       {% include tags.html item=page %}
       {% if built %}
@@ -16,7 +16,7 @@ layout: base
     <p class="hint" id="hint-ios" hidden>{% include t.html en="To install it on iPhone or iPad, tap Share, then Add to Home Screen. Do this before you start, because the installed app keeps its own progress." vi="Để cài trên iPhone hoặc iPad, bấm Chia sẻ rồi chọn Thêm vào MH chính. Hãy cài trước khi bắt đầu, vì ứng dụng đã cài lưu tiến trình riêng." %}</p>
     <p class="hint" id="hint-done" hidden>{% include t.html en="Installed. Open it from your home screen or app list." vi="Đã cài xong. Mở từ màn hình chính hoặc danh sách ứng dụng." %}</p>
     </div>
-    {% include invite.html %}
+    {% unless page.kind == 'app' %}{% include invite.html %}{% endunless %}
       {% else %}
       <p class="hint">{% include t.html en="Coming soon to the browser." vi="Sắp có trên trình duyệt." %}</p>
       {% endif %}
@@ -36,9 +36,9 @@ layout: base
     </aside>
   </div>
   <section class="wrap more">
-    <h2>{% include t.html en="More from Gamimato" vi="Chơi thêm ở Gamimato" %}</h2>
+    <h2>{% include t.html en="More from Gamimato" vi="Xem thêm ở Gamimato" %}</h2>
     <div class="three">{% assign items = site.pages | where: 'layout', 'item' | sort: 'order' %}{% assign n = 0 %}{% for item in items %}{% if item.url != page.url and n < 3 %}{% assign n = n | plus: 1 %}
-      <a href="{{ item.url | relative_url }}"><img src="{{ item.image | relative_url }}" alt="" width="1200" height="630" loading="lazy"><b>{{ item.title }}</b></a>{% endif %}{% endfor %}
+      <a href="{{ item.url | relative_url }}"><img src="{{ item.image | relative_url }}" alt="" width="1200" height="630" loading="lazy"><b>{% assign title_vi = item.title_vi | default: item.title %}{% include t.html en=item.title vi=title_vi %}</b></a>{% endif %}{% endfor %}
     </div>
   </section>
 </main>

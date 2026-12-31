@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Year in Review · Nhìn lại một năm</title>
+<meta name="description" content="Look back on your year in 5 to 10 minutes and turn it into a poster to keep and share. Nhìn lại một năm trong 5 đến 10 phút, rồi biến nó thành một tấm poster để giữ và chia sẻ.">
+<meta name="theme-color" content="#2a1838">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232a1838'/%3E%3Cpath d='M5 5h10v10H5zM17 5h10v10H17zM5 17h10v10H5zM17 17h10v10H17z' fill='%23ffb65c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--ink:#1d1d1d;--night:#2a1838;--deep:#0003;--gold:#ffb65c;--serif:Fraunces,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--night);color:#fff;color-scheme:dark;transition:background .4s;font:500 17px/1.55 'Be Vietnam Pro',system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:44px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+header{display:flex;align-items:center;gap:14px;max-width:1080px;margin:auto;padding:12px 16px}
+#bar{flex:1;height:6px;background:#ffffff33;border-radius:3px;overflow:hidden}
+#bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+#lang{background:none;font-weight:700;padding:0 8px;text-decoration:underline;text-underline-offset:4px}
+main{max-width:1080px;margin:auto;padding:0 16px 40px;display:grid;gap:20px 48px}
+#view{display:block;width:100%;border-radius:6px;background:var(--deep)}
+#shot{display:block;width:100%;border-radius:6px}
+input[type=number]{width:120px;padding:10px 12px;border:0;border-radius:6px;background:#fff;color:var(--ink);color-scheme:light;font-size:22px;font-weight:700}
+#mini{display:block;width:100%;max-width:540px;border-radius:6px;margin-top:14px}#more b{font-size:26px;font-weight:400;vertical-align:-4px;margin-right:6px}
+.three input{margin-bottom:8px}
+.views{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:4px 16px 10px}
+.views button{flex:none;width:104px;background:var(--deep);border-radius:6px;padding:4px;font-size:13px;font-weight:700;line-height:1.25;display:flex;flex-direction:column}
+.views canvas,.views span{display:grid;place-items:center;width:96px;height:80px;border-radius:3px;margin-bottom:5px}
+.views span{font-size:30px;box-shadow:inset 0 0 0 1px #ffffff80;background-size:cover;background-position:center}
+@media(min-width:820px){.views{flex-wrap:wrap;overflow:visible;margin:0;padding:4px 0}}
+input[type=range]{width:100%;height:44px;accent-color:var(--gold)}
+details{margin-top:22px;border-top:1px solid #ffffff40;padding-top:12px}
+summary{cursor:pointer;font-weight:700;padding:8px 0}
+dialog{border:0;border-radius:10px;padding:0;width:min(560px,calc(100vw - 24px));height:min(640px,calc(100dvh - 40px));background:#fff;color:var(--ink);color-scheme:light}
+dialog::backdrop{background:#000a}
+dialog>div{display:flex;flex-direction:column;height:100%}
+.top{display:flex;gap:8px;padding:12px 12px 8px}
+.top input{border:1px solid #767676;flex:1}
+.top button{background:none;font-weight:700;text-decoration:underline;padding:0 8px}
+.tones{display:flex;gap:4px;padding:0 12px 8px;border-bottom:1px solid #ddd}
+.tones button{width:44px;font-size:24px;padding:0;background:none;border-radius:6px}
+#list{overflow-y:auto;flex:1;padding:0 12px 16px}
+#list h3{font-size:15px;margin:14px 0 4px}
+#list div{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr))}
+#list button{font-size:28px;line-height:1;height:46px;padding:0;background:none;border-radius:6px}
+#list button:hover{background:#eee}
+dialog :focus-visible{outline-color:#2a1838}
+.gamimato{display:block;width:209px;height:48px;border-radius:24px;margin:28px 0 0 auto}
+.gamimato img{display:block}.gamimato img+img,.gamimato:active img{display:none}.gamimato:active img+img{display:block}
+h1{font:700 clamp(28px,7vw,42px)/1.18 var(--serif);text-wrap:balance;margin:0 0 8px}
+h1:focus{outline:0}
+p{margin:0 0 14px;max-width:60ch}
+label,legend{display:block;font-weight:700;margin:16px 0 6px;padding:0}
+fieldset{border:0;margin:8px 0 0;padding:0}
+textarea,input[type=text]{width:100%;padding:12px;border:0;border-radius:6px;background:#fff;color:var(--ink);color-scheme:light;font-size:18px}
+textarea{resize:none;display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.emo{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.emo button{font-size:26px;line-height:1;height:50px;padding:0;text-align:center;background:var(--deep);border-radius:6px;color:#fff}
+#more{font-size:15px;font-weight:700;box-shadow:inset 0 0 0 1px #ffffff80}
+#more.on{font-size:26px;box-shadow:none}
+.chip{background:var(--deep);border-radius:22px;padding:8px 16px;text-align:left;font-size:16px;line-height:1.35}
+[aria-pressed=true]{background:var(--gold)!important;color:var(--ink)!important}
+.left{text-align:right;font-size:14px;min-height:1.6em;margin:4px 0 0;max-width:none}
+.nav{display:flex;gap:10px;margin-top:22px}
+.main{background:var(--gold);color:var(--ink);font-weight:700;border-radius:6px;padding:12px 22px;flex:1}
+.ghost{background:none;box-shadow:inset 0 0 0 1px #ffffff80;border-radius:6px;padding:12px 18px}
+.recap{margin:0 0 6px;padding:0;list-style:none;display:grid;gap:6px;font-size:16px}
+.recap li{display:grid;grid-template-columns:30px 1fr}
+.small{font-size:15px}
+@media(min-width:820px){main{grid-template-columns:400px 1fr;align-items:start}#pic{position:sticky;top:16px}#form{padding-top:16px}}
+@media(prefers-reduced-motion:reduce){#bar i{transition:none}}
+</style>
+<!-- site -->
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<script>if ("serviceWorker" in navigator) {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
+  // A new version just arrived: show it at once, unless someone is already playing.
+  // A page that is still loading always reloads, because the rest of its files are gone.
+  let loading = true;
+  addEventListener("DOMContentLoaded", () => loading = false);
+  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (loading || document.querySelector("#loading, #wait") || navigator.userActivation?.hasBeenActive === false) location.reload();
+  });
+}</script>
+<script src="../../stats.js" defer></script>
+<!-- /site -->
+</head>
+<body>
+<header><div id="bar" aria-hidden="true"><i></i></div><button id="lang"></button></header>
+<main><div id="pic"><canvas id="view" role="img"></canvas><img id="shot" alt="" hidden></div><div id="form"></div></main>
+<dialog id="picker"></dialog>
+<canvas id="ruler" hidden></canvas>
+<noscript>Ứng dụng cần bật JavaScript. This app needs JavaScript.</noscript>
+<script src="posters.js"></script>
+<script>
+{
+/* ---------- words: every text is [English, Tiếng Việt] ---------- */
+// the year to look back on: this year, or last year during the first 15 days of January
+const yearOf = d => d.getMonth() === 0 && d.getDate() <= 15 ? d.getFullYear() - 1 : d.getFullYear();
+const okYear = y => Number.isInteger(y) && y >= 1900 && y <= 2100;
+let YEAR = yearOf(new Date());
+try { const y = +sessionStorage.getItem('year-in-review_open'); if (okYear(y)) YEAR = y; } catch {}
+const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const MAX = 400;   // the real limit is the space on the poster, see trim()
+// label on the window, question, hint, emoji to pick, sentence starters
+const Q = y => [
+ {l:['Proud of','Tự hào'], q:[`What are you most proud of in ${y}?`,`Điều gì làm bạn tự hào nhất trong năm ${y}?`], h:['Big or small. Something you did, made, or kept going.','Lớn hay nhỏ đều được. Điều bạn đã làm, đã tạo ra, hoặc đã không bỏ cuộc.'], e:['🏆','🚀','🎓','💼','🎨','💪','🏃','🏡','🌱'], s:[['I finally ','I finished ','I kept '],['Cuối cùng mình đã ','Mình hoàn thành ','Mình vẫn giữ được ']]},
+ {l:['Thank you','Biết ơn'], q:['Who made your year better?','Ai đã làm năm của bạn tốt đẹp hơn?'], h:['Name them, and say what they did.','Gọi tên họ, và kể điều họ đã làm cho bạn.'], e:['❤️','👨‍👩‍👧‍👦','🤝','🫂','👵','💐','🧑‍🏫','🐶','☎️'], s:[['Thank you, ','To my family, for '],['Cảm ơn ','Cảm ơn gia đình vì ']]},
+ {l:['Small joy','Niềm vui nhỏ'], q:['What small thing made you happy, again and again?','Điều nhỏ bé nào làm bạn vui, hết lần này đến lần khác?'], h:['A habit, a place, a taste, a song.','Một thói quen, một góc quen, một món ăn, một bài hát.'], e:['☕','🎵','🍜','📚','🌿','🎹','🎱','🚲','🌅'], s:[['Morning ','Evenings with '],['Mỗi sáng ','Những tối cùng ']]},
+ {l:['Came through','Đã vượt qua'], q:['What was hard, and you came through it?','Điều gì khó khăn mà bạn đã đi qua?'], h:['Say only what you want to. You can change or clear this window before sharing.','Chỉ viết điều bạn muốn. Bạn có thể sửa hoặc xoá ô cửa này trước khi chia sẻ.'], e:['🌧️','⛰️','🩹','🌊','🔥','🌙','🕯️','🧩','⚓'], s:[['Losing ','The months when '],['Mất đi ','Những tháng ngày ']]},
+ {l:['Learned','Học được'], q:['What did the year teach you?','Năm ấy đã dạy bạn điều gì?'], h:['One lesson you would pass on to a friend.','Một bài học bạn muốn kể lại cho một người bạn.'], e:['💡','📖','🧭','🔑','🌳','👂','⏳','🪞','🧠'], s:[['It is okay to ','I can ','Less '],['Không sao nếu ','Mình có thể ','Bớt ']]},
+ {l:['First time','Lần đầu tiên'], q:['What did you do for the first time?','Bạn đã làm điều gì lần đầu tiên?'], h:['A new place, skill, taste, or a brave try.','Một nơi mới, kỹ năng mới, món mới, hay một lần dám thử.'], e:['✨','✈️','🎤','🏊','🍳','🎬','🎸','🗺️','🧗'], s:[['I tried ','I went to '],['Mình đã thử ','Mình đã đến ']]},
+ {l:['Once more','Muốn trở lại'], q:['Which moment would you live again?','Khoảnh khắc nào bạn muốn quay trở lại?'], h:['Close your eyes for a second. Where are you? Who is there?','Nhắm mắt một giây. Bạn đang ở đâu? Có ai ở đó?'], e:['🌊','🎂','🏖️','🧧','🎄','🎉','🌄','💍','🚗'], s:[['That evening when ','The day '],['Buổi tối hôm ấy ','Ngày ']]},
+ {l:['Left behind','Để lại'], q:[`What will you leave behind in ${y}?`,`Bạn muốn để lại điều gì ở năm ${y}?`], h:['A worry, a habit, a grudge. Something too heavy to carry on.','Một nỗi lo, một thói quen, một điều còn giận. Thứ quá nặng để mang theo.'], e:['🍂','🎈','🎒','⏰','📱','🚪','🧳','🪨','🕊️'], s:[['Worrying about ','Saying yes to '],['Lo lắng về ','Việc cứ phải ']]}
+];
+const TITLES = [['The year I slowed down','The year of courage','The year of family','The year I began again','The year I kept going'],['Năm mình sống chậm lại','Năm của can đảm','Năm của gia đình','Năm bắt đầu lại','Năm không bỏ cuộc']];
+const WORDS = [['Play','Health','Focus','Courage','Together','Lighter'],['Vui','Khoẻ','Tập trung','Can đảm','Bên nhau','Nhẹ nhàng']];
+const U = {
+ start:['Begin','Bắt đầu'], cont:['Continue','Tiếp tục'], next:['Next','Tiếp'], back:['Back','Quay lại'], skip:['Skip','Bỏ qua'],
+ h0:['Look back on your year','Nhìn lại một năm của bạn'],
+ p0:['Eight questions, a name for the year, and a look at the next one. In 5 to 10 minutes you have a poster to keep and share.','Tám câu hỏi, một cái tên cho cả năm, và một cái nhìn về năm tới. Sau 5 đến 10 phút, bạn có một tấm poster để giữ và chia sẻ.'],
+ priv:['Your answers stay on this device. Nothing is sent anywhere.','Câu trả lời chỉ nằm trên thiết bị này, không gửi đi đâu cả.'],
+ year:['Which year?','Năm nào?'], yearh:['Each year keeps its own answers.','Mỗi năm giữ câu trả lời riêng.'], badyear:['Type a year from 1900 to 2100.','Hãy gõ một năm từ 1900 đến 2100.'],
+ name:['Your name on the poster (optional)','Tên bạn trên poster (không bắt buộc)'],
+ write:['Your words','Lời của bạn'], pick:['Pick an emoji','Chọn một emoji'], own:['Other','Khác'], full:['That is all the poster can hold, even in small letters.','Poster chỉ chứa được đến đây, kể cả với chữ nhỏ.'],
+
+ find:['Search emoji','Tìm emoji'], close:['Close','Đóng'], nofind:['Nothing found. Try another word.','Không tìm thấy. Thử một từ khác nhé.'], tone:['Skin tone','Màu da'], load:['Could not open the emoji list. Try again.','Chưa mở được danh sách emoji. Bạn thử lại nhé.'],
+ starts:['Need a start?','Cần một gợi ý mở đầu?'],
+ h9:['If this year were a book, what would its title be?','Nếu năm ấy là một cuốn sách, tựa đề sẽ là gì?'], p9:['Read your answers again. One or two short sentences that hold the whole year.','Đọc lại các câu trả lời. Một hai câu ngắn gói lại cả năm.'], none:['No answers yet. You can go back, or just name the year.','Chưa có câu trả lời nào. Bạn có thể quay lại, hoặc đặt tên luôn cho năm.'],
+ title:['Name of the year','Tên của năm'], 
+ h10:['Now look ahead to {n}','Giờ hãy nhìn về năm {n}'], p10:['One word to come back to, a few goals to reach, and the habits that take you there. Keep each one short.','Một từ để luôn quay về, vài mục tiêu để đạt tới, và những thói quen đưa bạn đến đó. Mỗi điều thật ngắn thôi.'],
+ theme:['Your theme word for {n}','Từ chủ đề của bạn cho năm {n}'], goalq:['Up to 3 goals for {n}','Tối đa 3 mục tiêu cho năm {n}'], goalp:[['Run a half marathon','Read 12 books','Visit Grandma monthly'],['Chạy nửa marathon','Đọc 12 cuốn sách','Thăm bà mỗi tháng']],
+ habitq:['Up to 3 habits that will make {n} a success','Tối đa 3 thói quen để năm {n} thành công'], habitp:[['Run three times a week','Read before bed','Call home on Sundays'],['Chạy ba buổi mỗi tuần','Đọc sách trước khi ngủ','Gọi về nhà mỗi Chủ nhật']],
+ lights:['Make my poster','Tạo poster của tôi'],
+ h11:['This was your {y}','Đây là năm {y} của bạn'], p11:['Take a moment to read it again. Then keep it, or share it.','Hãy dành một phút đọc lại. Rồi giữ cho mình, hoặc chia sẻ.'],
+ view:['What is outside your window?','Ngoài cửa sổ của bạn là gì?'], photo:['Your photo','Ảnh của bạn'], move:['Move the photo','Dịch chuyển ảnh'], change:['Use another photo','Chọn ảnh khác'], photop:['Your photo stays on this device.','Ảnh chỉ nằm trên thiết bị này.'], badphoto:['This photo could not be opened. Try a JPEG or PNG.','Không mở được ảnh này. Bạn thử ảnh JPEG hoặc PNG nhé.'],
+ wins:['Change any window','Sửa bất kỳ ô cửa nào'], winsp:['Tap a window on the poster, or choose one here. Write your own keyword, emoji and words.','Chạm vào một ô cửa trên poster, hoặc chọn ở đây. Tự viết từ khoá, emoji và lời của bạn.'], key:['Keyword','Từ khoá'], emo:['Change emoji','Đổi emoji'], clear:['Clear this window','Xoá ô cửa này'], done:['Done','Xong'], share:['Share','Chia sẻ'], save:['Save image','Lưu ảnh'], hold:['You can also press and hold the picture to save it.','Bạn cũng có thể nhấn giữ bức ảnh để lưu.'],
+ edit:['Edit my answers','Sửa câu trả lời'], reset:['Start over','Làm lại từ đầu'], sure:['Erase all answers for {y}?','Xoá hết câu trả lời năm {y}?'], fail:['Could not save here. Press and hold the picture instead.','Không lưu được ở đây. Bạn hãy nhấn giữ bức ảnh.'],
+ keep:['Keep a copy of my answers','Giữ một bản câu trả lời của tôi'], keepp:['Save this text somewhere safe. You can bring it back on any device. A photo is not part of it.','Lưu đoạn chữ này ở nơi an toàn. Bạn có thể mở lại trên bất kỳ thiết bị nào. Ảnh không nằm trong đó.'], copy:['Copy','Sao chép'], copied:['Copied','Đã sao chép'], file:['Save as a file','Lưu thành tệp'],
+ bring:['Bring back saved answers','Mở lại câu trả lời đã lưu'], bringp:['Paste your saved text here, or open the file.','Dán đoạn chữ đã lưu vào đây, hoặc mở tệp.'], bringb:['Bring back','Mở lại'], badcopy:['This text has no saved answers in it. Copy all of it, down to the last line.','Đoạn chữ này không có câu trả lời đã lưu. Hãy sao chép toàn bộ, đến tận dòng cuối.'], over:['This replaces your answers for {y}. Press again to go on.','Việc này thay các câu trả lời năm {y}. Bấm lần nữa để tiếp tục.'],
+ mine:['My {y}','Năm {y}'], goals:['My goals','Mục tiêu'], habits:['My habits','Thói quen'], alt:['Your year poster','Tấm poster một năm của bạn'], other:['Tiếng Việt','English']
+};
+
+/* ---------- state: one saved record a year ---------- */
+const PRE = 'year-in-review_', TEXTS = {title:150, name:24, theme:20};
+const fresh = () => ({lang: /^vi/i.test(navigator.language) ? 1 : 0, view:0, at:.5, step:0, max:0, a:Array.from({length:8},()=>({e:'',t:'',l:''})), title:'', name:'', theme:'', goals:['','',''], habits:['','','']});
+// saved text can come from anywhere, so take only what we know, in the shape we expect
+function clean(o) {
+  const s = fresh(), str = (x,n) => typeof x === 'string' ? x.replace(/\s+/g,' ').slice(0,n) : '', int = (x,n,d) => Number.isInteger(x) && x >= 0 && x <= n ? x : d;
+  if (!o || typeof o !== 'object') return s;
+  s.lang = int(o.lang,1,s.lang); s.step = int(o.step,11,0); s.max = int(o.max,11,0); s.view = o.view === -1 ? -1 : int(o.view, Posters.views.length-1, [0,4,9,10,1][o.sky] ?? 0); if (o.at >= 0 && o.at <= 1) s.at = +o.at;
+  if (Array.isArray(o.a)) s.a.forEach((a,i) => { a.e = str(o.a[i]?.e,40); a.t = str(o.a[i]?.t,MAX); a.l = str(o.a[i]?.l,24); });
+  for (const k in TEXTS) s[k] = str(o[k],TEXTS[k]);
+  s.theme ||= str(o.word,20);
+  for (const [k,old] of [['goals',o.goal],['habits',o.habit || o.first]]) s[k] = s[k].map((x,i) => str(Array.isArray(o[k]) ? o[k][i] : i ? '' : old, MAX));     // the test versions had one of each
+
+  return s;
+}
+const load = () => { try { return clean(JSON.parse(localStorage.getItem(PRE + YEAR))); } catch { return fresh(); } };
+let S = load();
+const save = () => { try { localStorage.setItem(PRE + YEAR, JSON.stringify(S)); sessionStorage.setItem(PRE + 'open', YEAR); } catch {} };
+let QS = Q(YEAR);
+const L = p => p[S.lang], u = k => L(U[k]).replace('{y}',YEAR).replace('{n}',YEAR+1), lit = i => S.a[i].t.trim() !== '', used = () => S.a.some((a,i) => lit(i)) || S.title || S.theme || S.goals.concat(S.habits).some(x => x);
+function setYear(y) { const {lang,name} = S; save(); YEAR = y; QS = Q(y); const had = localStorage.getItem(PRE + y); S = load(); S.lang = lang; if (!had) S.name = name; S.step = 0; save(); readPhoto(); }
+
+/* ---------- the photo: one a year, made smaller, kept in the browser's database so it never takes the room of the answers ---------- */
+let photo = null;
+const store = (mode, fn) => new Promise((y,n) => { const o = indexedDB.open('year-in-review',1); o.onupgradeneeded = () => o.result.createObjectStore('photo'); o.onerror = n; o.onsuccess = () => { const t = o.result.transaction('photo',mode), r = fn(t.objectStore('photo')); t.oncomplete = () => { o.result.close(); y(r.result); }; t.onerror = t.onabort = n; }; });
+const picture = async b => { const im = new Image(); im.src = URL.createObjectURL(b); await im.decode(); return im; };
+async function readPhoto() { const y = YEAR; photo = null; try { const b = await store('readonly', s => s.get(y)); if (b && y === YEAR) { photo = await picture(new Blob([b],{type:'image/jpeg'})); if (S.view < 0) render(false,false); } } catch {} }
+async function takePhoto(file) {
+  const im = await picture(file), k = Math.min(1, 1900/Math.max(im.naturalWidth,im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1,Math.round(im.naturalWidth*k)); c.height = Math.max(1,Math.round(im.naturalHeight*k)); const q = c.getContext('2d'); q.fillStyle = '#fff'; q.fillRect(0,0,c.width,c.height); q.imageSmoothingQuality = 'high'; q.drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(im.src);
+  const b = await new Promise(y => c.toBlob(y,'image/jpeg',.88)); photo = await picture(b); S.view = -1; S.at = .5;
+  try { const buf = await b.arrayBuffer(), y = YEAR; await store('readwrite', s => s.put(buf,y)); } catch {}     // no room or no database: the photo still works until the page closes
+}
+
+/* ---------- poster ---------- */
+const poster = document.createElement('canvas'), wide = matchMedia('(min-width:820px)'), ruler = $('#ruler').getContext('2d');
+function sheet(count = 8, cur = -1) {
+  const t = S.title.trim();
+  return {view:Math.max(0,S.view), photo:S.view < 0 ? photo : null, at:S.at, name: S.name, title: t || u('mine'), theme:S.theme.trim(), goals:S.goals.filter(x => x.trim()), habits:S.habits.filter(x => x.trim()),
+    a:S.a.map((a,i) => ({e:a.e || QS[i].e[0], t: i === cur && !a.t.trim() ? '...' : a.t})), hide:[0,1,2,3,4,5,6,7].filter(i => i !== cur && i >= count),
+    words:{year: t ? u('mine') : '', next:String(YEAR+1), goals:u('goals'), habits:u('habits'), labels:QS.map((q,i) => S.a[i].l.trim() || L(q.l))}};
+}
+function paint(c, scale, d) { c.width = Posters.W*scale; c.height = Posters.H*scale; Posters.draw(c.getContext('2d'), d, scale); }
+function preview(count) {
+  const n = S.step, cur = n >= 1 && n <= 8 ? n-1 : -1, v = $('#view');
+  if (wide.matches || n === 11) return paint(v, wide.matches || n === 11 ? 1 : 2, sheet(count, cur));
+  const [x,y,w,h] = Posters.part(n), k = w < 700 ? 2 : 1; paint(poster, k, sheet(count, cur));
+  v.width = w*k; v.height = h*k; v.getContext('2d').drawImage(poster, x*k, y*k, w*k, h*k, 0, 0, w*k, h*k);
+}
+// cut a text to what the poster can show at its one size
+function trim(txt, fits) { const ok = s => fits(ruler, /\s$/.test(s) ? s+'n' : s); if (ok(txt)) return txt; const c = [...txt]; while (c.length && !ok(c.join(''))) c.pop(); return c.join(''); }
+
+/* ---------- screens ---------- */
+const go = n => { if (n === 1 && S.max < 1) self.track?.('game_start'); if (n === 11 && S.max < 11) self.track?.('game_finish'); S.step = n; save(); if (location.hash !== '#s'+n) location.hash = 's'+n; else render(); };
+const nav = (n, label = u('next'), extra = '') => `<div class="nav"><button class="ghost" data-go="${n-1}">${u('back')}</button>${extra}<button class="main" data-go="${n+1}">${label}</button></div>`;
+const field = (k, ph = '') => `<input type="text" id="${k}" data-k="${k}" maxlength="${TEXTS[k]}" autocomplete="off" value="${esc(S[k])}" placeholder="${esc(ph)}">`;
+const three = (k, q, ph) => `<fieldset class="three"><legend>${u(q)}</legend>${S[k].map((x,i) => `<input type="text" id="${k}${i}" data-l="${k}" data-i="${i}" maxlength="${MAX}" autocomplete="off" aria-label="${u(k)} ${i+1}" value="${esc(x)}" placeholder="${esc(L(U[ph])[i])}">`).join('')}<p class="left" role="status"></p></fieldset>`;
+const chips = (k, list) => `<div class="row" style="margin-top:10px">${list.map(s => `<button class="chip" data-set="${k}" data-v="${esc(s)}" aria-pressed="${S[k] === s}">${s}</button>`).join('')}</div>`;
+function screen(n) {
+  if (n === 0) return `<h1 tabindex="-1">${u('h0')}</h1><p>${u('p0')}</p>
+    <label for="year">${u('year')}</label><input type="number" id="year" inputmode="numeric" min="1900" max="2100" step="1" value="${YEAR}"><p class="small" id="yearmsg" role="status" style="margin-top:6px">${u('yearh')}</p>
+    <label for="name">${u('name')}</label>${field('name')}<div class="nav"><button class="main" data-go="${S.max > 1 ? Math.min(S.max,11) : 1}">${S.max > 1 ? u('cont') : u('start')}</button></div><p class="small" style="margin-top:14px">${u('priv')}</p>
+    <details><summary>${u('bring')}</summary><label for="back">${u('bringp')}</label><textarea id="back" rows="4"></textarea><div class="nav"><button class="ghost" id="bring">${u('bringb')}</button><input type="file" id="file" accept=".txt,.json,text/plain,application/json" aria-label="${u('bringp')}"></div><p class="small" id="backmsg" role="status"></p></details>
+    <a class="gamimato" href="https://gamimato.com/" target="_blank" rel="noopener" aria-label="Gamimato"><img src="gamimato.svg" alt="" width="209" height="48"><img src="gamimato-pressed.svg" alt="" width="209" height="48"></a>`;
+  if (n <= 8) { const i = n-1, q = QS[i], a = S.a[i], cur = a.e || q.e[0], own = a.e && !q.e.includes(a.e) ? a.e : '';
+    return `<h1 tabindex="-1">${L(q.q)}</h1><p>${L(q.h)}</p><label for="t">${u('write')}</label><textarea id="t" rows="3" maxlength="${MAX}">${esc(a.t)}</textarea><p class="left" role="status"></p>
+    <div id="starts" ${a.t ? 'hidden' : ''}><p class="small" style="margin:0 0 6px">${u('starts')}</p><div class="row">${L(q.s).map(s => `<button class="chip" data-start="${esc(s)}">${s.trim()}...</button>`).join('')}</div></div>
+    <fieldset><legend>${u('pick')}</legend><div class="emo">${q.e.map(e => `<button data-e="${e}" aria-pressed="${e === cur}">${e}</button>`).join('')}<button id="more" class="${own ? 'on' : ''}" aria-haspopup="dialog" aria-label="${u('own')} ${esc(own)}" aria-pressed="${!!own}">${esc(own) || u('own')}</button></div></fieldset>
+    ${nav(n, a.t.trim() ? u('next') : u('skip'))}`; }
+  if (n === 9) { const r = QS.map((q,i) => lit(i) ? `<li><span>${esc(S.a[i].e || q.e[0])}</span><span>${esc(S.a[i].t)}</span></li>` : '').join('');
+    return `<h1 tabindex="-1">${u('h9')}</h1>${r ? `<ul class="recap">${r}</ul>` : `<p>${u('none')}</p>`}<label for="title">${u('title')}</label><p class="small">${u('p9')}</p><textarea id="title" data-k="title" rows="2" maxlength="${TEXTS.title}">${esc(S.title)}</textarea><p class="left" role="status"></p>${chips('title', L(TITLES))}${nav(9)}`; }
+  if (n === 10) return `<h1 tabindex="-1">${u('h10')}</h1><p>${u('p10')}</p><label for="theme">${u('theme')}</label>${field('theme')}${chips('theme', L(WORDS))}
+    ${three('goals','goalq','goalp')}${three('habits','habitq','habitp')}${nav(10, u('lights'))}`;
+  return `<h1 tabindex="-1">${u('h11')}</h1><p>${u('p11')}</p>
+    <fieldset><legend>${u('view')}</legend><div class="views"><button id="photo" aria-pressed="${S.view < 0}"><span>📷</span>${u('photo')}</button>${Posters.views.map((v,i) => `<button data-view="${i}" aria-pressed="${S.view === i}"><canvas width="192" height="160" aria-hidden="true"></canvas>${L(v.n)}</button>`).join('')}</div>
+    <input type="file" id="pic1" accept="image/*" hidden><p class="small" id="photomsg" role="status" style="margin:0"></p><div id="mover" ${S.view < 0 && photo ? '' : 'hidden'}><label for="at">${u('move')}</label><input type="range" id="at" min="0" max="1" step="0.01" value="${S.at}"><div class="nav" style="margin-top:4px"><button class="ghost" id="other">${u('change')}</button></div></div></fieldset>
+    <div class="nav"><button class="main" id="share">${u('share')}</button><button class="ghost" id="save">${u('save')}</button></div><p class="small" id="msg" role="status" style="margin-top:10px">${u('hold')}</p>
+    <fieldset><legend>${u('wins')}</legend><p class="small" style="margin:0 0 8px">${u('winsp')}</p><div class="row" id="wins"></div><div id="edit"></div></fieldset>
+    <div class="nav"><button class="ghost" data-go="1">${u('edit')}</button><button class="ghost" id="reset">${u('reset')}</button></div>
+    <details><summary>${u('keep')}</summary><label for="copytext">${u('keepp')}</label><textarea id="copytext" rows="5" readonly>${esc(asText())}</textarea><div class="nav"><button class="ghost" id="copy">${u('copy')}</button><button class="ghost" id="tofile">${u('file')}</button></div></details>`;
+}
+// answers as readable text; the last line is what bring back reads
+const asText = () => [u('mine') + (S.name ? ' · ' + S.name : ''), S.title, '', ...QS.map((q,i) => lit(i) ? `${S.a[i].e || q.e[0]} ${S.a[i].l || L(q.q)}\n${S.a[i].t}\n` : '').filter(Boolean), String(YEAR+1), ...(S.theme ? [`${u('theme')}: ${S.theme}`] : []), ...['goals','habits'].flatMap(k => S[k].filter(x => x).map(x => `${u(k)}: ${x}`)), '', JSON.stringify({app:'year-in-review', year:YEAR, ...S})].join('\n');
+function fromText(t) { const i = Math.max(t.lastIndexOf('\n{'), t.trimStart()[0] === '{' ? t.indexOf('{') - 1 : -1); if (i < 0 && t.trimStart()[0] !== '{') return; try { const o = JSON.parse(t.slice(i+1)); return Array.isArray(o.a) ? o : undefined; } catch {} }
+// one window can be opened for changes on the last screen
+let editing = -1;
+const now = () => S.step === 11 ? editing : S.step-1;      // the window that the words on screen belong to
+function windows() { $('#wins').innerHTML = QS.map((q,i) => `<button class="chip" data-win="${i}" aria-pressed="${i === editing}">${lit(i) ? esc(S.a[i].e || q.e[0]) : '＋'} ${esc(S.a[i].l.trim() || L(q.l))}</button>`).join(''); }
+function edit(i, focus) {
+  editing = i; windows(); const a = S.a[i], q = QS[i];
+  $('#edit').innerHTML = i < 0 ? '' : `<canvas id="mini" aria-hidden="true"></canvas><label for="lab">${u('key')}</label><input type="text" id="lab" maxlength="24" autocomplete="off" value="${esc(a.l)}" placeholder="${esc(L(q.l))}"><div class="nav" style="margin-top:12px"><button class="ghost" id="more" aria-haspopup="dialog"><b>${esc(a.e || q.e[0])}</b> ${u('emo')}</button></div>
+    <label for="t">${u('write')}</label><textarea id="t" rows="3" maxlength="${MAX}">${esc(a.t)}</textarea><p class="left" role="status"></p><div class="nav" style="margin-top:8px"><button class="ghost" id="clear">${u('clear')}</button><button class="main" id="done">${u('done')}</button></div>`;
+  if (i < 0) return;
+  mini(); if (focus) $('#edit').scrollIntoView({block:'center'});
+}
+function mini() { const c = $('#mini'); if (!c) return; const [x,y,w,h] = Posters.part(editing+1); paint(poster, 2, sheet()); c.width = w*2; c.height = h*2; c.getContext('2d').drawImage(poster, x*2, y*2, w*2, h*2, 0, 0, w*2, h*2); }
+// while typing on the last screen: redraw at once, make the big picture when the person leaves the field
+function live() { save(); clearInterval(timer); turn++; blob = null; $('#shot').hidden = true; $('#view').hidden = false; preview(); mini(); windows(); }
+let timer, blob, url, turn = 0;
+// 2160 x 2700. JPEG, because the painted grain makes a PNG about 10 MB.
+const makeImage = () => new Promise(done => { const t = ++turn; paint(poster, 2, sheet()); poster.toBlob(b => { if (t !== turn || !b) return done(); blob = b; URL.revokeObjectURL(url); url = URL.createObjectURL(b); const im = $('#shot'); im.src = url; im.alt = u('alt'); if (S.step === 11) { im.hidden = false; $('#view').hidden = true; } done(); }, 'image/jpeg', .93); });
+function thumbs() { document.querySelectorAll('.views canvas').forEach((c,i) => Posters.scene(c.getContext('2d'), {view:i})); chosen(); }
+function chosen() { document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.view === S.view)); const b = $('#photo'), s = b.firstChild; b.setAttribute('aria-pressed', S.view < 0); s.textContent = photo ? '' : '📷'; s.style.backgroundImage = photo ? `url(${photo.src})` : ''; $('#mover').hidden = !(S.view < 0 && photo); $('#at').value = S.at; colours(); }
+function colours() { const m = Posters.look(sheet()); document.body.style.setProperty('--night', m.room); document.body.style.setProperty('--gold', m.accent); }
+function finish(animate) {
+  clearInterval(timer); $('#shot').hidden = true; $('#view').hidden = false; blob = null; let c = animate && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 8;
+  const frame = () => { preview(c); if (c++ >= 8) { clearInterval(timer); makeImage(); } };
+  frame(); if (c <= 8) timer = setInterval(frame, 400);
+}
+function render(focus = true, animate = true) {
+  const n = S.step; clearInterval(timer); S.max = Math.max(S.max || 0, n); save();
+  document.documentElement.lang = S.lang ? 'vi' : 'en'; $('#lang').textContent = u('other'); $('#bar i').style.width = n/11*100+'%'; $('#view').setAttribute('aria-label', u('alt')); colours();
+  $('#shot').hidden = true; $('#view').hidden = false; $('#form').innerHTML = screen(n);
+  if (n === 11) { finish(animate); thumbs(); edit(editing); } else { editing = -1; preview(); }
+  if (focus) { scrollTo(0,0); $('h1').focus({preventScroll:true}); }
+}
+const refresh = () => { save(); preview(); };
+function answered() { if (S.step === 11) return live(); const n = S.a[S.step-1].t; $('#starts').hidden = n !== ''; $('.main').textContent = n.trim() ? u('next') : u('skip'); refresh(); }
+const press = (b, sel) => document.querySelectorAll(sel).forEach(x => x.setAttribute('aria-pressed', x === b));
+
+$('#lang').onclick = () => { S.lang ^= 1; render(false, false); };
+// texts stop where the poster is full; wait for the keyboard to finish a Vietnamese letter first
+function typed(x) {
+  const k = x.dataset.k, l = x.dataset.l, i = +x.dataset.i, ok = l ? (c,t) => Posters.fitsPlan(c, S[l].map((o,n) => n === i ? t : o)) : x.id === 't' ? Posters.fits : k === 'title' ? Posters.fitsTitle : null, raw = x.value.replace(/\n/g,' '), txt = ok ? trim(raw, ok) : raw;
+  if (txt !== x.value) { const at = x.selectionStart; x.value = txt; x.setSelectionRange(at,at); }
+  if (x.id === 't') { S.a[now()].t = txt; answered(); } else if (l) { S[l][i] = txt; refresh(); } else { S[k] = txt; document.querySelectorAll(`[data-set=${k}]`).forEach(b => b.setAttribute('aria-pressed', b.dataset.v === txt)); refresh(); }
+  const say = l ? x.parentNode.lastElementChild : x.nextElementSibling; if (say?.className === 'left') say.textContent = txt.length < raw.trimEnd().length ? u('full') : '';
+}
+$('#form').addEventListener('input', e => { if (e.target.id === 'lab') { S.a[editing].l = e.target.value; live(); }
+  if (e.target.id === 'at') { S.at = +e.target.value; save(); $('#shot').hidden = true; $('#view').hidden = false; preview(); } });
+for (const ev of ['input','compositionend','focusout']) $('#form').addEventListener(ev, e => { if ((e.target.id === 't' || e.target.dataset.k || e.target.dataset.l) && !(ev === 'input' && e.isComposing) && !(ev === 'focusout' && e.target.value === (e.target.id === 't' ? S.a[now()]?.t : e.target.dataset.l ? S[e.target.dataset.l][e.target.dataset.i] : S[e.target.dataset.k]))) typed(e.target); });
+$('#form').addEventListener('change', async e => { const x = e.target;
+  if (x.id === 'year') { const y = +x.value; if (!okYear(y)) { $('#yearmsg').textContent = u('badyear'); return; } if (y !== YEAR) { setYear(y); render(false); } }
+  if (x.id === 'at' || S.step === 11 && (x.id === 't' || x.id === 'lab')) { finish(false); $('#copytext').value = asText(); }
+  if (x.id === 'pic1' && x.files[0]) { const f = x.files[0]; x.value = ''; $('#photomsg').textContent = ''; try { await takePhoto(f); save(); if (S.step === 11) { chosen(); finish(false); $('#photomsg').textContent = u('photop'); } } catch { $('#photomsg').textContent = u('badphoto'); } }
+  if (x.id === 'file' && x.files[0]) { $('#back').value = await x.files[0].text(); $('#bring').click(); }
+});
+const give = (href, name) => { const a = document.createElement('a'); a.href = href; a.download = name; a.click(); };
+
+/* ---------- emoji picker: the whole list, on this site, loaded when first opened ---------- */
+let tone = '';
+const TONES = ['','\u{1F3FB}','\u{1F3FC}','\u{1F3FD}','\u{1F3FE}','\u{1F3FF}'];
+const skin = e => { const c = [...e]; return c[0] + tone + (tone && c[1] === '\uFE0F' ? c.slice(2) : c.slice(1)).join(''); };
+const flat = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+function list() {
+  const q = $('#find').value.trim(), f = flat(q).split(/\s+/).filter(Boolean), marks = f.join(' ') !== q.toLowerCase().normalize('NFD').replace(/đ/g,'d');
+  const hit = whole => x => { const [e,w] = x.split('|'); if (q && e.replace('~','') === q) return true; const words = (marks ? w : flat(w)).split(' '), want = marks ? q.toLowerCase().normalize('NFC').split(/\s+/) : f; return want.every(p => words.some(y => whole ? y === p : y.startsWith(p))); };
+  const test = hit(EMOJI.some(([,l]) => l.some(hit(true))));    // whole words first, beginnings of words if there are none
+  const h = EMOJI.map(([g,l]) => { const r = l.filter(test); return r.length ? `<h3>${L(g)}</h3><div>${r.map(x => { const e = x.split('|')[0], c = e[0] === '~' ? skin(e.slice(1)) : e; return `<button data-pick="${c}" title="${esc(x.split('|')[1].split(' ').slice(0,3).join(' '))}">${c}</button>`; }).join('')}</div>` : ''; }).join('');
+  $('#list').innerHTML = h || `<p style="margin-top:14px">${u('nofind')}</p>`; $('#list').scrollTop = 0;
+}
+async function openPicker() {
+  if (!self.EMOJI) try { await new Promise((y,n) => { const s = document.createElement('script'); s.src = 'emoji.js'; s.onload = y; s.onerror = n; document.head.append(s); }); } catch { $('#form .left').textContent = u('load'); return; }
+  $('#picker').innerHTML = `<div><div class="top"><input type="text" id="find" aria-label="${u('find')}" placeholder="${u('find')}" autocomplete="off"><button id="shut">${u('close')}</button></div><div class="tones" role="group" aria-label="${u('tone')}">${TONES.map((t,i) => `<button data-tone="${i}" aria-pressed="${t === tone}">✋${t}</button>`).join('')}</div><div id="list"></div></div>`;
+  list(); $('#picker').showModal();
+}
+$('#picker').addEventListener('input', list);
+$('#picker').addEventListener('click', e => { const b = e.target.closest('button'), p = $('#picker'); if (!b) { if (e.target === p) p.close(); return; } const d = b.dataset;
+  if (b.id === 'shut') p.close();
+  else if (d.tone) { tone = TONES[d.tone]; press(b,'[data-tone]'); list(); }
+  else if (d.pick) { S.a[now()].e = d.pick; p.close(); if (S.step === 11) { $('#more b').textContent = d.pick; live(); finish(false); $('#copytext').value = asText(); return; } press($('#more'),'.emo button'); $('#more').textContent = d.pick; $('#more').className = 'on'; $('#more').setAttribute('aria-label', u('own')+' '+d.pick); refresh(); }
+});
+$('#form').addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.go) go(+d.go);
+  else if (d.start) { const t = $('#t'); t.value = d.start; typed(t); t.focus(); t.setSelectionRange(99,99); }
+  else if (d.e) { S.a[S.step-1].e = d.e; $('#more').textContent = u('own'); $('#more').className = ''; press(b,'.emo button'); refresh(); }
+  else if (b.id === 'more') openPicker();
+
+  else if (d.view) { S.view = +d.view; save(); chosen(); finish(false); $('#copytext').value = asText(); }
+  else if (b.id === 'photo' && photo) { S.view = -1; save(); chosen(); finish(false); }
+  else if (b.id === 'photo' || b.id === 'other') $('#pic1').click();
+  else if (b.id === 'bring') { const o = fromText($('#back').value), m = $('#backmsg'); if (!o) { m.textContent = u('badcopy'); return; }
+    const y = okYear(o.year) ? o.year : YEAR; if (y !== YEAR) setYear(y);
+    if (used() && !d.sure) { d.sure = 1; m.textContent = u('over'); return; }
+    const l = S.lang; S = clean(o); S.lang = l; S.step = 0; go(S.max >= 11 ? 11 : 1); }
+  else if (b.id === 'copy') { const t = $('#copytext'); t.select(); try { await navigator.clipboard.writeText(t.value); } catch { document.execCommand('copy'); } b.textContent = u('copied'); }
+  else if (b.id === 'tofile') { const h = URL.createObjectURL(new Blob([$('#copytext').value], {type:'text/plain'})); give(h, `my-year-${YEAR}.txt`); setTimeout(() => URL.revokeObjectURL(h), 9999); }
+  else if (d.set) { S[d.set] = $('#'+d.set).value = d.v; press(b,`[data-set=${d.set}]`); refresh(); }
+
+  else if (d.win) { const i = +d.win; edit(i === editing ? -1 : i, true); }
+  else if (b.id === 'done') { edit(-1); $('#wins').scrollIntoView({block:'center'}); }
+  else if (b.id === 'clear') { S.a[editing] = {e:'',t:'',l:''}; edit(editing); live(); finish(false); $('#copytext').value = asText(); }
+  else if (b.id === 'reset') { if (d.sure) { const l = S.lang, y = YEAR; S = fresh(); S.lang = l; photo = null; store('readwrite', s => s.delete(y)).catch(() => {}); go(0); } else { d.sure = 1; b.textContent = u('sure'); } }
+  else if (b.id === 'share' || b.id === 'save') {
+    if (!blob) { clearInterval(timer); await makeImage(); }
+    const f = new File([blob], `my-year-${YEAR}.jpg`, {type:'image/jpeg'});
+    try {
+      if (b.id === 'share' && navigator.canShare?.({files:[f]})) return await navigator.share({files:[f]});
+      give(url, f.name);
+    } catch (err) { if (err.name !== 'AbortError') $('#msg').textContent = u('fail'); }
+  }
+});
+// a tap on a window of the finished poster opens it
+$('#pic').addEventListener('click', e => { if (S.step !== 11) return; const r = $('#pic').getBoundingClientRect(), x = (e.clientX-r.left)/r.width*Posters.W, y = (e.clientY-r.top)/r.height*Posters.H; for (let i = 0; i < 8; i++) { const p = Posters.part(i+1); if (x >= p[0] && x < p[0]+p[2] && y >= p[1]+10 && y < p[1]+(i > 5 ? p[3] : 198)) return edit(i,true); } });
+addEventListener('hashchange', () => { $('#picker').open && $('#picker').close(); const n = +location.hash.slice(2); if (/^#s\d+$/.test(location.hash) && n <= 11) { S.step = n; render(); } });
+wide.addEventListener('change', () => { if (S.step < 11) preview(); });
+if (S.step) history.replaceState(null, '', '#s'+S.step);
+render(false); readPhoto();
+// redraw once the fonts, Vietnamese letters included, are in
+Promise.all(['700 50px Fraunces','500 25px "Be Vietnam Pro"','700 25px "Be Vietnam Pro"'].map(f => document.fonts.load(f, 'Aăâđêôơưếộữằ2'))).then(() => { if (S.step === 11) render(false, false); else preview(); }).catch(() => {});
+}
+</script>
+</body>
+</html>

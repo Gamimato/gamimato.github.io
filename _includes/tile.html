@@ -1,10 +1,10 @@
 {% assign kind = site.data.kinds[item.kind] %}{% assign play = item.url | append: 'play/index.html' %}{% assign built = site.static_files | where: 'path', play | first %}
   <article id="item-{{ item.url | remove: '/' }}">
     <a class="art" href="{{ item.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ item.image | relative_url }}" alt="" width="1200" height="630"></a>
-    <h3><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
+    <h3><a href="{{ item.url | relative_url }}">{% assign title_vi = item.title_vi | default: item.title %}{% include t.html en=item.title vi=title_vi %}</a></h3>
     <p class="who">{% include who.html item=item %}</p>
     {% include tags.html item=item %}
     <p>{% include t.html en=item.summary vi=item.summary_vi %}</p>
     <p><b>{% include t.html en="You practise" vi="Bạn luyện được" %}</b> {% include t.html en=item.learn vi=item.learn_vi %}</p>
-    <p class="actions">{% if built %}<a class="button open" href="{{ item.url | append: 'play/' | relative_url }}">{% include t.html en=kind.open vi=kind.open_vi %}<span class="sr"> {{ item.title }}</span></a> <a class="button quiet open" href="{{ item.url | relative_url }}">{% include t.html en="Install" vi="Cài đặt" %}<span class="sr"> {{ item.title }}</span></a> <a class="button quiet" href="{{ item.url | relative_url }}">{% include t.html en="Learn More" vi="Tìm hiểu thêm" %}<span class="sr"> {{ item.title }}</span></a>{% else %}<b>{% include t.html en="Coming soon" vi="Sắp ra mắt" %}</b>{% endif %}</p>
+    <p class="actions">{% if built %}{% comment %} style.css hides .open in Vietnam. An app is open everywhere. {% endcomment %}{% if item.kind == 'app' %}{% assign open = '' %}{% else %}{% assign open = ' open' %}{% endif %}<a class="button{{ open }}" href="{{ item.url | append: 'play/' | relative_url }}">{% include t.html en=kind.open vi=kind.open_vi %}<span class="sr"> {{ item.title }}</span></a> <a class="button quiet{{ open }}" href="{{ item.url | relative_url }}">{% include t.html en="Install" vi="Cài đặt" %}<span class="sr"> {{ item.title }}</span></a> <a class="button quiet" href="{{ item.url | relative_url }}">{% include t.html en="Learn More" vi="Tìm hiểu thêm" %}<span class="sr"> {{ item.title }}</span></a>{% else %}<b>{% include t.html en="Coming soon" vi="Sắp ra mắt" %}</b>{% endif %}</p>
   </article>
