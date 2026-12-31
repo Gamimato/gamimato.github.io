@@ -42,11 +42,20 @@ The script replaces `play/`, adds the manifest link and app icon to the page, an
 - **The three promises** above. No ads and no payments, ever.
 - **Two languages.** Every page holds both: put English in class `en` and Vietnamese in class `vi`, or use `{% include t.html en="…" vi="…" %}`.
 
-## Closed in Vietnam
+## Game or app: closed or open in Vietnam
 
-One person may not release games to the public in Vietnam, so nobody there can play from this site. `_includes/closed.js` decides, from the time zone of the device. The website loads it on every page, and `tools/publish.py` copies it into every game, because a game also opens from its own address and offline. In Vietnam a game sends people to its page, which shows why and an email button (`_includes/invite.html`, address `email` in `_config.yml`).
+The `kind` in the front matter of an item's `index.html` decides:
 
-In Vietnam, an item's page or game opens only when its address ends in `?why=tolearn`. Nothing is remembered, so the same address without it is closed again, also for an invited tester. An installed app starts without it, so testers play in the browser. Send the link to testers in person, and never put it on a page.
+| `kind` | In Vietnam |
+|---|---|
+| `app` | Open, like everywhere else |
+| `game`, `simulator`, any other kind, or none | Closed |
+
+Use `app` only for something that is not a game. After changing a `kind`, publish the item again, because its build holds its own copy of the block: `python tools/publish.py <item> <item>/play`.
+
+One person may not release games to the public in Vietnam, so nobody there can play a game from this site. `_includes/closed.js` decides, from the time zone of the device. The website loads it on every page except an app's, and `tools/publish.py` copies it into every game, because a game also opens from its own address and offline. In Vietnam a game sends people to its page, which shows why and an email button (`_includes/invite.html`, address `email` in `_config.yml`).
+
+In Vietnam, a game opens only when its address ends in `?why=tolearn`. Nothing is remembered, so the same address without it is closed again, also for an invited tester. An installed app starts without it, so testers play in the browser. Send the link to testers in person, and never put it on a page.
 
 - **Publish with the latest `tools/publish.py`.** Pull `main` first: an older copy publishes a game without the block.
 - **After changing `closed.js`,** publish every game again: `python tools/publish.py <game> <game>/play`.
@@ -81,4 +90,4 @@ Change `email` in `_config.yml`. Every page takes it from there.
 
 ## Add an item
 
-Copy an item's folder without `play/`, then change `index.html`, the manifest and the icons. The home page picks it up by its `layout: item`. Its `cover.png` is 1200 x 630. Its screenshots go in `shots/`, 1280 x 720, and are listed with their captions under `shots` in the front matter. For 720 x 900 ones, add `shots_tall: true`. In the front matter, `color` is the item's own background and needs white text to read well on it, `who` finishes "Game for …". `tags` lists the labels that fit it, from `_data/tags.yml`. Every item teaches something, so each has `learn`, which finishes "You practise …". Its `kind` is `game`, `simulator` or `app`. For another kind, add a line to `_data/kinds.yml`.
+Copy an item's folder without `play/`, then change `index.html`, the manifest and the icons. The home page picks it up by its `layout: item`. Its `cover.png` is 1200 x 630. Its screenshots go in `shots/`, 1280 x 720, and are listed with their captions under `shots` in the front matter. For 720 x 900 ones, add `shots_tall: true`. In the front matter, `color` is the item's own background and needs white text to read well on it, `who` finishes "Game for …". `tags` lists the labels that fit it, from `_data/tags.yml`. Every item teaches something, so each has `learn`, which finishes "You practise …". Its `kind` is `game`, `simulator` or `app`, and only an `app` is open in Vietnam. For another kind, add a line to `_data/kinds.yml`.

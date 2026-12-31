@@ -16,7 +16,7 @@ layout: base
     <p class="hint" id="hint-ios" hidden>{% include t.html en="To install it on iPhone or iPad, tap Share, then Add to Home Screen. Do this before you start, because the installed app keeps its own progress." vi="Để cài trên iPhone hoặc iPad, bấm Chia sẻ rồi chọn Thêm vào MH chính. Hãy cài trước khi bắt đầu, vì ứng dụng đã cài lưu tiến trình riêng." %}</p>
     <p class="hint" id="hint-done" hidden>{% include t.html en="Installed. Open it from your home screen or app list." vi="Đã cài xong. Mở từ màn hình chính hoặc danh sách ứng dụng." %}</p>
     </div>
-    {% include invite.html %}
+    {% unless page.kind == 'app' %}{% include invite.html %}{% endunless %}
       {% else %}
       <p class="hint">{% include t.html en="Coming soon to the browser." vi="Sắp có trên trình duyệt." %}</p>
       {% endif %}

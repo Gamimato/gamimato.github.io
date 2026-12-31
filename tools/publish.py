@@ -5,7 +5,8 @@
 The build is any static folder with an index.html that uses relative paths.
 This replaces <slug>/play/, points the page at the game's own manifest, and
 writes a service worker so the game starts offline. Run it again for every
-new build. Self-check: python tools/publish.py --test
+new build. A game is closed in Vietnam. An item with `kind: app` in the front
+matter of <slug>/index.html is open everywhere. Self-check: python tools/publish.py --test
 """
 import hashlib, json, re, shutil, sys, tempfile
 from pathlib import Path
@@ -25,7 +26,7 @@ CLOSED = "<script>" + (ROOT / "_includes/closed.js").read_text(encoding="utf-8")
 """
 
 HEAD = """<!-- site -->
-""" + CLOSED + """<link rel="manifest" href="../manifest.webmanifest">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <script>if ("serviceWorker" in navigator) {
   addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
@@ -67,6 +68,13 @@ addEventListener("fetch", e => {
 """
 
 
+def is_app(game):
+    """Only a page that says so is an app. Anything else, also a missing page, counts as a game."""
+    page = game / "index.html"
+    front = re.match(r"---\n(.*?)\n---", page.read_text(encoding="utf-8"), re.S) if page.is_file() else None
+    return bool(front and re.search(r"^kind:[ \t]*app[ \t]*$", front[1], re.M))
+
+
 def publish(slug, build, root=ROOT):
     build, game = Path(build).resolve(), root / slug
     if not re.fullmatch(r"[a-z0-9-]+", slug) or not (game / "manifest.webmanifest").is_file():
@@ -94,6 +102,8 @@ def publish(slug, build, root=ROOT):
         sys.exit(f"index.html must use relative paths, found {absolute[0]}")
     # A game that brings its own Umami would count every visit twice
     head = HEAD.replace('<script src="../../stats.js" defer></script>\n', "") if "cloud.umami.is" in html else HEAD
+    if not is_app(game):
+        head = head.replace("<!-- site -->\n", "<!-- site -->\n" + CLOSED)
     html, n = re.subn(r"</head>", lambda m: head + m[0], html, count=1, flags=re.I)
     if not n:
         sys.exit("index.html has no </head>")
@@ -113,7 +123,7 @@ def publish(slug, build, root=ROOT):
         (play / name).parent.mkdir(parents=True, exist_ok=True)
         (play / name).write_bytes(data)
     size = sum(map(len, files.values())) / 1e6
-    print(f"{slug}/play: {len(files)} files, {size:.1f} MB")
+    print(f"{slug}/play: {len(files)} files, {size:.1f} MB, {'app, open everywhere' if is_app(game) else 'closed in Vietnam'}")
 
 
 def test():
@@ -132,6 +142,10 @@ def test():
         publish("g", root / "g/play", root)  # publishing a published game changes nothing
         assert (root / "g/play/index.html").read_text() == out and (root / "g/play/sw.js").read_text() == first
         assert "stats.js" in out and "Ho_Chi_Minh" in out
+        for front, closed in (("kind: app", False), ("kind: game", True), ("kind: simulator", True), ("title: x", True)):
+            (root / "g/index.html").write_text(f"---\nlayout: item\n{front}\n---\nkind: app\n")
+            publish("g", root / "g/play", root)  # changing the kind and publishing again is enough
+            assert ("Ho_Chi_Minh" in (root / "g/play/index.html").read_text()) == closed, front
         (build / "index.html").write_text(page + "<script src='https://cloud.umami.is/script.js'></script>")
         publish("g", build, root)
         assert "stats.js" not in (root / "g/play/index.html").read_text()

@@ -12,9 +12,9 @@
   try { lang = localStorage.getItem(key) || lang; } catch { /* storage is blocked */ }
   speak(location.hash === "#vi" ? "vi" : lang); // #vi: links to the Vietnamese half of the older policies
 </script>
-<script>
+{% unless page.layout == 'item' and page.kind == 'app' %}<script>
 {% include closed.js %}</script>
-<meta name="description" content="{{ page.summary | default: site.description }}">
+{% endunless %}<meta name="description" content="{{ page.summary | default: site.description }}">
 <meta property="og:title" content="{{ page.title | default: site.title }}">
 <meta property="og:description" content="{{ page.summary | default: site.description }}">
 <meta property="og:site_name" content="{{ site.title }}">
