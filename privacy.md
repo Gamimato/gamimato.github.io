@@ -10,13 +10,13 @@ permalink: /privacy/
 
 # Privacy policy
 
-This policy covers all Gamimato games, simulators and apps, and this website. Effective date: December 26, 2026.
+This policy covers all Gamimato games, simulators and apps, and this website. Effective date: December 31, 2026.
 
 **In short:** no ads, no payment and no accounts. We count visits and use to improve what we make, and we do not know who you are.
 
 ## On your device
 
-Your progress, settings and any name you type in stay on your device. To delete them, clear this site's data in your browser, or uninstall the app. In a browser, this deletes your progress in everything from Gamimato.
+Your progress, settings and anything you type into a game or app stay on your device. To delete them, clear this site's data in your browser, or uninstall the app. In a browser, this deletes your progress in everything from Gamimato.
 
 ## What we count
 
@@ -55,13 +55,13 @@ If this policy changes, we will update this page and its date.{% if site.email %
 
 # Chính sách quyền riêng tư
 
-Chính sách này áp dụng cho tất cả trò chơi, mô phỏng và ứng dụng của Gamimato, và cho website này. Ngày hiệu lực: 26/12/2026.
+Chính sách này áp dụng cho tất cả trò chơi, mô phỏng và ứng dụng của Gamimato, và cho website này. Ngày hiệu lực: 31/12/2026.
 
 **Tóm tắt:** không quảng cáo, không thu phí, không cần tài khoản. Chúng tôi đếm lượt truy cập và lượt sử dụng để cải thiện sản phẩm, và không biết bạn là ai.
 
 ## Trên thiết bị của bạn
 
-Tiến trình, cài đặt và tên bạn nhập chỉ nằm trên thiết bị của bạn. Để xoá, hãy xoá dữ liệu của trang này trong trình duyệt, hoặc gỡ cài đặt ứng dụng. Trong trình duyệt, việc này xoá tiến trình của bạn trong mọi sản phẩm của Gamimato.
+Tiến trình, cài đặt và mọi thứ bạn nhập vào trò chơi hay ứng dụng chỉ nằm trên thiết bị của bạn. Để xoá, hãy xoá dữ liệu của trang này trong trình duyệt, hoặc gỡ cài đặt ứng dụng. Trong trình duyệt, việc này xoá tiến trình của bạn trong mọi sản phẩm của Gamimato.
 
 ## Những gì chúng tôi đếm
 

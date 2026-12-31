@@ -1,7 +1,7 @@
 {% assign kind = site.data.kinds[item.kind] %}{% assign play = item.url | append: 'play/index.html' %}{% assign built = site.static_files | where: 'path', play | first %}
   <article id="item-{{ item.url | remove: '/' }}">
     <a class="art" href="{{ item.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ item.image | relative_url }}" alt="" width="1200" height="630"></a>
-    <h3><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
+    <h3><a href="{{ item.url | relative_url }}">{% assign title_vi = item.title_vi | default: item.title %}{% include t.html en=item.title vi=title_vi %}</a></h3>
     <p class="who">{% include who.html item=item %}</p>
     {% include tags.html item=item %}
     <p>{% include t.html en=item.summary vi=item.summary_vi %}</p>

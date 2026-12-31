@@ -17,7 +17,7 @@ GitHub Pages builds it from `main`, so a push to `main` publishes it at https://
 | `/privacy/` | The one privacy policy, for the site and every item. The app stores link here. Update it before anything new is counted | site |
 | `/games-privacy/`, `/zombie-escape/privacy/` | Older policy addresses, linked from games and app stores. They forward to `/privacy/`. Keep them | site |
 
-Items: `zombie-escape`, `random-chess`, `o-an-quan` (games) and `product-manager-sim` (simulator). An item's Play button appears once its `play/` folder is in the site.
+Items: `zombie-escape`, `random-chess`, `o-an-quan` (games), `product-manager-sim` (simulator) and `year-in-review` (app). An item's Play button appears once its `play/` folder is in the site.
 
 ## Publish a build
 
@@ -90,4 +90,4 @@ Change `email` in `_config.yml`. Every page takes it from there.
 
 ## Add an item
 
-Copy an item's folder without `play/`, then change `index.html`, the manifest and the icons. The home page picks it up by its `layout: item`. Its `cover.png` is 1200 x 630. Its screenshots go in `shots/`, 1280 x 720, and are listed with their captions under `shots` in the front matter. For 720 x 900 ones, add `shots_tall: true`. In the front matter, `color` is the item's own background and needs white text to read well on it, `who` finishes "Game for …". `tags` lists the labels that fit it, from `_data/tags.yml`. Every item teaches something, so each has `learn`, which finishes "You practise …". Its `kind` is `game`, `simulator` or `app`, and only an `app` is open in Vietnam. For another kind, add a line to `_data/kinds.yml`.
+Copy an item's folder without `play/`, then change `index.html`, the manifest and the icons. The home page picks it up by its `layout: item`. Its `cover.png` is 1200 x 630. Its screenshots go in `shots/`, 1280 x 720, and are listed with their captions under `shots` in the front matter. For 720 x 900 ones, add `shots_tall: true`. In the front matter, `color` is the item's own background and needs white text to read well on it, `who` finishes "Game for …". `title_vi` is its Vietnamese name, if it has one. `tags` lists the labels that fit it, from `_data/tags.yml`. Every item teaches something, so each has `learn`, which finishes "You practise …". Its `kind` is `game`, `simulator` or `app`, and only an `app` is open in Vietnam. For another kind, add a line to `_data/kinds.yml`.

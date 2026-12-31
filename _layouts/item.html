@@ -6,7 +6,7 @@ layout: base
   <div class="top"><div class="wrap">
     <div>
       <p class="who">{% include who.html item=page %}</p>
-      <h1>{{ page.title }}</h1>
+      <h1>{% assign title_vi = page.title_vi | default: page.title %}{% include t.html en=page.title vi=title_vi %}</h1>
       <p class="lead">{% include t.html en=page.summary vi=page.summary_vi %}</p>
       {% include tags.html item=page %}
       {% if built %}
@@ -36,9 +36,9 @@ layout: base
     </aside>
   </div>
   <section class="wrap more">
-    <h2>{% include t.html en="More from Gamimato" vi="Chơi thêm ở Gamimato" %}</h2>
+    <h2>{% include t.html en="More from Gamimato" vi="Xem thêm ở Gamimato" %}</h2>
     <div class="three">{% assign items = site.pages | where: 'layout', 'item' | sort: 'order' %}{% assign n = 0 %}{% for item in items %}{% if item.url != page.url and n < 3 %}{% assign n = n | plus: 1 %}
-      <a href="{{ item.url | relative_url }}"><img src="{{ item.image | relative_url }}" alt="" width="1200" height="630" loading="lazy"><b>{{ item.title }}</b></a>{% endif %}{% endfor %}
+      <a href="{{ item.url | relative_url }}"><img src="{{ item.image | relative_url }}" alt="" width="1200" height="630" loading="lazy"><b>{% assign title_vi = item.title_vi | default: item.title %}{% include t.html en=item.title vi=title_vi %}</b></a>{% endif %}{% endfor %}
     </div>
   </section>
 </main>
