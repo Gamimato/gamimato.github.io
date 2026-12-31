@@ -195,39 +195,40 @@ function outside(d,B) {
     const i = d.photo, iw = i.naturalWidth || i.width, ih = i.naturalHeight || i.height, k = Math.max(B.w/iw,B.h/ih), p = d.at ?? .5; g.imageSmoothingQuality = 'high'; g.drawImage(i, B.x-(iw*k-B.w)*p, B.y-(ih*k-B.h)*p, iw*k, ih*k);
   });
 }
-// How dark must the glass be for light words to be read? Looks at the brightest part behind the words (97 of 100 points)
-// and returns the least darkness that gives a contrast of at least 4.5 to 1 (WCAG AA).
-const LABEL = '#ffe9bd', LIMIT = .143, linear = v => (v /= 255) <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4, lum = (r,gg,b) => .2126*linear(r)+.7152*linear(gg)+.0722*linear(b);
+// How strong must the layer on the glass be? Looks at the spot behind the words that is hardest to read (leaving out small lights, which the shadow of the letters covers)
+// and returns the least strength that gives a contrast of at least 4.5 to 1 (WCAG AA): [black glass for white words, white glass for black words, how bright the view is there].
+const LABEL = '#ffe9bd', INK = '#120d1a', linear = v => (v /= 255) <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4, lum = (r,gg,b) => .2126*linear(r)+.7152*linear(gg)+.0722*linear(b);
 let small;
-function glass(x,y,w,h,room) {
+function glass(x,y,w,h) {
   small ||= document.createElement('canvas').getContext('2d',{willReadFrequently:true}); const s = g.getTransform().a, c = small.canvas; c.width = 104; c.height = 44; small.drawImage(g.canvas,x*s,y*s,w*s,h*s,0,0,104,44);
-  const p = small.getImageData(0,0,104,44).data, T = [1,3,5].map(i => parseInt(room.slice(i,i+2),16)*.55), all = []; for (let i = 0; i < p.length; i += 4) all.push([lum(p[i],p[i+1],p[i+2]),i]); all.sort((a,b) => a[0]-b[0]); const i = all[Math.floor(all.length*.97)][1];
-  let a = .1; while (a < .9 && lum(p[i]*(1-a)+T[0]*a, p[i+1]*(1-a)+T[1]*a, p[i+2]*(1-a)+T[2]*a) > LIMIT) a += .02;
-  return [a, '#'+T.map(v => Math.round(v).toString(16).padStart(2,'0')).join('')];
+  const p = small.getImageData(0,0,104,44).data, all = []; for (let i = 0; i < p.length; i += 4) all.push([lum(p[i],p[i+1],p[i+2]),i]); all.sort((a,b) => a[0]-b[0]);
+  const need = (at,to,ok) => { const i = all[Math.floor(all.length*at)][1]; let a = 0; while (a < .9 && !ok(lum(...[0,1,2].map(k => p[i+k]*(1-a)+to*a)))) a += .02; return a; };
+  return [need(.94,0,l => l <= .143), need(.05,255,l => l >= .26), all[all.length>>1][0]];
 }
 
 /* ---------- the poster: one big window, seen from inside a quiet room ---------- */
-const T1 = `500 ${SIZE}px ${SANS}`, LB = `700 21px ${SANS}`, TF = '700 50px Fraunces, Georgia, serif';
-const X0 = 74, X1 = 1006, Y0 = 272, PH = 174, BAR = 14, Y1 = Y0+4*PH+3*BAR+104, BOX = {x:X0,y:Y0,w:X1-X0,h:Y1-Y0};
+const T1 = `500 ${SIZE}px ${SANS}`, LB = `700 21px ${SANS}`, TF = z => `700 ${z}px Fraunces, Georgia, serif`;
+const X0 = 74, X1 = 1006, Y0 = 300, PH = 174, BAR = 14, Y1 = Y0+4*PH+3*BAR+104, BOX = {x:X0,y:Y0,w:X1-X0,h:Y1-Y0};
 function room(d) {
   const m = look(d), mid = 540, y0 = Y0, y1 = Y1;
   rect(0,0,W,H,down(0,H,[m.wall,m.room])); glow(540,660,900,m.cur[1],.22);
-  const tl = title(d.title,932,TF,2), ty = tl.length > 1 ? 62 : 88; text([d.words.year,d.name.trim()].filter(Boolean).join(' · '),74,ty,`700 25px ${SANS}`,m.accent); text('gamimato.com/year-in-review',1006,ty,`500 19px ${SANS}`,'#ffffffb0','right'); para(tl,72,ty+58,TF,55,'#fff');
+  // the title: as big as its length allows, 84 on one line, 72 to 50 on two
+  let z = 84; const lines = () => title(d.title,932,TF(z),9).length; while (z > 72 && lines() > 1) z -= 2; while (z > 50 && lines() > 2) z -= 2;
+  const tl = title(d.title,932,TF(z),2), ty = tl.length > 1 ? 52 : 74; text([d.words.year,d.name.trim()].filter(Boolean).join(' · '),74,ty,`700 34px ${SANS}`,m.accent); text('gamimato.com/year-in-review',1006,ty,`500 19px ${SANS}`,'#ffffffb0','right'); para(tl,72,ty+(tl.length > 1 ? z : z*.98)+(tl.length > 1 ? 0 : 2),TF(z),z*.98,'#fff');
   shade(50,20,'#00000088',() => rect(X0-22,y0-22,X1-X0+44,y1-y0+30,'#5a3420'));
   rect(X0-22,y0-22,X1-X0+44,y1-y0+30,lin(X0,y0,X1,y1,['#a86a3f','#7c4629','#5a3020'])); rect(X0-22,y0-22,X1-X0+44,4,'#d69a66');
   outside(d,BOX);
   const pane = i => [i%2 ? mid+11 : X0, y0+(i>>1)*(PH+BAR), mid-11-X0, i > 5 ? PH+104 : PH];
   const seen = [0,1,2,3,4,5,6,7].filter(i => !d.hide.includes(i) && d.a[i].t.trim()), says = i => wrap(d.a[i].t,412,T1,LINES);
-  for (const i of seen) {   // soft dark glass, only as large as the words and only as dark as they need
-    const [px,py,w,h] = pane(i), ls = says(i), ww = Math.max(210,...ls.map(s => g.measureText(s).width))+34, hh = 77+(ls.length-1)*LEAD+14, [a,c] = glass(px,py,Math.min(w,ww),hh,m.room), k = g.getTransform().a;
-    clip(() => g.rect(px,py,w,h), () => { g.globalAlpha = a; g.shadowColor = c; g.shadowBlur = 44*k; g.shadowOffsetX = 3000*k; g.fillStyle = '#000'; g.fillRect(px-80-3000,py-80,ww+80+24,hh+80+20); });
-  }
+  // one layer over each whole pane with words: black over a dark view, white over a bright one, the same for all panes
+  const needs = seen.map(i => { const [px,py,w] = pane(i); return glass(px,py,w,PH); }), light = seen.length > 0 && needs.reduce((a,v) => a+v[2],0)/seen.length > .2;
+  seen.forEach((i,n) => { const [px,py,w,h] = pane(i); g.globalAlpha = Math.max(.18,needs[n][+light]); rect(px,py,w,h,light ? '#fff' : '#000'); g.globalAlpha = 1; });
   const beam = (x,y,w,h,v) => { shade(8,5,'#00000055',() => rect(x,y,w,h,'#6b3b24')); rect(x,y,w,h,v ? lin(x,0,x+w,0,['#b97a4c','#7c4629','#54301f']) : down(y,y+h,['#bb7d4f','#7c4629','#54301f'])); };
   for (let r = 1; r < 4; r++) beam(X0,y0+r*(PH+BAR)-BAR,X1-X0,BAR,0); beam(mid-11,y0,22,y1-y0,1);
   for (let i = 0; i < 8; i++) { const [px,py,w,h] = pane(i);
     clip(() => g.rect(px,py,w,h), () => { poly('#ffffff0d',[px+w*.56,py],[px+w*.8,py],[px+w*.52,py+h],[px+w*.28,py+h]); rect(px,py,w,7,'#00000030'); rect(px,py,7,h,'#00000026'); });
     if (!seen.includes(i)) continue;
-    emoji(d.a[i].e,px+41,py+31,32); g.save(); g.shadowColor = '#000a'; g.shadowBlur = 7*g.getTransform().a; text(d.words.labels[i],px+68,py+39,LB,LABEL); para(says(i),px+24,py+75,T1,LEAD,'#fff'); g.restore();
+    emoji(d.a[i].e,px+41,py+31,32); g.save(); g.shadowColor = light ? '#fff9' : '#000a'; g.shadowBlur = 7*g.getTransform().a; text(d.words.labels[i],px+68,py+39,LB,light ? m.room : LABEL); para(says(i),px+24,py+75,T1,LEAD,light ? INK : '#fff'); g.restore();
   }
   // curtains
   for (const s of [0,1]) { g.save(); if (s) { g.translate(W,0); g.scale(-1,1); } g.beginPath(); g.moveTo(0,y0-60); g.lineTo(62,y0-60); g.bezierCurveTo(70,600,52,800,38,930); g.bezierCurveTo(50,980,60,1040,64,y1+34); g.lineTo(0,y1+34); g.closePath(); const [a,b] = m.cur; g.fillStyle = lin(0,0,66,0,[[0,a],[.18,b],[.34,a],[.55,b],[.74,a],[1,b]]); shade(18,4,'#0007',() => g.fill()); rect(0,918,42,20,m.accent); rect(0,934,42,4,'#0003'); g.restore(); }
@@ -237,19 +238,21 @@ function room(d) {
   const sy = y1+7; leaves(150,sy-40,11,62,['#2f7a5c','#1f5c48','#3f9470'],3,1.05); poly('#c9643f',[121,sy-46],[179,sy-46],[171,sy],[129,sy]); poly('#8f3f29',[154,sy-46],[179,sy-46],[171,sy],[152,sy]); rect(116,sy-52,68,10,'#dd7c52'); rect(154,sy-52,30,10,'#a84e32');
   books(330,sy); mug(330,sy-56,'#e9dcc8'); cat(846,sy);
   // theme, goal and habit
-  const top = y1+30, t = title(d.theme,270,F2,3), y = top+(H-top-150)/2+18; text(d.words.next,72,y,`700 25px ${SANS}`,m.accent); para(t,70,y+50,F2,44,'#fff');
-  const p = [[d.words.goal,d.goal],[d.words.habit,d.habit]].filter(v => v[1].trim()), ww = p.length === 1 ? 646 : 300;
-  p.forEach(([l,v],i) => { const px = 372+i*346; rect(px-24,y-18,2,144,m.accent+'99'); text(l,px,y,LB,m.accent); para(wrap(v,ww,T1,LINES),px,y+34,T1,LEAD,'#fff'); });
+  const y = y1+61; let q = 52; g.font = F2(q); while (q > 24 && g.measureText(d.theme).width > 220) g.font = F2(--q);
+  text(d.words.next,72,y,`700 25px ${SANS}`,m.accent); text(d.theme,70,y+54,F2(q),'#fff');
+  [[d.words.goals,d.goals],[d.words.habits,d.habits]].forEach(([l,v],i) => { if (!v.length) return; const px = 324+i*356; rect(px-22,y-18,2,144,m.accent+'99'); text(l,px,y,LB,m.accent);
+    let n = 0; for (const s of v) for (const [k,t] of wrap(s,PLAN,T1).entries()) { if (n >= LINES) return; const yy = y+34+n++*LEAD; if (!k) disc(px+5,yy-8,4,m.accent); text(t,px+20,yy,T1,'#fff'); } });
 }
-const F2 = '700 46px Fraunces, Georgia, serif', fresh = ctx => { g = ctx; g.setTransform(1,0,0,1,0,0); };
+const PLAN = 312, F2 = z => `700 ${z}px Fraunces, Georgia, serif`, fresh = ctx => { g = ctx; g.setTransform(1,0,0,1,0,0); };
 return { W, H, views: VIEWS, look,
   draw(ctx, d, scale) { g = ctx; g.setTransform(scale,0,0,scale,0,0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0,0,W,H); room(d); grain(.11); },
   // the view alone, for the small pictures to choose from
   scene(ctx, d) { g = ctx; const c = ctx.canvas, k = Math.max(c.width/BOX.w,c.height/BOX.h); g.setTransform(k,0,0,k,-BOX.x*k,-BOX.y*k); g.globalAlpha = 1; outside(d,BOX); },
   // true while a text fits at its one size
   fits(ctx, txt) { fresh(ctx); return wrap(txt,412,T1).length <= LINES; },
-  fitsPlan(ctx, txt) { fresh(ctx); return wrap(txt,300,T1).length <= LINES; },
-  fitsTitle(ctx, txt) { fresh(ctx); return wrap(txt,932,TF).length <= 2; },
+  // goals (or habits) share four lines
+  fitsPlan(ctx, list) { fresh(ctx); return list.reduce((n,s) => n+wrap(s,PLAN,T1).length,0) <= LINES; },
+  fitsTitle(ctx, txt) { fresh(ctx); return wrap(txt,932,TF(50)).length <= 2; },
   // the part of the poster a small screen shows while question n is open: [x, y, w, h]
-  part(n) { if (n === 0) return [0,0,W,760]; if (n === 9) return [0,0,W,620]; if (n === 10) return [0,1010,W,H-1010]; return [((n-1)%2)*540,258+((n-1)>>1)*188,540,n > 6 ? 300 : 216]; } };
+  part(n) { if (n === 0) return [0,0,W,760]; if (n === 9) return [0,0,W,620]; if (n === 10) return [0,1030,W,H-1030]; return [((n-1)%2)*540,286+((n-1)>>1)*188,540,n > 6 ? 300 : 216]; } };
 })();

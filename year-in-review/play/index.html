@@ -24,6 +24,7 @@ main{max-width:1080px;margin:auto;padding:0 16px 40px;display:grid;gap:20px 48px
 #view{display:block;width:100%;border-radius:6px;background:var(--deep)}
 #shot{display:block;width:100%;border-radius:6px}
 input[type=number]{width:120px;padding:10px 12px;border:0;border-radius:6px;background:#fff;color:var(--ink);color-scheme:light;font-size:22px;font-weight:700}
+.three input{margin-bottom:8px}
 .views{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:4px 16px 10px}
 .views button{flex:none;width:104px;background:var(--deep);border-radius:6px;padding:4px;font-size:13px;font-weight:700;line-height:1.25;display:flex;flex-direction:column}
 .views canvas,.views span{display:grid;place-items:center;width:96px;height:80px;border-radius:3px;margin-bottom:5px}
@@ -130,9 +131,9 @@ const U = {
  starts:['Need a start?','Cần một gợi ý mở đầu?'],
  h9:['If this year were a book, what would its title be?','Nếu năm ấy là một cuốn sách, tựa đề sẽ là gì?'], p9:['Read your answers again. One or two short sentences that hold the whole year.','Đọc lại các câu trả lời. Một hai câu ngắn gói lại cả năm.'], none:['No answers yet. You can go back, or just name the year.','Chưa có câu trả lời nào. Bạn có thể quay lại, hoặc đặt tên luôn cho năm.'],
  title:['Name of the year','Tên của năm'], 
- h10:['Now look ahead to {n}','Giờ hãy nhìn về năm {n}'], p10:['One theme to come back to, one goal to reach, and one habit that takes you there.','Một chủ đề để luôn quay về, một mục tiêu để đạt tới, và một thói quen đưa bạn đến đó.'],
- theme:['Your theme for {n}','Chủ đề của bạn cho năm {n}'], goalq:['What is your most important goal for {n}?','Mục tiêu quan trọng nhất của bạn trong năm {n}?'], goalp:['Finish my first half marathon','Chạy xong nửa marathon đầu tiên'],
- habitq:['What is the one habit you will build to make {n} a success?','Một thói quen bạn sẽ xây dựng để năm {n} thành công?'], habitp:['Run every Tuesday, Thursday and Sunday','Chạy bộ mỗi thứ Ba, thứ Năm và Chủ nhật'],
+ h10:['Now look ahead to {n}','Giờ hãy nhìn về năm {n}'], p10:['One word to come back to, a few goals to reach, and the habits that take you there. Keep each one short.','Một từ để luôn quay về, vài mục tiêu để đạt tới, và những thói quen đưa bạn đến đó. Mỗi điều thật ngắn thôi.'],
+ theme:['Your theme word for {n}','Từ chủ đề của bạn cho năm {n}'], goalq:['Up to 3 goals for {n}','Tối đa 3 mục tiêu cho năm {n}'], goalp:[['Run a half marathon','Read 12 books','Visit Grandma monthly'],['Chạy nửa marathon','Đọc 12 cuốn sách','Thăm bà mỗi tháng']],
+ habitq:['Up to 3 habits that will make {n} a success','Tối đa 3 thói quen để năm {n} thành công'], habitp:[['Run three times a week','Read before bed','Call home on Sundays'],['Chạy ba buổi mỗi tuần','Đọc sách trước khi ngủ','Gọi về nhà mỗi Chủ nhật']],
  lights:['Make my poster','Tạo poster của tôi'],
  h11:['This was your {y}','Đây là năm {y} của bạn'], p11:['Take a moment to read it again. Then keep it, or share it.','Hãy dành một phút đọc lại. Rồi giữ cho mình, hoặc chia sẻ.'],
  view:['What is outside your window?','Ngoài cửa sổ của bạn là gì?'], photo:['Your photo','Ảnh của bạn'], move:['Move the photo','Dịch chuyển ảnh'], change:['Use another photo','Chọn ảnh khác'], photop:['Your photo stays on this device.','Ảnh chỉ nằm trên thiết bị này.'], badphoto:['This photo could not be opened. Try a JPEG or PNG.','Không mở được ảnh này. Bạn thử ảnh JPEG hoặc PNG nhé.'],
@@ -140,12 +141,12 @@ const U = {
  edit:['Edit my answers','Sửa câu trả lời'], reset:['Start over','Làm lại từ đầu'], sure:['Erase all answers for {y}?','Xoá hết câu trả lời năm {y}?'], fail:['Could not save here. Press and hold the picture instead.','Không lưu được ở đây. Bạn hãy nhấn giữ bức ảnh.'],
  keep:['Keep a copy of my answers','Giữ một bản câu trả lời của tôi'], keepp:['Save this text somewhere safe. You can bring it back on any device. A photo is not part of it.','Lưu đoạn chữ này ở nơi an toàn. Bạn có thể mở lại trên bất kỳ thiết bị nào. Ảnh không nằm trong đó.'], copy:['Copy','Sao chép'], copied:['Copied','Đã sao chép'], file:['Save as a file','Lưu thành tệp'],
  bring:['Bring back saved answers','Mở lại câu trả lời đã lưu'], bringp:['Paste your saved text here, or open the file.','Dán đoạn chữ đã lưu vào đây, hoặc mở tệp.'], bringb:['Bring back','Mở lại'], badcopy:['This text has no saved answers in it. Copy all of it, down to the last line.','Đoạn chữ này không có câu trả lời đã lưu. Hãy sao chép toàn bộ, đến tận dòng cuối.'], over:['This replaces your answers for {y}. Press again to go on.','Việc này thay các câu trả lời năm {y}. Bấm lần nữa để tiếp tục.'],
- mine:['My {y}','Năm {y}'], goal:['My goal','Mục tiêu'], habit:['My habit','Thói quen'], alt:['Your year poster','Tấm poster một năm của bạn'], other:['Tiếng Việt','English']
+ mine:['My {y}','Năm {y}'], goals:['My goals','Mục tiêu'], habits:['My habits','Thói quen'], alt:['Your year poster','Tấm poster một năm của bạn'], other:['Tiếng Việt','English']
 };
 
 /* ---------- state: one saved record a year ---------- */
-const PRE = 'year-in-review_', TEXTS = {title:90, name:24, theme:28, goal:MAX, habit:MAX};
-const fresh = () => ({lang: /^vi/i.test(navigator.language) ? 1 : 0, view:0, at:.5, step:0, max:0, a:Array.from({length:8},()=>({e:'',t:''})), title:'', name:'', theme:'', goal:'', habit:'', hide:[]});
+const PRE = 'year-in-review_', TEXTS = {title:90, name:24, theme:20};
+const fresh = () => ({lang: /^vi/i.test(navigator.language) ? 1 : 0, view:0, at:.5, step:0, max:0, a:Array.from({length:8},()=>({e:'',t:''})), title:'', name:'', theme:'', goals:['','',''], habits:['','',''], hide:[]});
 // saved text can come from anywhere, so take only what we know, in the shape we expect
 function clean(o) {
   const s = fresh(), str = (x,n) => typeof x === 'string' ? x.replace(/\s+/g,' ').slice(0,n) : '', int = (x,n,d) => Number.isInteger(x) && x >= 0 && x <= n ? x : d;
@@ -153,7 +154,8 @@ function clean(o) {
   s.lang = int(o.lang,1,s.lang); s.step = int(o.step,11,0); s.max = int(o.max,11,0); s.view = o.view === -1 ? -1 : int(o.view, Posters.views.length-1, [0,4,9,10,1][o.sky] ?? 0); if (o.at >= 0 && o.at <= 1) s.at = +o.at;
   if (Array.isArray(o.a)) s.a.forEach((a,i) => { a.e = str(o.a[i]?.e,40); a.t = str(o.a[i]?.t,MAX); });
   for (const k in TEXTS) s[k] = str(o[k],TEXTS[k]);
-  s.theme ||= str(o.word,28); s.habit ||= str(o.first,MAX);     // names used by the first test version
+  s.theme ||= str(o.word,20);
+  for (const [k,old] of [['goals',o.goal],['habits',o.habit || o.first]]) s[k] = s[k].map((x,i) => str(Array.isArray(o[k]) ? o[k][i] : i ? '' : old, MAX));     // the test versions had one of each
   if (Array.isArray(o.hide)) s.hide = [...new Set(o.hide.filter(x => int(x,7,-1) >= 0))];
   return s;
 }
@@ -161,7 +163,7 @@ const load = () => { try { return clean(JSON.parse(localStorage.getItem(PRE + YE
 let S = load();
 const save = () => { try { localStorage.setItem(PRE + YEAR, JSON.stringify(S)); sessionStorage.setItem(PRE + 'open', YEAR); } catch {} };
 let QS = Q(YEAR);
-const L = p => p[S.lang], u = k => L(U[k]).replace('{y}',YEAR).replace('{n}',YEAR+1), lit = i => S.a[i].t.trim() !== '', used = () => S.a.some((a,i) => lit(i)) || S.title || S.theme || S.goal || S.habit;
+const L = p => p[S.lang], u = k => L(U[k]).replace('{y}',YEAR).replace('{n}',YEAR+1), lit = i => S.a[i].t.trim() !== '', used = () => S.a.some((a,i) => lit(i)) || S.title || S.theme || S.goals.concat(S.habits).some(x => x);
 function setYear(y) { const {lang,name} = S; save(); YEAR = y; QS = Q(y); const had = localStorage.getItem(PRE + y); S = load(); S.lang = lang; if (!had) S.name = name; S.step = 0; save(); readPhoto(); }
 
 /* ---------- the photo: one a year, made smaller, kept in the browser's database so it never takes the room of the answers ---------- */
@@ -179,9 +181,9 @@ async function takePhoto(file) {
 const poster = document.createElement('canvas'), wide = matchMedia('(min-width:820px)'), ruler = $('#ruler').getContext('2d');
 function sheet(count = 8, cur = -1) {
   const t = S.title.trim();
-  return {view:Math.max(0,S.view), photo:S.view < 0 ? photo : null, at:S.at, name: S.name, title: t || u('mine'), theme:S.theme.trim(), goal:S.goal, habit:S.habit,
+  return {view:Math.max(0,S.view), photo:S.view < 0 ? photo : null, at:S.at, name: S.name, title: t || u('mine'), theme:S.theme.trim(), goals:S.goals.filter(x => x.trim()), habits:S.habits.filter(x => x.trim()),
     a:S.a.map((a,i) => ({e:a.e || QS[i].e[0], t: i === cur && !a.t.trim() ? '...' : a.t})), hide:[0,1,2,3,4,5,6,7].filter(i => i !== cur && (i >= count || S.hide.includes(i))),
-    words:{year: t ? u('mine') : '', next:String(YEAR+1), goal:u('goal'), habit:u('habit'), labels:QS.map(q => L(q.l))}};
+    words:{year: t ? u('mine') : '', next:String(YEAR+1), goals:u('goals'), habits:u('habits'), labels:QS.map(q => L(q.l))}};
 }
 function paint(c, scale, d) { c.width = Posters.W*scale; c.height = Posters.H*scale; Posters.draw(c.getContext('2d'), d, scale); }
 function preview(count) {
@@ -197,7 +199,7 @@ function trim(txt, fits) { const ok = s => fits(ruler, /\s$/.test(s) ? s+'n' : s
 const go = n => { if (n === 1 && S.max < 1) self.track?.('game_start'); if (n === 11 && S.max < 11) self.track?.('game_finish'); S.step = n; save(); if (location.hash !== '#s'+n) location.hash = 's'+n; else render(); };
 const nav = (n, label = u('next'), extra = '') => `<div class="nav"><button class="ghost" data-go="${n-1}">${u('back')}</button>${extra}<button class="main" data-go="${n+1}">${label}</button></div>`;
 const field = (k, ph = '') => `<input type="text" id="${k}" data-k="${k}" maxlength="${TEXTS[k]}" autocomplete="off" value="${esc(S[k])}" placeholder="${esc(ph)}">`;
-const area = (k, ph) => `<textarea id="${k}" data-k="${k}" rows="2" maxlength="${MAX}" placeholder="${esc(ph)}">${esc(S[k])}</textarea><p class="left" role="status"></p>`;
+const three = (k, q, ph) => `<fieldset class="three"><legend>${u(q)}</legend>${S[k].map((x,i) => `<input type="text" id="${k}${i}" data-l="${k}" data-i="${i}" maxlength="${MAX}" autocomplete="off" aria-label="${u(k)} ${i+1}" value="${esc(x)}" placeholder="${esc(L(U[ph])[i])}">`).join('')}<p class="left" role="status"></p></fieldset>`;
 const chips = (k, list) => `<div class="row" style="margin-top:10px">${list.map(s => `<button class="chip" data-set="${k}" data-v="${esc(s)}" aria-pressed="${S[k] === s}">${s}</button>`).join('')}</div>`;
 function screen(n) {
   if (n === 0) return `<h1 tabindex="-1">${u('h0')}</h1><p>${u('p0')}</p>
@@ -213,7 +215,7 @@ function screen(n) {
   if (n === 9) { const r = QS.map((q,i) => lit(i) ? `<li><span>${esc(S.a[i].e || q.e[0])}</span><span>${esc(S.a[i].t)}</span></li>` : '').join('');
     return `<h1 tabindex="-1">${u('h9')}</h1>${r ? `<ul class="recap">${r}</ul>` : `<p>${u('none')}</p>`}<label for="title">${u('title')}</label><p class="small">${u('p9')}</p><textarea id="title" data-k="title" rows="2" maxlength="${TEXTS.title}">${esc(S.title)}</textarea><p class="left" role="status"></p>${chips('title', L(TITLES))}${nav(9)}`; }
   if (n === 10) return `<h1 tabindex="-1">${u('h10')}</h1><p>${u('p10')}</p><label for="theme">${u('theme')}</label>${field('theme')}${chips('theme', L(WORDS))}
-    <label for="goal">${u('goalq')}</label>${area('goal',u('goalp'))}<label for="habit">${u('habitq')}</label>${area('habit',u('habitp'))}${nav(10, u('lights'))}`;
+    ${three('goals','goalq','goalp')}${three('habits','habitq','habitp')}${nav(10, u('lights'))}`;
   return `<h1 tabindex="-1">${u('h11')}</h1><p>${u('p11')}</p>
     <fieldset><legend>${u('view')}</legend><div class="views"><button id="photo" aria-pressed="${S.view < 0}"><span>📷</span>${u('photo')}</button>${Posters.views.map((v,i) => `<button data-view="${i}" aria-pressed="${S.view === i}"><canvas width="192" height="160" aria-hidden="true"></canvas>${L(v.n)}</button>`).join('')}</div>
     <input type="file" id="pic1" accept="image/*" hidden><p class="small" id="photomsg" role="status" style="margin:0"></p><div id="mover" ${S.view < 0 && photo ? '' : 'hidden'}><label for="at">${u('move')}</label><input type="range" id="at" min="0" max="1" step="0.01" value="${S.at}"><div class="nav" style="margin-top:4px"><button class="ghost" id="other">${u('change')}</button></div></div></fieldset>
@@ -223,7 +225,7 @@ function screen(n) {
     <details><summary>${u('keep')}</summary><label for="copytext">${u('keepp')}</label><textarea id="copytext" rows="5" readonly>${esc(asText())}</textarea><div class="nav"><button class="ghost" id="copy">${u('copy')}</button><button class="ghost" id="tofile">${u('file')}</button></div></details>`;
 }
 // answers as readable text; the last line is what bring back reads
-const asText = () => [u('mine') + (S.name ? ' · ' + S.name : ''), S.title, '', ...QS.map((q,i) => lit(i) ? `${S.a[i].e || q.e[0]} ${L(q.q)}\n${S.a[i].t}\n` : '').filter(Boolean), String(YEAR+1), ...['theme','goal','habit'].filter(k => S[k]).map(k => `${u(k)}: ${S[k]}`), '', JSON.stringify({app:'year-in-review', year:YEAR, ...S})].join('\n');
+const asText = () => [u('mine') + (S.name ? ' · ' + S.name : ''), S.title, '', ...QS.map((q,i) => lit(i) ? `${S.a[i].e || q.e[0]} ${L(q.q)}\n${S.a[i].t}\n` : '').filter(Boolean), String(YEAR+1), ...(S.theme ? [`${u('theme')}: ${S.theme}`] : []), ...['goals','habits'].flatMap(k => S[k].filter(x => x).map(x => `${u(k)}: ${x}`)), '', JSON.stringify({app:'year-in-review', year:YEAR, ...S})].join('\n');
 function fromText(t) { const i = Math.max(t.lastIndexOf('\n{'), t.trimStart()[0] === '{' ? t.indexOf('{') - 1 : -1); if (i < 0 && t.trimStart()[0] !== '{') return; try { const o = JSON.parse(t.slice(i+1)); return Array.isArray(o.a) ? o : undefined; } catch {} }
 let timer, blob, url, turn = 0;
 // 2160 x 2700. JPEG, because the painted grain makes a PNG about 10 MB.
@@ -250,13 +252,14 @@ const press = (b, sel) => document.querySelectorAll(sel).forEach(x => x.setAttri
 $('#lang').onclick = () => { S.lang ^= 1; render(false, false); };
 // texts stop where the poster is full; wait for the keyboard to finish a Vietnamese letter first
 function typed(x) {
-  const k = x.dataset.k, ok = x.id === 't' ? Posters.fits : k === 'title' ? Posters.fitsTitle : k === 'goal' || k === 'habit' ? Posters.fitsPlan : null, raw = x.value.replace(/\n/g,' '), txt = ok ? trim(raw, ok) : raw;
+  const k = x.dataset.k, l = x.dataset.l, i = +x.dataset.i, ok = l ? (c,t) => Posters.fitsPlan(c, S[l].map((o,n) => n === i ? t : o)) : x.id === 't' ? Posters.fits : k === 'title' ? Posters.fitsTitle : null, raw = x.value.replace(/\n/g,' '), txt = ok ? trim(raw, ok) : raw;
   if (txt !== x.value) { const at = x.selectionStart; x.value = txt; x.setSelectionRange(at,at); }
-  if (x.nextElementSibling?.className === 'left') x.nextElementSibling.textContent = txt.length < raw.length || txt.length >= x.maxLength ? u('full') : '';
-  if (x.id === 't') { S.a[S.step-1].t = txt; answered(); } else { S[k] = txt; document.querySelectorAll(`[data-set=${k}]`).forEach(b => b.setAttribute('aria-pressed', b.dataset.v === txt)); refresh(); }
+  const say = l ? x.parentNode.lastElementChild : x.nextElementSibling;
+  if (say?.className === 'left') say.textContent = txt.length < raw.length || txt.length >= x.maxLength ? u('full') : '';
+  if (x.id === 't') { S.a[S.step-1].t = txt; answered(); } else if (l) { S[l][i] = txt; refresh(); } else { S[k] = txt; document.querySelectorAll(`[data-set=${k}]`).forEach(b => b.setAttribute('aria-pressed', b.dataset.v === txt)); refresh(); }
 }
 $('#form').addEventListener('input', e => { if (e.target.id === 'at') { S.at = +e.target.value; save(); $('#shot').hidden = true; $('#view').hidden = false; preview(); } });
-for (const ev of ['input','compositionend','focusout']) $('#form').addEventListener(ev, e => { if ((e.target.id === 't' || e.target.dataset.k) && !(ev === 'input' && e.isComposing) && !(ev === 'focusout' && e.target.value === (e.target.id === 't' ? S.a[S.step-1].t : S[e.target.dataset.k]))) typed(e.target); });
+for (const ev of ['input','compositionend','focusout']) $('#form').addEventListener(ev, e => { if ((e.target.id === 't' || e.target.dataset.k || e.target.dataset.l) && !(ev === 'input' && e.isComposing) && !(ev === 'focusout' && e.target.value === (e.target.id === 't' ? S.a[S.step-1].t : e.target.dataset.l ? S[e.target.dataset.l][e.target.dataset.i] : S[e.target.dataset.k]))) typed(e.target); });
 $('#form').addEventListener('change', async e => { const x = e.target;
   if (x.id === 'year') { const y = +x.value; if (!okYear(y)) { $('#yearmsg').textContent = u('badyear'); return; } if (y !== YEAR) { setYear(y); render(false); } }
   if (x.id === 'at') finish(false);
