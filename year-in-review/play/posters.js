@@ -207,21 +207,23 @@ function glass(x,y,w,h) {
 }
 
 /* ---------- the poster: one big window, seen from inside a quiet room ---------- */
-// text size for answers and for next year: 25 unless the person changes it; smaller text gets more lines
+// Text is 25 high. A text too long for its place shrinks until it fits (never grows, never below 16); smaller text gets more lines.
 const MIN = 16, T1 = z => `500 ${z}px ${SANS}`, lead = z => z*1.2, linesA = z => 1+Math.floor((116-z)/lead(z)+.02), linesN = z => 1+Math.floor((115-z)/lead(z)+.02), LB = `700 21px ${SANS}`, TF = z => `700 ${z}px Fraunces, Georgia, serif`;
 const X0 = 74, X1 = 1006, Y0 = 300, PH = 174, BAR = 14, Y1 = Y0+4*PH+3*BAR+104, BOX = {x:X0,y:Y0,w:X1-X0,h:Y1-Y0};
+const shrink = ok => { let z = SIZE; while (z > MIN && !ok(z)) z--; return z; };
+const fitsA = (t,z) => wrap(t,412,T1(z)).length <= linesA(z), fitsN = (list,z) => list.reduce((n,s) => n+wrap(s,PLAN,T1(z)).length,0) <= linesN(z);
 const rows = z => z > 72 ? 1 : z > 50 ? 2 : 3, titleSize = (t,z) => { while (z > 36 && title(t,932,TF(z),9).length > rows(z)) z -= 2; return z; };
 function room(d) {
   const m = look(d), mid = 540, y0 = Y0, y1 = Y1;
   rect(0,0,W,H,down(0,H,[m.wall,m.room])); glow(540,660,900,m.cur[1],.22);
-  // the title: as big as its length allows, up to the size chosen
-  const z = titleSize(d.title,d.size.t), SA = d.size.a, SN = d.size.n;
+  // the title: as big as its length allows, 84 on one line, 72 on two, 50 on three
+  const z = titleSize(d.title,84), SA = d.a.map(a => shrink(z => fitsA(a.t,z))), SN = shrink(z => fitsN(d.goals,z) && fitsN(d.habits,z));
   const tl = title(d.title,932,TF(z),rows(z)), ty = tl.length > 1 ? 52+Math.max(0,150-tl.length*z)*.4 : 74+(84-z)*.3; text([d.words.year,d.name.trim()].filter(Boolean).join(' · '),74,ty,`700 34px ${SANS}`,m.accent); text('gamimato.com/year-in-review',1006,ty,`500 19px ${SANS}`,'#ffffffb0','right'); para(tl,72,ty+(tl.length > 1 ? z : z*.98)+(tl.length > 1 ? 0 : 2),TF(z),z*.98,'#fff');
   shade(50,20,'#00000088',() => rect(X0-22,y0-22,X1-X0+44,y1-y0+30,'#5a3420'));
   rect(X0-22,y0-22,X1-X0+44,y1-y0+30,lin(X0,y0,X1,y1,['#a86a3f','#7c4629','#5a3020'])); rect(X0-22,y0-22,X1-X0+44,4,'#d69a66');
   outside(d,BOX);
   const pane = i => [i%2 ? mid+11 : X0, y0+(i>>1)*(PH+BAR), mid-11-X0, i > 5 ? PH+104 : PH];
-  const seen = [0,1,2,3,4,5,6,7].filter(i => !d.hide.includes(i) && d.a[i].t.trim()), says = i => wrap(d.a[i].t,412,T1(SA),linesA(SA));
+  const seen = [0,1,2,3,4,5,6,7].filter(i => !d.hide.includes(i) && d.a[i].t.trim()), says = i => wrap(d.a[i].t,412,T1(SA[i]),linesA(SA[i]));
   // one layer over each whole pane with words: black over a dark view, white over a bright one, the same for all panes
   const needs = seen.map(i => { const [px,py,w] = pane(i); return glass(px,py,w,PH); }), light = seen.length > 0 && needs.reduce((a,v) => a+v[2],0)/seen.length > .2;
   seen.forEach((i,n) => { const [px,py,w,h] = pane(i); g.globalAlpha = Math.max(light ? .5 : .4, needs[n][+light]); rect(px,py,w,h,light ? '#fff' : '#000'); g.globalAlpha = 1; });
@@ -230,7 +232,7 @@ function room(d) {
   for (let i = 0; i < 8; i++) { const [px,py,w,h] = pane(i);
     clip(() => g.rect(px,py,w,h), () => { if (!seen.includes(i)) poly('#ffffff12',[px+w*.56,py],[px+w*.8,py],[px+w*.52,py+h],[px+w*.28,py+h]); rect(px,py,w,7,'#00000030'); rect(px,py,7,h,'#00000026'); });
     if (!seen.includes(i)) continue;
-    emoji(d.a[i].e,px+41,py+31,32); g.save(); g.shadowColor = light ? '#fff9' : '#000a'; g.shadowBlur = 7*g.getTransform().a; text(wrap(d.words.labels[i],w-88,LB,1)[0] || '',px+68,py+39,LB,light ? m.room : LABEL); para(says(i),px+24,py+50+SA,T1(SA),lead(SA),light ? INK : '#fff'); g.restore();
+    emoji(d.a[i].e,px+41,py+31,32); g.save(); g.shadowColor = light ? '#fff9' : '#000a'; g.shadowBlur = 7*g.getTransform().a; text(wrap(d.words.labels[i],w-88,LB,1)[0] || '',px+68,py+39,LB,light ? m.room : LABEL); para(says(i),px+24,py+50+SA[i],T1(SA[i]),lead(SA[i]),light ? INK : '#fff'); g.restore();
   }
   // curtains
   for (const s of [0,1]) { g.save(); if (s) { g.translate(W,0); g.scale(-1,1); } g.beginPath(); g.moveTo(0,y0-60); g.lineTo(62,y0-60); g.bezierCurveTo(70,600,52,800,38,930); g.bezierCurveTo(50,980,60,1040,64,y1+34); g.lineTo(0,y1+34); g.closePath(); const [a,b] = m.cur; g.fillStyle = lin(0,0,66,0,[[0,a],[.18,b],[.34,a],[.55,b],[.74,a],[1,b]]); shade(18,4,'#0007',() => g.fill()); rect(0,918,42,20,m.accent); rect(0,934,42,4,'#0003'); g.restore(); }
@@ -250,11 +252,9 @@ return { W, H, views: VIEWS, look,
   draw(ctx, d, scale) { g = ctx; g.setTransform(scale,0,0,scale,0,0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0,0,W,H); room(d); grain(.11); },
   // the view alone, for the small pictures to choose from
   scene(ctx, d) { g = ctx; const c = ctx.canvas, k = Math.max(c.width/BOX.w,c.height/BOX.h); g.setTransform(k,0,0,k,-BOX.x*k,-BOX.y*k); g.globalAlpha = 1; outside(d,BOX); },
-  // true while a text fits at size z (the smallest one if z is left out)
-  MIN, titleSize(ctx, t, z) { fresh(ctx); return titleSize(t,z); },
-  fits(ctx, txt, z = MIN) { fresh(ctx); return wrap(txt,412,T1(z)).length <= linesA(z); },
-  // goals (or habits) share one column
-  fitsPlan(ctx, list, z = MIN) { fresh(ctx); return list.reduce((n,s) => n+wrap(s,PLAN,T1(z)).length,0) <= linesN(z); },
+  // true while a text can still be shown, at the smallest size if need be
+  fits(ctx, txt) { fresh(ctx); return fitsA(txt,MIN); },
+  fitsPlan(ctx, list) { fresh(ctx); return fitsN(list,MIN); },
   fitsTitle(ctx, txt) { fresh(ctx); return wrap(txt,932,TF(36)).length <= 3; },
   // the part of the poster a small screen shows while question n is open: [x, y, w, h]
   part(n) { if (n === 0) return [0,0,W,760]; if (n === 9) return [0,0,W,620]; if (n === 10) return [0,1030,W,H-1030]; return [((n-1)%2)*540,286+((n-1)>>1)*188,540,n > 6 ? 300 : 216]; } };

@@ -1,4 +1,4 @@
-const PREFIX = "year-in-review@", CACHE = PREFIX + "8699898dd8db";
+const PREFIX = "year-in-review@", CACHE = PREFIX + "f6d5c9a6d911";
 const FILES = ["./", "emoji.js", "fonts/BeVietnamPro-500-latin-ext.woff2", "fonts/BeVietnamPro-500-latin.woff2", "fonts/BeVietnamPro-500-vietnamese.woff2", "fonts/BeVietnamPro-700-latin-ext.woff2", "fonts/BeVietnamPro-700-latin.woff2", "fonts/BeVietnamPro-700-vietnamese.woff2", "fonts/Fraunces-700-latin-ext.woff2", "fonts/Fraunces-700-latin.woff2", "fonts/Fraunces-700-vietnamese.woff2", "fonts/OFL-bevietnampro.txt", "fonts/OFL-fraunces.txt", "fonts/fonts.css", "gamimato-pressed.svg", "gamimato.svg", "posters.js"];
 // One file at a time, so an interrupted download carries on at the next visit.
 addEventListener("install", e => e.waitUntil((async () => {
