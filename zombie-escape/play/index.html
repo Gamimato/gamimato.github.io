@@ -23,12 +23,37 @@ canvas { display: block; outline: none; }
 button { font: inherit; color: #fff; background: #0a8a24; border: 3px solid #061540; border-radius: 12px; padding: 14px 32px; min-height: 48px; }
 </style>
 <!-- site -->
+<script>// One person may not release games to the public in Vietnam, so the games do not open there.
+// On every page of the site (_layouts/base.html) and, copied in by tools/publish.py, in every game. A
+// game holds its own copy, because it also has to work offline. A time zone needs no server and sends nothing.
+// Windows can say Bangkok for Vietnam: then the language decides. Invited testers get a link that opens one game.
+(() => {
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const vietnam = /Ho_Chi_Minh|Saigon/.test(zone) || (zone === "Asia/Bangkok" && navigator.languages.some(l => /^vi/i.test(l)));
+  const item = location.pathname.replace(/(play\/)?(index\.html)?$/, "").split("/").filter(Boolean).pop();
+  let invited = new URLSearchParams(location.search).get("why") === "tolearn";
+  try {
+    const key = "gamimato/invited/" + item;
+    if (invited) localStorage.setItem(key, "1");
+    invited ||= localStorage.getItem(key) === "1";
+  } catch { /* storage is blocked: the link itself still works */ }
+  document.documentElement.classList.toggle("closed", vietnam && !invited);
+})();
+if (document.documentElement.matches(".closed")) {
+  document.documentElement.hidden = true;
+  location.replace("../");
+}</script>
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <script>if ("serviceWorker" in navigator) {
   addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
-  // A new version just arrived: show it at once, unless someone already touched the game
-  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () => { if (navigator.userActivation?.hasBeenActive === false) location.reload(); });
+  // A new version just arrived: show it at once, unless someone is already playing.
+  // A page that is still loading always reloads, because the rest of its files are gone.
+  let loading = true;
+  addEventListener("DOMContentLoaded", () => loading = false);
+  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (loading || document.querySelector("#loading, #wait") || navigator.userActivation?.hasBeenActive === false) location.reload();
+  });
 }</script>
 <script src="../../stats.js" defer></script>
 <!-- /site -->
