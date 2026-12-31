@@ -24,7 +24,7 @@ layout: base
     <img class="cover" src="cover.png" alt="" width="1200" height="630">
   </div></div>
   {% if page.shots %}<section class="wrap shots{% if page.shots_tall %} tall{% endif %}">{% for s in page.shots %}
-    <figure><img src="shots/{{ s.file }}" alt="" {% if page.shots_tall %}width="720" height="900"{% else %}width="1280" height="720"{% endif %} loading="lazy"><figcaption>{% include t.html en=s.en vi=s.vi %}</figcaption></figure>{% endfor %}
+    <figure><img{% if s.file_vi %} class="en"{% endif %} src="shots/{{ s.file }}" alt="" {% if page.shots_tall %}width="720" height="900"{% else %}width="1280" height="720"{% endif %} loading="lazy">{% if s.file_vi %}<img class="vi" src="shots/{{ s.file_vi }}" alt="" {% if page.shots_tall %}width="720" height="900"{% else %}width="1280" height="720"{% endif %} loading="lazy">{% endif %}<figcaption>{% include t.html en=s.en vi=s.vi %}</figcaption></figure>{% endfor %}
   </section>{% endif %}
   <div class="wrap about">
     <div class="text">{{ content }}
