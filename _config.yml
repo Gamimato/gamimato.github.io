@@ -5,8 +5,6 @@ description: "Games and interactive experiences for curious people of all ages, 
 # The only place for the contact address. Every page, the privacy pages too, takes it from here.
 # While it is empty, the pages leave the contact line out.
 email: gamimatovn@gmail.com
-# Where people in Vietnam ask to test a game. See _includes/closed.js.
-invite_email: contact.huydung@gmail.com
 # No url or baseurl here: GitHub Pages fills them in, also on another domain.
 permalink: pretty
 exclude: [README.md, tools]
