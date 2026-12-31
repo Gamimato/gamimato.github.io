@@ -10,16 +10,22 @@ layout: base
       <p class="lead">{% include t.html en=page.summary vi=page.summary_vi %}</p>
       {% include tags.html item=page %}
       {% if built %}
+    <div class="open">
     <p class="actions"><a class="button" href="play/">{% include t.html en=kind.open vi=kind.open_vi %}</a> <button class="button quiet" id="install" hidden>{% include t.html en="Install app" vi="Cài ứng dụng" %}</button></p>
     <p class="hint" id="hint">{% include t.html en="To install it as an app, open your browser's menu and choose Install or Add to Home screen." vi="Để cài như một ứng dụng, mở menu của trình duyệt rồi chọn Cài đặt hoặc Thêm vào màn hình chính." %}</p>
     <p class="hint" id="hint-ios" hidden>{% include t.html en="To install it on iPhone or iPad, tap Share, then Add to Home Screen. Do this before you start, because the installed app keeps its own progress." vi="Để cài trên iPhone hoặc iPad, bấm Chia sẻ rồi chọn Thêm vào MH chính. Hãy cài trước khi bắt đầu, vì ứng dụng đã cài lưu tiến trình riêng." %}</p>
     <p class="hint" id="hint-done" hidden>{% include t.html en="Installed. Open it from your home screen or app list." vi="Đã cài xong. Mở từ màn hình chính hoặc danh sách ứng dụng." %}</p>
+    </div>
+    {% include invite.html %}
       {% else %}
       <p class="hint">{% include t.html en="Coming soon to the browser." vi="Sắp có trên trình duyệt." %}</p>
       {% endif %}
     </div>
     <img class="cover" src="cover.png" alt="" width="1200" height="630">
   </div></div>
+  {% if page.shots %}<section class="wrap shots{% if page.shots_tall %} tall{% endif %}">{% for s in page.shots %}
+    <figure><img src="shots/{{ s.file }}" alt="" {% if page.shots_tall %}width="720" height="900"{% else %}width="1280" height="720"{% endif %} loading="lazy"><figcaption>{% include t.html en=s.en vi=s.vi %}</figcaption></figure>{% endfor %}
+  </section>{% endif %}
   <div class="wrap about">
     <div class="text">{{ content }}
       <p class="credit"><span class="en">Made with care by <a href="{{ '/' | relative_url }}">Gamimato</a>. No ads and nothing to pay.</span><span class="vi"><a href="{{ '/' | relative_url }}">Gamimato</a> làm và chăm chút. Không quảng cáo, không thu phí.</span></p>

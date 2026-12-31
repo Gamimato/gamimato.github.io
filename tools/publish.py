@@ -17,8 +17,15 @@ SKIP = {"manifest.json", "index.manifest.json", "flutter_service_worker.js",
         "index.service.worker.js", "index.offline.html", "sw.js"}
 SKIP_SUFFIX = (".map", ".symbols")
 
+# Where the games may not be played, a game sends people to its page, which says why
+CLOSED = "<script>" + (ROOT / "_includes/closed.js").read_text(encoding="utf-8") + """if (document.documentElement.matches(".closed")) {
+  document.documentElement.hidden = true;
+  location.replace("../");
+}</script>
+"""
+
 HEAD = """<!-- site -->
-<link rel="manifest" href="../manifest.webmanifest">
+""" + CLOSED + """<link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <script>if ("serviceWorker" in navigator) {
   addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
@@ -124,7 +131,7 @@ def test():
         assert '["./", "a/b.js"]' in first and not (root / "g/play/manifest.json").exists()
         publish("g", root / "g/play", root)  # publishing a published game changes nothing
         assert (root / "g/play/index.html").read_text() == out and (root / "g/play/sw.js").read_text() == first
-        assert "stats.js" in out
+        assert "stats.js" in out and "Ho_Chi_Minh" in out
         (build / "index.html").write_text(page + "<script src='https://cloud.umami.is/script.js'></script>")
         publish("g", build, root)
         assert "stats.js" not in (root / "g/play/index.html").read_text()
